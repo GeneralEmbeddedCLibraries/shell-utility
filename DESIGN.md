@@ -12,7 +12,7 @@ Change a colour in both.
 
 | Colour | Hex | Constant | Used for |
 |---|---|---|---|
-| Accent | `#297aa0` | `GUICOMMON_BRAND_ACCENT` | Primary buttons, switches on, sliders, count badges, group bars |
+| Accent | `#297aa0` | `GUICOMMON_BRAND_ACCENT` | Primary buttons, switches on, sliders, count badges |
 | Accent light | `#3590b8` | `GUICOMMON_BRAND_ACCENT_LIGHT` | Hover |
 | Accent dark | `#1f4150` | `GUICOMMON_BRAND_ACCENT_DARK` | Selection, disabled accent |
 | Gray | `#6a6a6c` | `GUICOMMON_BRAND_GRAY` | Disabled text, status bar while disconnected |
@@ -33,7 +33,7 @@ lost. The greys are neutral, without a tint. Do not add another shade of these.
 | `#252526` | Cards, dialogs, popups |
 | `#2d2d30` | Table headers, CTRL controls |
 | `#3c3c3c` | Secondary buttons, separators, slider grooves |
-| `#215c78`, `#1c4558` | PAR group bars, level 2 (also a closed group in the tree) and 3 |
+| `#216382`, `#1b4e67`, `#183d4f` | PAR group bars, level 1 to 3 (a closed group in the tree has the color of level 2) |
 
 Changed values are light blue `#62b6d9` (`GUICOMMON_TABLE_FG_CHANGED`), because the
 accent is too dark for text. Success and warning texts: `#53c653`, `#e5c07b`.
