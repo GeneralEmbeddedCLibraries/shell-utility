@@ -428,7 +428,7 @@ ParMenu::ParMenu(QWidget *parent)
 
     // ID, name, value and unit: the user can resize them, the widths are
     // kept over restarts (saveLayout); the unit fits at least 6 characters
-    const QList<int>   widths = { 80, 450, 120, qMax( 80, ParTreeView::unitColumnMinWidth()) };
+    const QList<int>   widths = { 80, 450, 160, qMax( 80, ParTreeView::unitColumnMinWidth()) };
     const QVariantList saved  = AppSettings::value( AppSettingsKey::ParTableColumns ).toList();
 
     for ( int col = 0; col < widths.size(); col++ )

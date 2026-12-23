@@ -179,6 +179,9 @@ constexpr QColor PARTREE_BITS_ZERO_BG( 0x3a, 0x3a, 0x3d );
 // this width after their offset
 #define PARTREE_NAME_MIN_W      ( 100 )
 
+// Width of the value column until the user changes it
+#define PARTREE_VALUE_W         ( 140 )
+
 
 ////////////////////////////////////////////////////////////////////////////////
 // Function prototypes
@@ -1509,7 +1512,7 @@ ParTreeView::ParTreeView(QWidget *parent)
     // before the range column also loads); the unit fits 6 characters
     const QVariantList widths = AppSettings::value( AppSettingsKey::ParTreeColumns ).toList();
     const bool         saved  = ( widths.size() >= 2 );
-    m_tree->setColumnWidth( eParTree_Value, saved ? widths[0].toInt() : 110 );
+    m_tree->setColumnWidth( eParTree_Value, saved ? widths[0].toInt() : PARTREE_VALUE_W );
     m_tree->setColumnWidth( eParTree_Unit,  qMax( saved ? widths[1].toInt() : 0, unitColumnMinWidth()));
     m_tree->setColumnWidth( eParTree_Range, ( widths.size() >= 3 ) ? widths[2].toInt() : 130 );
     m_valueWidth = m_tree->columnWidth( eParTree_Value );
