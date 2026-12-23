@@ -182,6 +182,10 @@ constexpr QColor PARTREE_BITS_ZERO_BG( 0x3a, 0x3a, 0x3d );
 // Width of the value column until the user changes it
 #define PARTREE_VALUE_W         ( 140 )
 
+// Range column at start, px; it is hidden while names have less than PARTREE_NAME_RANGE_W
+#define PARTREE_RANGE_W         ( 130 )
+#define PARTREE_NAME_RANGE_W    ( 160 )
+
 
 ////////////////////////////////////////////////////////////////////////////////
 // Function prototypes
@@ -1495,7 +1499,7 @@ ParTreeView::ParTreeView(QWidget *parent)
     m_tree->setSelectionMode( QAbstractItemView::SingleSelection );
     m_tree->setExpandsOnDoubleClick( false );
     m_tree->setAnimated( true );
-    m_tree->setMinimumWidth( 380 );
+    m_tree->setMinimumWidth( 500 );
     m_tree->setItemDelegate( new ParTreeView_Delegate( this ));
     m_tree->setContextMenuPolicy( Qt::CustomContextMenu );
 
@@ -1514,7 +1518,8 @@ ParTreeView::ParTreeView(QWidget *parent)
     const bool         saved  = ( widths.size() >= 2 );
     m_tree->setColumnWidth( eParTree_Value, saved ? widths[0].toInt() : PARTREE_VALUE_W );
     m_tree->setColumnWidth( eParTree_Unit,  qMax( saved ? widths[1].toInt() : 0, unitColumnMinWidth()));
-    m_tree->setColumnWidth( eParTree_Range, ( widths.size() >= 3 ) ? widths[2].toInt() : 130 );
+    m_tree->setColumnWidth( eParTree_Range, ( widths.size() >= 3 ) ? widths[2].toInt() : PARTREE_RANGE_W );
+    m_rangeWidth = qMax( m_tree->columnWidth( eParTree_Range ), header->minimumSectionSize());
     m_valueWidth = m_tree->columnWidth( eParTree_Value );
     m_tree->headerItem()->setTextAlignment( eParTree_Value, Qt::AlignRight | Qt::AlignVCenter );
 
@@ -1552,6 +1557,9 @@ ParTreeView::ParTreeView(QWidget *parent)
     connect( header, &QHeaderView::sectionResized, this, [this](int logicalIndex, int, int newSize)
     {
         if (( eParTree_Value == logicalIndex ) && !m_fittingValue ) m_valueWidth = newSize;
+
+        // 0 while hidden
+        if (( eParTree_Range == logicalIndex ) && ( newSize > 0 )) m_rangeWidth = newSize;
     });
 
     // Fold arrows: hover and clicks on the viewport
@@ -2085,7 +2093,7 @@ void ParTreeView::saveLayout(void)
 {
     AppSettings::setValue( AppSettingsKey::ParTreeColumns,
                            QVariantList({ m_valueWidth, m_tree->columnWidth( eParTree_Unit ),
-                                          m_tree->columnWidth( eParTree_Range ) }));
+                                          m_rangeWidth }));
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -2626,6 +2634,13 @@ void ParTreeView::focusValueField(void)
 ////////////////////////////////////////////////////////////////////////////////
 void ParTreeView::fitValueColumn(void)
 {
+    // Names matter more than the range bars: hide these when it gets narrow
+    const int names = m_tree->viewport()->width() - m_valueWidth - m_tree->columnWidth( eParTree_Unit )
+                      - m_rangeWidth - m_tree->columnWidth( eParTree_Buttons ) - m_nameOffset
+                      - PARTREE_LEVEL_INDENT * ( m_maxLevel - 1 );
+    const bool hide = ( names < PARTREE_NAME_RANGE_W );
+    if ( hide != m_tree->isColumnHidden( eParTree_Range )) m_tree->setColumnHidden( eParTree_Range, hide );
+
     // Changed values are drawn bold: measure bold
     const QFontMetrics fm( GUICOMMON_TABLE_FONT_SEL );
     int need = 0;

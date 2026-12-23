@@ -312,6 +312,7 @@ private:
     // Value column width set by the user; it widens beyond it to fit a
     // HEX/BIN text and comes back when that text goes (fitValueColumn)
     int     m_valueWidth   = 0;
+    int     m_rangeWidth   = 0;       // Kept while the range column is hidden
     bool    m_fittingValue = false;
 
     QWidget * buildDetailPanel (void);
