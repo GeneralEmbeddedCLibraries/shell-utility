@@ -27,7 +27,7 @@ Success text is `#53c653`, warning text `#e5c07b`. Do not add other shades.
 
 | Surface | Used for |
 |---|---|
-| `#1e1e1e` | Page, input fields, consoles |
+| `#1e1e1e` | Page, input fields, console and plots with their cards |
 | `#252526` | Cards, dialogs, popups |
 | `#2d2d30` | Table headers, CTRL cards |
 | `#303031` | Navigation column |
