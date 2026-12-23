@@ -175,7 +175,9 @@ void NavigationButton::paintEvent(QPaintEvent *event)
     {
         QPainter tint( &icon );
         tint.setCompositionMode( QPainter::CompositionMode_SourceIn );
-        tint.fillRect( icon.rect(), ( m_active || underMouse()) ? QColor( Qt::white ) : GUICOMMON_BRAND_GRAY_DIM );
+        QColor color = ( m_active || underMouse()) ? QColor( Qt::white ) : GUICOMMON_BRAND_GRAY_DIM;
+        if ( !isEnabled()) color = GUICOMMON_BRAND_GRAY;
+        tint.fillRect( icon.rect(), color );
     }
     icon.setDevicePixelRatio( ratio );
     p.drawPixmap( QPointF( tile.center().x() - NAVIGATIONBUTTON_ICON / 2.0, tile.center().y() - NAVIGATIONBUTTON_ICON / 2.0 ), icon );

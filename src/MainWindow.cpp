@@ -143,6 +143,10 @@ MainWindow::MainWindow(QWidget *parent)
     activeNavBtn->setActive( true );
     // Always starts on COM, the last page is not restored
 
+    // PLOT and CTRL need parameters
+    updateParameterPages();
+    connect( &ParMenu, &ParMenu::parametersLoaded, this, &MainWindow::updateParameterPages );
+
     // Pages that can be taken out into their own window
     setupPopOut( &CliMenu, CliMenu.popOutButton(), "CLI" );
     setupPopOut( &ParMenu, ParMenu.popOutButton(), "PAR" );
@@ -704,10 +708,33 @@ void MainWindow::updateStatusCounters(void)
     statusBarLeftLabel->clear();
     statusBarLeftLabel->setText( leftLabelText );
 
-    // Show "CTRL" button only when at least one parameter has been loaded.
-    // PLOT is always shown: imported stream files are viewed without a device.
-    ui->ctrlNavigationBtn->setVisible( ParMenu.getNumberOfParams() > 0 );
     ui->plotNavigationBtn->setCount( PlotMenu.getWatchChannelCount());
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*!
+* @brief    PLOT and CTRL work with the parameters of the device: their
+*           buttons are disabled until parameters are read
+*
+*           The parameters stay after a disconnect, so do the pages.
+*
+* @return   void
+*/
+////////////////////////////////////////////////////////////////////////////////
+void MainWindow::updateParameterPages(void)
+{
+    const bool loaded = ( ParMenu.getNumberOfParams() > 0 );
+
+    for ( NavigationButton *btn : { ui->plotNavigationBtn, ui->ctrlNavigationBtn })
+    {
+        const QString name = btn->accessibleName();
+
+        btn->setEnabled( loaded );
+        btn->setToolTip( loaded ? name : name + " - read the parameters first" );
+    }
+
+    // The device answered with no parameters while one of the two was shown
+    if ( !activeNavBtn->isEnabled()) ui->parNavigationBtn->click();
 }
 
 ////////////////////////////////////////////////////////////////////////////////

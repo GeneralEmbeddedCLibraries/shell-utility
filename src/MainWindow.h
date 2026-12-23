@@ -87,6 +87,7 @@ private:
     // Status bar counters are refreshed at most this often, not per received line
     QTimer *statusUpdateTimer;
     void updateStatusCounters(void);
+    void updateParameterPages   (void);
 
     // Button of the shown page
     NavigationButton *activeNavBtn = nullptr;
