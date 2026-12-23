@@ -11,7 +11,7 @@ set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
 # Update information of the newest release, read by AppUpdater
-set(APP_UPDATE_URL "https://github.com/ZiGaMi/shell-utility/releases/latest/download/latest.json"
+set(APP_UPDATE_URL "https://github.com/GeneralEmbeddedCLibraries/shell-utility/releases/latest/download/latest.json"
     CACHE STRING "Address of latest.json")
 
 find_package(Qt6 6.5 REQUIRED COMPONENTS Widgets SerialPort Network PrintSupport)
