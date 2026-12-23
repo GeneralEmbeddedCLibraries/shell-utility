@@ -62,7 +62,7 @@ then "Run anyway".
 **Ubuntu.** Updates come with the system updates.
 
 ```
-sudo wget -O /etc/apt/sources.list.d/shell-utility.sources https://zigami.github.io/shell-utility/shell-utility.sources
+sudo wget -O /etc/apt/sources.list.d/shell-utility.sources https://generalembeddedclibraries.github.io/shell-utility/shell-utility.sources
 sudo apt update && sudo apt install shell-utility
 ```
 

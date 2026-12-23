@@ -57,7 +57,7 @@ Installed-Size: $(du -sk "$root" | cut -f1)
 Depends: $depends, libssl3t64, ca-certificates
 Section: electronics
 Priority: optional
-Homepage: https://github.com/ZiGaMi/shell-utility
+Homepage: https://github.com/GeneralEmbeddedCLibraries/shell-utility
 Description: Serial shell for embedded devices
  Command line console, parameters, live plots and control cards for devices
  with a command line on a serial port.
