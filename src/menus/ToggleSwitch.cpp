@@ -51,7 +51,7 @@ constexpr QColor TOGGLESWITCH_ON_DISABLED(  0x1f, 0x41, 0x50 );
 // Knob colours
 constexpr QColor TOGGLESWITCH_KNOB_OFF(      0xc8, 0xc8, 0xc8 );
 constexpr QColor TOGGLESWITCH_KNOB_ON(       0xff, 0xff, 0xff );
-constexpr QColor TOGGLESWITCH_KNOB_DISABLED( 0x54, 0x66, 0x70 );
+constexpr QColor TOGGLESWITCH_KNOB_DISABLED( 0x6a, 0x6a, 0x6c );
 
 // Keyboard focus ring
 constexpr QColor TOGGLESWITCH_FOCUS(         0x35, 0x90, 0xb8 );

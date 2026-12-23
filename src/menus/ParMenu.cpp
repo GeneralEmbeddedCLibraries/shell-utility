@@ -2525,7 +2525,7 @@ void ParMenu::parseLine(const QString &line)
             emit parametersLoaded( params );
 
             // Show success
-            changePushButtonBgColor( ui->readAllParBtn, QColor(0x53c653));
+            changePushButtonBgColor( ui->readAllParBtn, GUICOMMON_BRAND_GREEN);
             readAllBtn_timer->start( 2000 );
 
             return;
@@ -2648,7 +2648,7 @@ void ParMenu::parseLine(const QString &line)
         else if (line.contains("OK", Qt::CaseSensitive))
         {
             // Show success
-            changePushButtonBgColor( ui->storeAllParBtn, QColor(0x53c653));
+            changePushButtonBgColor( ui->storeAllParBtn, GUICOMMON_BRAND_GREEN);
             storeAllBtn_timer->start( 2000 );
 
             return;

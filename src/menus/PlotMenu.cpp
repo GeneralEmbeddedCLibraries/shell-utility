@@ -3561,7 +3561,7 @@ void PlotMenu::newLineReceived(const QString &line)
     {
         case Cli::CommandType::WatchSave:
             changePushButtonBgColor(ui->watchSaveBtn,
-                line.contains("OK") ? QColor(0x53c653) : GUICOMMON_BRAND_RED);
+                line.contains("OK") ? GUICOMMON_BRAND_GREEN : GUICOMMON_BRAND_RED);
             watchSaveBtn_timer->start(2000);
             break;
 
@@ -3607,7 +3607,7 @@ void PlotMenu::newLineReceived(const QString &line)
                         updateWindowSamples();
                         ui->startStopBtn->setEnabled(getWatchChannelCount() > 0);
 
-                        changePushButtonBgColor(ui->readWatchBtn, QColor(0x53c653));
+                        changePushButtonBgColor(ui->readWatchBtn, GUICOMMON_BRAND_GREEN);
                         watchInfoBtn_timer->start(2000);
                         cmdType = Cli::CommandType::Unknown;
                         return;

@@ -38,7 +38,7 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 // Status bar colours: port closed, open, lost (device removed without disconnect)
-#define MAINWINDOW_STATUS_CLOSED    ( "#546670" )  // Gray
+#define MAINWINDOW_STATUS_CLOSED    ( "#6a6a6c" )  // Gray
 #define MAINWINDOW_STATUS_OPEN      ( "#1f9d4d" )  // Green
 #define MAINWINDOW_STATUS_LOST      ( "#e02424" )  // Red
 
@@ -236,9 +236,9 @@ MainWindow::MainWindow(QWidget *parent)
     // Add the container widget to the status bar
     ui->statusbar->addPermanentWidget(container, 1);
 
-    statusBarLeftLabel->setStyleSheet(    "QLabel { background-color: #546670; color: white; font-size: 14px; font-weight: normal; }" );
-    statusBarCentralLabel->setStyleSheet( "QLabel { background-color: #546670; color: white; font-size: 14px; font-weight: normal; }" );
-    statusBarRigthLabel->setStyleSheet(   "QLabel { background-color: #546670; color: white; font-size: 14px; font-weight: normal; }" );
+    statusBarLeftLabel->setStyleSheet(    "QLabel { background-color: #6a6a6c; color: white; font-size: 14px; font-weight: normal; }" );
+    statusBarCentralLabel->setStyleSheet( "QLabel { background-color: #6a6a6c; color: white; font-size: 14px; font-weight: normal; }" );
+    statusBarRigthLabel->setStyleSheet(   "QLabel { background-color: #6a6a6c; color: white; font-size: 14px; font-weight: normal; }" );
 
     statusBarRigthLabel->clear();
 

@@ -38,7 +38,6 @@
 
 constexpr QColor NAVIGATIONBUTTON_BG(     0x30, 0x30, 0x31 );   // Navigation column
 constexpr QColor NAVIGATIONBUTTON_ACTIVE( 0x48, 0x48, 0x4a );   // Tile of the shown page
-constexpr QColor NAVIGATIONBUTTON_DOT(    0x2e, 0xa0, 0x43 );   // Update available
 
 ////////////////////////////////////////////////////////////////////////////////
 // Functions
@@ -195,7 +194,7 @@ void NavigationButton::paintEvent(QPaintEvent *event)
     const QRectF  badge( tile.right() - w + 2, tile.bottom() - h + 1, w, h );
 
     p.setPen( QPen( m_active ? NAVIGATIONBUTTON_ACTIVE : NAVIGATIONBUTTON_BG, 2 ));
-    p.setBrush( text.isEmpty() ? NAVIGATIONBUTTON_DOT : GUICOMMON_BRAND_ACCENT );
+    p.setBrush( text.isEmpty() ? GUICOMMON_BRAND_GREEN : GUICOMMON_BRAND_ACCENT );
     p.drawRoundedRect( badge.adjusted( -1, -1, 1, 1 ), h / 2 + 1, h / 2 + 1 );
 
     p.setPen( Qt::white );

@@ -362,7 +362,7 @@ void AboutMenu::askToUpdate(const bool startup)
         }
     }
     if ( list ) notes += "</ul>";
-    if ( cut  ) notes += "<p style='color: #95a6a6'>Full change log on the About page after the update.</p>";
+    if ( cut  ) notes += "<p style='color: #9d9d9d'>Full change log on the About page after the update.</p>";
 
     QMessageBox box( window());
     box.setWindowTitle( "Update available" );

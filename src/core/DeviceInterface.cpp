@@ -46,14 +46,14 @@
 
 // PDF: resolution and colours for paper (Gray text, accent headings)
 #define DEVICEINTERFACE_PDF_DPI         ( 300 )
-#define DEVICEINTERFACE_PDF_TEXT        "#2b3338"
-#define DEVICEINTERFACE_PDF_DIM         "#546670"
+#define DEVICEINTERFACE_PDF_TEXT        "#2b2b2b"
+#define DEVICEINTERFACE_PDF_DIM         "#6a6a6c"
 #define DEVICEINTERFACE_PDF_ACCENT        "#297aa0"
 #define DEVICEINTERFACE_PDF_CODE        "#1f4150"
-#define DEVICEINTERFACE_PDF_HEADER      "#546670"
-#define DEVICEINTERFACE_PDF_BOX         "#e9f0f0"
+#define DEVICEINTERFACE_PDF_HEADER      "#6a6a6c"
+#define DEVICEINTERFACE_PDF_BOX         "#e7e7e7"
 #define DEVICEINTERFACE_PDF_ROW_EVEN    "#ffffff"
-#define DEVICEINTERFACE_PDF_ROW_ODD     "#f2f6f6"
+#define DEVICEINTERFACE_PDF_ROW_ODD     "#f5f5f5"
 
 ////////////////////////////////////////////////////////////////////////////////
 // Variables
