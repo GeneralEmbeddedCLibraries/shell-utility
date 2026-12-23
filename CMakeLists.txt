@@ -39,6 +39,7 @@ set(APP_SOURCES
     src/menus/CliMenu.h src/menus/CliMenu.cpp src/menus/CliMenu.ui
     src/menus/ComMenu.h src/menus/ComMenu.cpp src/menus/ComMenu.ui
     src/menus/ControlMenu.h src/menus/ControlMenu.cpp
+    src/menus/NavigationButton.h src/menus/NavigationButton.cpp
     src/menus/ParMenu.h src/menus/ParMenu.cpp src/menus/ParMenu.ui
     src/menus/ParTreeView.h src/menus/ParTreeView.cpp
     src/menus/PlotMenu.h src/menus/PlotMenu.cpp src/menus/PlotMenu.ui

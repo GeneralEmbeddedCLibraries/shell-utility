@@ -25,7 +25,7 @@ cp -r "$usr/bin" "$usr/lib" "$usr/plugins" "$app/"
 ln -s /opt/shell-utility/bin/Shell_Utility "$root/usr/bin/shell-utility"
 sed 's/^Exec=.*/Exec=shell-utility/' resources/linux/shell-utility.desktop > "$root/usr/share/applications/shell-utility.desktop"
 cp resources/icons/app_icon.png "$root/usr/share/icons/hicolor/256x256/apps/shell-utility.png"
-cp LICENSE THIRD_PARTY.md licenses/GPL-3.0.txt "$root/usr/share/doc/shell-utility/"
+cp LICENSE THIRD_PARTY.md licenses/*.txt "$root/usr/share/doc/shell-utility/"
 cp LICENSE "$root/usr/share/doc/shell-utility/copyright"
 chmod -R u=rwX,go=rX "$root"
 find "$root/usr/share" -type f -exec chmod 644 {} +

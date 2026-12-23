@@ -36,87 +36,19 @@
        <number>0</number>
       </property>
       <item>
-       <widget class="QPushButton" name="comNavigationBtn">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="minimumSize">
-         <size>
-          <width>50</width>
-          <height>50</height>
-         </size>
-        </property>
-        <property name="text">
-         <string>COM</string>
-        </property>
-       </widget>
+       <widget class="NavigationButton" name="comNavigationBtn"/>
       </item>
       <item>
-       <widget class="QPushButton" name="cliNavigationBtn">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="minimumSize">
-         <size>
-          <width>50</width>
-          <height>50</height>
-         </size>
-        </property>
-        <property name="text">
-         <string>CLI</string>
-        </property>
-       </widget>
+       <widget class="NavigationButton" name="cliNavigationBtn"/>
       </item>
       <item>
-       <widget class="QPushButton" name="parNavigationBtn">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="minimumSize">
-         <size>
-          <width>50</width>
-          <height>50</height>
-         </size>
-        </property>
-        <property name="text">
-         <string>PAR</string>
-        </property>
-       </widget>
+       <widget class="NavigationButton" name="parNavigationBtn"/>
       </item>
       <item>
-       <widget class="QPushButton" name="plotNavigationBtn">
-        <property name="minimumSize">
-         <size>
-          <width>50</width>
-          <height>50</height>
-         </size>
-        </property>
-        <property name="text">
-         <string>PLOT</string>
-        </property>
-       </widget>
+       <widget class="NavigationButton" name="plotNavigationBtn"/>
       </item>
       <item>
-       <widget class="QPushButton" name="ctrlNavigationBtn">
-        <property name="minimumSize">
-         <size>
-          <width>50</width>
-          <height>50</height>
-         </size>
-        </property>
-        <property name="text">
-         <string>CTRL</string>
-        </property>
-       </widget>
+       <widget class="NavigationButton" name="ctrlNavigationBtn"/>
       </item>
       <item>
        <spacer name="verticalSpacer">
@@ -132,36 +64,10 @@
        </spacer>
       </item>
       <item>
-       <widget class="QPushButton" name="settingsNavigationBtn">
-        <property name="minimumSize">
-         <size>
-          <width>50</width>
-          <height>50</height>
-         </size>
-        </property>
-        <property name="toolTip">
-         <string>Settings</string>
-        </property>
-        <property name="text">
-         <string/>
-        </property>
-       </widget>
+       <widget class="NavigationButton" name="settingsNavigationBtn"/>
       </item>
       <item>
-       <widget class="QPushButton" name="aboutNavigationBtn">
-        <property name="minimumSize">
-         <size>
-          <width>50</width>
-          <height>50</height>
-         </size>
-        </property>
-        <property name="toolTip">
-         <string>About</string>
-        </property>
-        <property name="text">
-         <string/>
-        </property>
-       </widget>
+       <widget class="NavigationButton" name="aboutNavigationBtn"/>
       </item>
      </layout>
     </item>
@@ -194,6 +100,13 @@
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>NavigationButton</class>
+   <extends>QPushButton</extends>
+   <header>menus/NavigationButton.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

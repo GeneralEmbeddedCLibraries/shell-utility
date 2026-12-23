@@ -56,7 +56,7 @@ try
     Invoke-Step "Deploy" { cmake --install build/release --prefix $stageDir }
     if (-not (Test-Path (Join-Path $stageDir "bin/Shell_Utility.exe"))) { throw "Deploy did not produce bin/Shell_Utility.exe" }
 
-    Copy-Item scripts/install.ps1, scripts/install.cmd, resources/icons/app_icon.ico, LICENSE, THIRD_PARTY.md, licenses/GPL-3.0.txt $stageDir
+    Copy-Item scripts/install.ps1, scripts/install.cmd, resources/icons/app_icon.ico, LICENSE, THIRD_PARTY.md, licenses/GPL-3.0.txt, licenses/Tabler-Icons-MIT.txt $stageDir
 
     @"
 Shell utility v$version

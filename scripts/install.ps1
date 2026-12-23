@@ -89,7 +89,7 @@ Stop-IfRunning
 if (Test-Path $installDir) { Remove-Item $installDir -Recurse -Force }
 New-Item -ItemType Directory -Path $installDir | Out-Null
 
-foreach ($item in @("bin", "plugins", "translations", "README.txt", "LICENSE", "THIRD_PARTY.md", "GPL-3.0.txt", "install.ps1", "app_icon.ico"))
+foreach ($item in @("bin", "plugins", "translations", "README.txt", "LICENSE", "THIRD_PARTY.md", "GPL-3.0.txt", "Tabler-Icons-MIT.txt", "install.ps1", "app_icon.ico"))
 {
     $path = Join-Path $sourceDir $item
     if (Test-Path $path) { Copy-Item $path -Destination $installDir -Recurse -Force }

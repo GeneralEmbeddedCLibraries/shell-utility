@@ -54,114 +54,6 @@ QPushButton:pressed
 }
 
 
-QPushButton#comNavigationBtn
-{
-    /* Common properties for all QPushButton instances */
-
-    /* Background color */
-    background-color: #303031;
-
-    /* Text color */
-    color: #95a6a6;
-
-    /* No border */
-    border: none;
-
-    /* Font */
-    font-family: "Montserrat";
-    font-size:   17px;
-    font-weight: normal;
-
-    width: 50px;
-}
-
-QPushButton#cliNavigationBtn
-{
-    /* Common properties for all QPushButton instances */
-
-    /* Background color */
-    background-color: #303031;
-
-    /* Text color */
-    color: #95a6a6;
-
-    /* No border */
-    border: none;
-
-    /* Font */
-    font-family: "Montserrat";
-    font-size:   17px;
-    font-weight: normal;
-
-    width: 50px;
-}
-
-QPushButton#parNavigationBtn
-{
-    /* Common properties for all QPushButton instances */
-
-    /* Background color */
-    background-color: #303031;
-
-    /* Text color */
-    color: #95a6a6;
-
-    /* No border */
-    border: none;
-
-    /* Font */
-    font-family: "Montserrat";
-    font-size:   17px;
-    font-weight: normal;
-
-    width: 50px;
-}
-
-QPushButton#plotNavigationBtn
-{
-    /* Common properties for all QPushButton instances */
-
-    /* Background color */
-    background-color: #303031;
-
-    /* Text color */
-    color: #95a6a6;
-
-    /* No border */
-    border: none;
-
-    /* Font */
-    font-family: "Montserrat";
-    font-size:   17px;
-    font-weight: normal;
-
-    width: 50px;
-}
-
-
-QPushButton#aboutNavigationBtn,
-QPushButton#settingsNavigationBtn
-{
-    /* Common properties for all QPushButton instances */
-
-    /* Background color */
-    background-color: #303031;
-
-    /* Text color */
-    color: #95a6a6;
-
-    /* No border */
-    border: none;
-
-    /* Font */
-    font-family: "Montserrat";
-    font-size:   17px;
-    font-weight: normal;
-
-    width: 50px;
-}
-
-
 QHeaderView
 {
     /* Font */
@@ -332,18 +224,6 @@ QLineEdit#cliCmdLineEdit:focus
  *    card, cardTitle, fieldName, fieldValue, separator,
  *    primary, secondary
  * ------------------------------------------------------------------------- */
-
-QPushButton#ctrlNavigationBtn
-{
-    background-color: #303031;
-    color: #95a6a6;
-    border: none;
-    font-family: "Montserrat";
-    font-size:   17px;
-    font-weight: normal;
-    width: 50px;
-}
-
 
 /* Card container */
 QGroupBox[card="true"]

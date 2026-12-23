@@ -57,73 +57,6 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 ////////////////////////////////////////////////////////////////////////////////
-/*!
-* @brief    Paint a navigation button in the active (selected) style
-*
-* @param[in]    btn     - Navigation push button to style
-* @return       void
-*/
-////////////////////////////////////////////////////////////////////////////////
-void MainWindow_NavButtonPaintActive(QPushButton *btn)
-{
-    btn->setStyleSheet( "background-color: #1e1e1e; color: #ffffff; font-weight: bold; border-left: 3px solid #297aa0;" );
-}
-
-////////////////////////////////////////////////////////////////////////////////
-/*!
-* @brief    Paint a navigation button in the inactive (deselected) style
-*
-* @param[in]    btn     - Navigation push button to style
-* @return       void
-*/
-////////////////////////////////////////////////////////////////////////////////
-void MainWindow_NavButtonPaintNonActive(QPushButton *btn)
-{
-    btn->setStyleSheet( "background-color: #303031; color: #95a6a6; font-weight: normal; border-left: 3px solid transparent;" );
-}
-
-////////////////////////////////////////////////////////////////////////////////
-/*!
-* @brief    Icon of the About navigation button: "i" in a circle
-*
-*           Drawn at twice the shown size, so it stays sharp on high DPI.
-*
-* @param[in]    badge   - Dot at the top right: update available
-* @return       Icon
-*/
-////////////////////////////////////////////////////////////////////////////////
-static QIcon MainWindow_InfoIcon(const bool badge)
-{
-    QPixmap pix( 52, 52 );
-    pix.fill( Qt::transparent );
-
-    QPainter p( &pix );
-    p.setRenderHint( QPainter::Antialiasing );
-
-    const QColor color( 0xb0, 0xb0, 0xb0 );
-
-    // Circle
-    p.setPen( QPen( color, 3.5 ));
-    p.setBrush( Qt::NoBrush );
-    p.drawEllipse( QPointF( 26, 26 ), 21, 21 );
-
-    // "i": dot and stem
-    p.setPen( Qt::NoPen );
-    p.setBrush( color );
-    p.drawEllipse( QPointF( 26, 15.5 ), 3, 3 );
-    p.drawRoundedRect( QRectF( 23.5, 22, 5, 17 ), 2, 2 );
-
-    if ( badge )
-    {
-        p.setPen( QPen( QColor( 0x30, 0x30, 0x31 ), 3 ));
-        p.setBrush( QColor( 0x2e, 0xa0, 0x43 ));
-        p.drawEllipse( QPointF( 42, 10 ), 8, 8 );
-    }
-
-    return QIcon( pix );
-}
-
-////////////////////////////////////////////////////////////////////////////////
 /**
 * @} <!-- END GROUP -->
 */
@@ -173,27 +106,28 @@ MainWindow::MainWindow(QWidget *parent)
     // Navigation buttons, their main widgets and the page names shown in the band
     struct Navigation
     {
-        QPushButton *button;
-        QWidget     *page;
-        QString      title;
+        NavigationButton *button;
+        QWidget          *page;
+        QString           title;
+        QString           icon;
     };
     const QList<Navigation> navigation =
     {
-        { ui->comNavigationBtn,     &ComMenu,     "Communication"           },
-        { ui->cliNavigationBtn,     &CliMenu,     "Command Line Interface"  },
-        { ui->parNavigationBtn,     &ParMenu,     "Parameters"              },
-        { ui->plotNavigationBtn,    &PlotMenu,    "Plot"                    },
-        { ui->ctrlNavigationBtn,    &ControlMenu, "Control"                 },
-        { ui->settingsNavigationBtn, &SettingsMenu, "Settings"              },
-        { ui->aboutNavigationBtn,   &AboutMenu,   "About"                   },
+        { ui->comNavigationBtn,      &ComMenu,      "Communication",          "com"      },
+        { ui->cliNavigationBtn,      &CliMenu,      "Command Line Interface", "cli"      },
+        { ui->parNavigationBtn,      &ParMenu,      "Parameters",             "par"      },
+        { ui->plotNavigationBtn,     &PlotMenu,     "Plot",                   "plot"     },
+        { ui->ctrlNavigationBtn,     &ControlMenu,  "Control",                "ctrl"     },
+        { ui->settingsNavigationBtn, &SettingsMenu, "Settings",               "settings" },
+        { ui->aboutNavigationBtn,    &AboutMenu,    "About",                  "about"    },
     };
 
     // On navigation button press show its main widget and paint it as active
     for ( const auto &nav : navigation )
     {
-        QPushButton  *btn   = nav.button;
-        QWidget      *page  = nav.page;
-        const QString title = nav.title;
+        NavigationButton *btn   = nav.button;
+        QWidget          *page  = nav.page;
+        const QString     title = nav.title;
 
         connect( btn, &QPushButton::clicked, [this, btn, page, title]()
         {
@@ -203,25 +137,17 @@ MainWindow::MainWindow(QWidget *parent)
             // Page in its own window: bring that window to the front
             if ( popOutPages.value( page ).window ) showPopOut( page );
 
-            // setStyleSheet() re-polishes a widget against the whole app
-            // stylesheet, so only the two buttons that change are restyled
-            if ( btn == activeNavBtn ) return;
-
-            if ( nullptr != activeNavBtn )
-                MainWindow_NavButtonPaintNonActive( activeNavBtn );
-
-            MainWindow_NavButtonPaintActive( btn );
+            activeNavBtn->setActive( false );
+            btn->setActive( true );
             activeNavBtn = btn;
         });
 
-        // Room for the label next to the active accent border
-        btn->setMinimumWidth( 64 );
-        MainWindow_NavButtonPaintNonActive( btn );
+        btn->setPage( ":/icons/navigation/" + nav.icon + ".png", title );
     }
 
     // Default state of navigation button
-    MainWindow_NavButtonPaintActive( ui->comNavigationBtn );
     activeNavBtn = ui->comNavigationBtn;
+    activeNavBtn->setActive( true );
     // Always starts on COM, the last page is not restored
     brandTitle->setText( navigation.first().title );
 
@@ -327,12 +253,6 @@ MainWindow::MainWindow(QWidget *parent)
     centralLableClearTimer = new QTimer(this);
     connect(centralLableClearTimer, &QTimer::timeout, this, &MainWindow::centralLableClearTimerCb);
 
-    // Settings and About sit at the bottom of the navigation, as icons
-    ui->settingsNavigationBtn->setIcon( settingsIcon( QColor( 0xb0, 0xb0, 0xb0 )));
-    ui->settingsNavigationBtn->setIconSize( QSize( 26, 26 ));
-    ui->aboutNavigationBtn->setIcon( MainWindow_InfoIcon( false ));
-    ui->aboutNavigationBtn->setIconSize( QSize( 26, 26 ));
-
     // Parameter view: tree or table, set on the Settings page
     ParMenu.setTreeView( SettingsMenu.parameterTreeView());
     connect( &SettingsMenu, &SettingsMenu::parameterViewChanged, &ParMenu, &ParMenu::setTreeView );
@@ -340,7 +260,7 @@ MainWindow::MainWindow(QWidget *parent)
     // Online update: badge when available, checked shortly after startup
     connect( &AboutMenu, &AboutMenu::updateAvailable, this, [this]( bool available )
     {
-        ui->aboutNavigationBtn->setIcon( MainWindow_InfoIcon( available ));
+        ui->aboutNavigationBtn->setDot( available );
         ui->aboutNavigationBtn->setToolTip( available ? "About - update available" : "About" );
     });
     connect( &ComMenu, &ComMenu::ComPortOpen,   &AboutMenu, [this]() { AboutMenu.setPortOpen( true );  });
@@ -830,6 +750,7 @@ void MainWindow::updateStatusCounters(void)
     // Show "CTRL" button only when at least one parameter has been loaded.
     // PLOT is always shown: imported stream files are viewed without a device.
     ui->ctrlNavigationBtn->setVisible( ParMenu.getNumberOfParams() > 0 );
+    ui->plotNavigationBtn->setCount( PlotMenu.getWatchChannelCount());
 }
 
 ////////////////////////////////////////////////////////////////////////////////
