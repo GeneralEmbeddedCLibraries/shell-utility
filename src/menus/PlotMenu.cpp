@@ -2264,13 +2264,10 @@ void PlotMenu::updateStreamIndicator()
     // Called by disableAllWidgets() from the constructor, before the label exists
     if (!m_streamLabel) return;
 
-    // Handle shows the streaming state too, for a collapsed sidebar
-    // (re-polished only on a change)
+    // The handle's tooltip tells the streaming state too, for a collapsed sidebar
     if (m_sidebarHandle && m_sidebarHandle->property("streaming").toBool() != plotRunning)
     {
         m_sidebarHandle->setProperty("streaming", plotRunning);
-        m_sidebarHandle->style()->unpolish(m_sidebarHandle);
-        m_sidebarHandle->style()->polish(m_sidebarHandle);
         updateSidebarHandle();
     }
 

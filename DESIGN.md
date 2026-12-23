@@ -27,13 +27,12 @@ lost. The greys are neutral, without a tint. Do not add another shade of these.
 
 | Surface | Used for |
 |---|---|
-| `#323233` | Header band with the page name and the logo |
 | `#303031` | Navigation column |
 | `#1e1e1e` | Page background, input fields, consoles |
 | `#252526` | Cards, dialogs, popups |
 | `#2d2d30` | Table headers, CTRL controls |
 | `#3c3c3c` | Secondary buttons, separators, slider grooves |
-| `#1b5069`, `#174054`, `#143342` | PAR group bars, level 1 to 3 (a closed group in the tree has the color of level 2) |
+| `#1b5069`, `#174054`, `#143342` | PAR group bars, level 1 to 3 (a closed group in the tree has the color of level 2); level 1 also on the PLOT sidebar handle |
 
 Changed values are light blue `#62b6d9` (`GUICOMMON_TABLE_FG_CHANGED`), because the
 accent is too dark for text. Success and warning texts: `#53c653`, `#e5c07b`.
@@ -44,14 +43,15 @@ Montserrat (`GUICOMMON_FONT_FAMILY`), embedded as Regular, Italic and Bold and
 registered in `main.cpp`. Consoles use Consolas. Symbols that Montserrat lacks use
 Segoe UI Symbol. Both have Linux substitutes, set in `main.cpp`.
 
-Sizes (px): header 20 bold, card title 16, buttons 16 bold, section title 14,
+Sizes (px): card title 16, buttons 16 bold, section title 14,
 card text and inputs 14, tables 12.
 
 ## Window layout
 
-Navigation column on the left, a header band above the page with its name and the
-logo, status bar below. Pages are cards on the page background: a `QGroupBox`
-with property `card` = `true`. Pages have no titles of their own.
+Navigation column on the left, status bar below, the page takes the rest. There is
+no header: the active icon and its tooltip name the page. Pages are cards on the
+page background: a `QGroupBox` with property `card` = `true`. Pages have no titles
+of their own.
 
 ## Widget conventions
 
