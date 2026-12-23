@@ -52,6 +52,7 @@ Command names are in [src/comm/Cli.cpp](src/comm/Cli.cpp). Answers are not tagge
 ### Differences between the systems
 
 - `main.cpp` uses X11 (`xcb`) on Linux, because Wayland does not let a program place its windows. It also gives Consolas and Segoe UI Symbol Linux substitutes.
+- Ubuntu package: `scripts/build_deb.sh` packs `build/AppDir` (from `build_appimage.sh`) with its own Qt into `/opt/shell-utility`; `scripts/build_apt_repo.sh` builds the signed apt repository, published by `.github/workflows/apt.yml`. apt updates such a copy, so `AppUpdater::isAptPackage` makes "Update now" show the command.
 - `installDesktopEntry` in `main.cpp` adds the menu entry and desktop icon of the AppImage; on Windows `install.ps1` makes the shortcuts.
 - `ComMenu::checkPortAccess` tells a Linux user how to join group `dialout`.
 

@@ -400,7 +400,8 @@ void AboutMenu::askToUpdate(const bool startup)
 * @brief    Download and install the available version
 *
 *           A copy that cannot replace itself (a build, an unzipped release)
-*           offers the release file in the browser instead.
+*           offers the release file in the browser instead. The Ubuntu
+*           package is updated by apt.
 *
 * @return   void
 */
@@ -408,6 +409,16 @@ void AboutMenu::askToUpdate(const bool startup)
 void AboutMenu::startUpdate(void)
 {
     const AppUpdater::Release &release = m_updater->release();
+
+    if ( AppUpdater::isAptPackage())
+    {
+        QMessageBox box( QMessageBox::Information, "Update",
+                         "Shell utility was installed with apt. Update it in a terminal:\n\n"
+                         "sudo apt update && sudo apt install shell-utility", QMessageBox::Ok, window());
+        box.setTextInteractionFlags( Qt::TextSelectableByMouse );
+        box.exec();
+        return;
+    }
 
     if ( !AppUpdater::isInstalled())
     {

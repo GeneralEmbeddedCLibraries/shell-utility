@@ -69,6 +69,7 @@ public:
     const Release &release      (void) const { return m_release; }
 
     static bool    isInstalled  (void);
+    static bool    isAptPackage (void);
 
 signals:
     void checkFinished      (const QString &error);

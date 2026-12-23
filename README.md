@@ -22,7 +22,15 @@ architecture.
 - **Windows:** unzip the release and double-click `install.cmd` (no
   administrator rights). It adds Desktop and Start menu shortcuts. The tool is not code-signed, so Windows may warn: click
   "More info", then "Run anyway".
-- **Ubuntu:** put the AppImage in a folder of your own, make it executable
+- **Ubuntu:** add the repository once, then install. New versions come with the
+  normal system updates.
+
+  ```
+  sudo wget -O /etc/apt/sources.list.d/shell-utility.sources https://zigami.github.io/shell-utility/shell-utility.sources
+  sudo apt update && sudo apt install shell-utility
+  ```
+
+- **Ubuntu without installing:** put the AppImage in a folder of your own, make it executable
   (`chmod +x`) and start it. The first start adds it to the application menu
   and puts an icon on the desktop.
 
@@ -69,14 +77,28 @@ GitHub builds the releases (`.github/workflows/release.yml`).
    the update question.
 3. Commit, tag it `x.y.z` or `vx.y.z` on `master` (git flow: finish the release
    branch) and push the tag.
-4. GitHub builds the Windows zip, the AppImage and `latest.json`, and drafts a
-   release. Check it and press Publish.
+4. GitHub builds the Windows zip, the AppImage, the Ubuntu package and
+   `latest.json`, and drafts a release. Check it and press Publish.
+5. The workflow "Apt repository" then puts the package into the apt repository.
 
 Installed copies read `latest.json` of the newest published release at start and
 offer the update. The address is `APP_UPDATE_URL` in `CMakeLists.txt`; it must
 name this repository, and the repository must be public.
 
 `scripts/release.ps1` builds only the Windows zip, for a test on your own PC.
+
+### Apt repository, set up once
+
+The repository is on GitHub Pages (branch `gh-pages`) and holds the newest five
+releases. On the free GitHub plan the project must be public for this.
+
+1. Make the signing key on Ubuntu or WSL: `scripts/make_apt_key.sh ~/apt-key.asc`.
+2. Copy the content of that file into a new secret `APT_SIGNING_KEY` (Settings >
+   Secrets and variables > Actions).
+3. Keep the file in a safe place and never commit it. With a new key every user
+   must add the repository again.
+4. After the first published release: Settings > Pages > Deploy from a branch >
+   `gh-pages`.
 
 ## Licence
 
