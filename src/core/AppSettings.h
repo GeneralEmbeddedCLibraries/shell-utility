@@ -45,7 +45,7 @@ namespace AppSettingsKey
     // PAR
     constexpr const char *ParTreeSplit      = "par/treeSplit";             // Splitter state
     constexpr const char *ParTreeColumns    = "par/treeColumns";           // Value, unit widths
-    constexpr const char *ParTableColumns   = "par/tableColumns";          // ID, name, value, unit widths
+    constexpr const char *ParTableColumns   = "par/tableWidths";           // ID, name, value, unit widths
     constexpr const char *ParOnlyChanged    = "par/showOnlyChanged";
     constexpr const char *ParHideGroups     = "par/hideGroups";
 
