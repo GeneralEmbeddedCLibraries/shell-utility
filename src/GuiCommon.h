@@ -92,14 +92,14 @@ const QFont GUICOMMON_TABLE_FONT_NORMAL( GUICOMMON_FONT_FAMILY, 12, QFont::Norma
 // NOTE: QFont doesn't have a constexpr constructor!
 const QFont GUICOMMON_TABLE_FONT_ITALIC( GUICOMMON_FONT_FAMILY, 12, QFont::Normal, true );
 
-// Header (group) table line background color: the accent a bit darker, so the
+// Header (group) table line background color: the accent darker, so the
 // bars do not compete with the buttons
-constexpr QColor GUICOMMON_TABLE_HEADER_COLOR( 0x21, 0x63, 0x82 );
+constexpr QColor GUICOMMON_TABLE_HEADER_COLOR( 0x1b, 0x50, 0x69 );
 
 // Subgroupe bars (PAR, level 2 and 3): darker steps of the accent, so the
 // level reads by brightness, not only by indent; also their side rails
-constexpr QColor GUICOMMON_TABLE_HEADER_COLOR_L2( 0x1b, 0x4e, 0x67 );
-constexpr QColor GUICOMMON_TABLE_HEADER_COLOR_L3( 0x18, 0x3d, 0x4f );
+constexpr QColor GUICOMMON_TABLE_HEADER_COLOR_L2( 0x17, 0x40, 0x54 );
+constexpr QColor GUICOMMON_TABLE_HEADER_COLOR_L3( 0x14, 0x33, 0x42 );
 
 // Status/info text colors (CSS); success and warning stay green and amber,
 // the brand has no colours for them
