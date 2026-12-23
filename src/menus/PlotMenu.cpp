@@ -321,6 +321,7 @@ PlotMenu::PlotMenu(QWidget *parent)
     // ---- Plot card ----
     QGroupBox *plotCard = new QGroupBox(this);
     plotCard->setProperty("card", true);
+    plotCard->setObjectName("plotCard");    // background of the plots in style.css
     m_plotCard = plotCard;
 
     // ---- Initialise all 5 QCustomPlot panels ----

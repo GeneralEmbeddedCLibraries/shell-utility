@@ -1077,6 +1077,19 @@ QMenu::separator
     margin: 4px 8px;
 }
 
+/* CLI, PLOT: the card has the colour of the console or plots in it */
+QGroupBox[card="true"]#cliConsoleBox,
+QGroupBox[card="true"]#plotCard
+{
+    background-color: #1e1e1e;
+}
+
+/* One frame around the console, not two */
+QGroupBox[card="true"]#cliConsoleBox QPlainTextEdit
+{
+    border: none;
+}
+
 /* CLI: find bar over the console */
 QGroupBox[card="true"] QFrame#cliFindBar
 {
