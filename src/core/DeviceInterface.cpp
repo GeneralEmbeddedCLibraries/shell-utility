@@ -225,7 +225,7 @@ static const QVector<DeviceInterfaceArea> gs_areas =
         "CLI", "Command Line Interface page buttons",
         {
             { "help", "",
-              "Any text, shown as it is",
+              "Any text, shown as it is. Tab offers the commands of lines with a name, at least two spaces and a description.",
               "Help button",
               false, true },
 

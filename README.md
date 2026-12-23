@@ -4,7 +4,7 @@ Desktop tool for embedded devices with a command line on a serial port, for
 Windows and Ubuntu (24.04 and 26.04):
 
 - **COM**: port list, connect, automatic reconnect
-- **CLI**: console with custom commands
+- **CLI**: console with completion (Tab), history search (Ctrl+R), find (Ctrl+F) and custom commands
 - **PAR**: device parameters as a tree or a table
 - **PLOT**: live plots and recording to CSV
 - **CTRL**: control cards for parameters

@@ -28,8 +28,10 @@
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QMessageBox>
+#include <QRegularExpression>
 #include <QTextStream>
 
+#include "comm/Cli.h"
 #include "core/Common.h"
 #include "GuiCommon.h"
 #include "core/AppSettings.h"
@@ -55,6 +57,9 @@ constexpr QColor GUICOMMON_CONSOLE_DEV_TEXT_COLOR( 0xcc, 0xcc, 0xcc );
 
 // Custom command buttons show at most this width of their command
 #define CLIMENU_CUSTOM_BTN_TEXT_W   ( 220 )
+
+// The answer to "help" ends when no command came for this long, in ms
+#define CLIMENU_HELP_TIMEOUT_MS     ( 2000 )
 
 ////////////////////////////////////////////////////////////////////////////////
 /**
@@ -121,6 +126,8 @@ CliMenu::CliMenu(QWidget *parent)
     // settings, or the old commands would come back.
     CliConsole * console = ui->cliConsoleTextEdit;
     console->setHistory( AppSettings::value( AppSettingsKey::CliHistory ).toStringList());
+
+    console->setCommands( Cli::commandNames());
 
     connect( console, &CliConsole::commandEntered, this, &CliMenu::sendCommand );
     connect( console, &CliConsole::inputDropped,   this, [this](const QString &text) { printPromptLine( text + "^C" ); });
@@ -196,7 +203,15 @@ void CliMenu::sendCommand(const QString &cmd)
 {
     printPromptLine( cmd );
 
-    if ( !cmd.isEmpty()) emit transmitCommand( cmd );
+    if ( cmd.isEmpty()) return;
+
+    m_helpPending = ( "help" == cmd.trimmed());
+    if ( m_helpPending )
+    {
+        m_deviceCommands.clear();
+        m_helpTimer.start();
+    }
+    emit transmitCommand( cmd );
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -344,6 +359,35 @@ void CliMenu::disableAllWidgets()
 
 ////////////////////////////////////////////////////////////////////////////////
 /*!
+* @brief    Line of the answer to "help": its command is offered by Tab
+*
+*           A line is "name    description": at least two spaces, a tab or " - "
+*           after the name.
+*
+* @param[in]    line    - Received line
+* @return   void
+*/
+////////////////////////////////////////////////////////////////////////////////
+void CliMenu::learnCommand(const QString &line)
+{
+    if ( m_helpTimer.elapsed() > CLIMENU_HELP_TIMEOUT_MS )
+    {
+        m_helpPending = false;
+        return;
+    }
+
+    static const QRegularExpression helpRe( "^\\s*([A-Za-z_]\\w*)(?:\\s{2,}|\\t| - )\\s*\\S" );
+
+    const QRegularExpressionMatch match = helpRe.match( line );
+    if ( !match.hasMatch()) return;
+
+    m_helpTimer.start();
+    m_deviceCommands.append( match.captured( 1 ));
+    ui->cliConsoleTextEdit->setCommands( Cli::commandNames() + m_deviceCommands );
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*!
 * @brief    New line received from device — classify and print with colour coding
 *
 *           Lines containing "ERR" are printed red, "WAR" yellow, everything
@@ -355,6 +399,8 @@ void CliMenu::disableAllWidgets()
 ////////////////////////////////////////////////////////////////////////////////
 void CliMenu::newLineReceived(const QString &line)
 {
+    if ( m_helpPending ) learnCommand( line );
+
     if ( -1 != line.indexOf( "ERR" ))
     {
         printError( line );

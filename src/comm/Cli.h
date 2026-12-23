@@ -74,6 +74,9 @@ public:
     };
 
     QString getCommandName(const CommandType cmd);
+
+    // Names of all commands above
+    static QStringList commandNames(void);
 };
 
 #endif // CLI_H
