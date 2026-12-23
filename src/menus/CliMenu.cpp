@@ -22,15 +22,12 @@
 #include "CliMenu.h"
 #include "ui_CliMenu.h"
 
-#include <QDebug>
-#include <QQueue>
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QMessageBox>
-#include <QScrollBar>
 #include <QTextStream>
 
 #include "core/Common.h"
@@ -47,25 +44,14 @@
 // Definitions
 ////////////////////////////////////////////////////////////////////////////////
 
-// Console keeps at most this many lines
-#define CLIMENU_CONSOLE_MAX_LINES   ( 20000 )
-
 // Shell utility command text color
 constexpr QColor GUICOMMON_CONSOLE_CMD_TEXT_COLOR( 0x62, 0xb6, 0xd9 );
 
+// Prompt before a typed command
+constexpr QColor GUICOMMON_CONSOLE_PROMPT_COLOR( 0x53, 0xc6, 0x53 );
+
 // Device response text color
 constexpr QColor GUICOMMON_CONSOLE_DEV_TEXT_COLOR( 0xcc, 0xcc, 0xcc );
-
-// Console font bold
-const QFont GUICOMMON_CONSOLE_FONT_BOLD( "Consolas", 13, QFont::Bold, false );
-
-// Console font normal
-const QFont GUICOMMON_CONSOLE_FONT_NORMAL( "Consolas", 13, QFont::Normal, false );
-
-/**
- *  Number of CLI commands retained in the history FIFO
- */
-#define CLI_CFG_CMD_HISTORY_DEPTH   ( 10 )
 
 // Custom command buttons show at most this width of their command
 #define CLIMENU_CUSTOM_BTN_TEXT_W   ( 220 )
@@ -111,9 +97,6 @@ CliMenu::CliMenu(QWidget *parent)
     titleRow->addWidget( m_popOutBtn );
     ui->cliOptionsLayout->insertLayout( titleIdx, titleRow );
 
-    // Bounded console: oldest lines drop out, so long sessions stay fast
-    ui->cliConsoleTextEdit->setMaximumBlockCount( CLIMENU_CONSOLE_MAX_LINES );
-
     // System commands at the bottom of the options card next to the console,
     // the space above them is taken by this spacer (see updateOptionsSpacer)
     m_systemSpacer = new QSpacerItem( 0, 0, QSizePolicy::Minimum, QSizePolicy::Fixed );
@@ -134,19 +117,17 @@ CliMenu::CliMenu(QWidget *parent)
         addCustomButton( cmd );
     }
 
-    // Send command on ENTER
-    connect( ui->cliCmdLineEdit, &QLineEdit::returnPressed, this, &CliMenu::commandSend );
+    // The history of the last session. Not saved again after a reset of the
+    // settings, or the old commands would come back.
+    CliConsole * console = ui->cliConsoleTextEdit;
+    console->setHistory( AppSettings::value( AppSettingsKey::CliHistory ).toStringList());
 
-    // Create and install the Up/Down arrow key filter
-    KeyPressFilter *filter = new KeyPressFilter( ui->cliCmdLineEdit );
-    ui->cliCmdLineEdit->installEventFilter(filter);
-
-    // Connect up/down actions from filter
-    connect(filter, &KeyPressFilter::upKeyPressed,   this, &CliMenu::onCmdLineUpKeyPressed);
-    connect(filter, &KeyPressFilter::downKeyPressed, this, &CliMenu::onCmdLineDownKeyPressed);
-
-    // Create command FIFO for history tracking
-    cmdFifo = new QQueue<QString>();
+    connect( console, &CliConsole::commandEntered, this, &CliMenu::sendCommand );
+    connect( console, &CliConsole::inputDropped,   this, [this](const QString &text) { printPromptLine( text + "^C" ); });
+    connect( console, &CliConsole::historyChanged, this, [console]()
+    {
+        if ( !AppSettings::isReset()) AppSettings::setValue( AppSettingsKey::CliHistory, console->history());
+    });
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -163,97 +144,72 @@ CliMenu::~CliMenu()
 
 ////////////////////////////////////////////////////////////////////////////////
 /*!
-* @brief    Print text to the console with specified colour and font
+* @brief    Print a line to the console
 *
 *           Respects the freeze, raw-message, and timestamp checkboxes.
-*           When force is true the text is always printed regardless of the
-*           raw-message checkbox state (used for sent commands).
 *
-* @param[in]    text    - Text to print
-* @param[in]    color   - Foreground colour
-* @param[in]    font    - Font
-* @param[in]    force   - If true, bypass the raw-message filter
+* @param[in]    parts   - Text of the line, in pieces of one format
+* @param[in]    force   - Also a stream line without raw traffic (sent commands)
 * @return       void
 */
 ////////////////////////////////////////////////////////////////////////////////
-void CliMenu::printToConsole(const QString &text, const QColor &color, const QFont &font, const bool force)
+void CliMenu::printToConsole(QList<CliConsole::Part> parts, const bool force)
 {
-    QTextCharFormat format;
-    format.setForeground(color);
-    format.setFont(font);
+    // Console is frozen: do not print anything
+    if ( ui->freezeConsoleCBox->isChecked() || parts.isEmpty()) return;
 
-    QString _text = text;
+    // Stream lines only with raw traffic
+    if ( !force && !ui->showRawMsgCBox->isChecked() && CommonIsReceivedNewLineStream( parts.first().text )) return;
 
-    // Console is frozen — do not print anything
-    if ( false == ui->freezeConsoleCBox->isChecked())
+    if ( ui->msgTimestampCBox->isChecked())
     {
-        // Show if raw mode enabled, not a stream line, or forced
-        if  (   ( true == ui->showRawMsgCBox->isChecked())
-            ||  ( false == CommonIsReceivedNewLineStream( text ))
-            ||  ( true == force ))
-        {
-            // Prepend timestamp when enabled
-            if ( true == ui->msgTimestampCBox->isChecked())
-            {
-                QDateTime currentDateTime = QDateTime::currentDateTime();
-                QString formattedDateTime = currentDateTime.toString("dd.MM.yyyy hh:mm:ss.zzz");
-                _text = "(" + formattedDateTime + ") " + text;
-            }
-
-            QPlainTextEdit * console = ui->cliConsoleTextEdit;
-            QScrollBar     * bar     = console->verticalScrollBar();
-            const bool       follow  = ( bar->value() == bar->maximum());
-
-            // Insert text with new line at the end through its own cursor, so
-            // the user's selection (to copy) is not touched by new output
-            QTextCursor cursor( console->document());
-            cursor.movePosition( QTextCursor::End );
-            cursor.insertText( _text + "\n", format );
-
-            // Auto-scroll only when the view was at the bottom, so reading or
-            // selecting older output is not interrupted
-            if ( follow ) bar->setValue( bar->maximum());
-        }
+        const QString now = QDateTime::currentDateTime().toString( "dd.MM.yyyy hh:mm:ss.zzz" );
+        parts.prepend({ "(" + now + ") ", parts.first().color, parts.first().bold });
     }
+
+    ui->cliConsoleTextEdit->appendLine( parts );
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 /*!
-* @brief    Read the command line, emit the command, and update history
+* @brief    Print the prompt with a typed command, as it was on the prompt line
 *
-* @return   void
+* @param[in]    text    - Typed text
+* @return       void
 */
 ////////////////////////////////////////////////////////////////////////////////
-void CliMenu::commandSend(void)
+void CliMenu::printPromptLine(const QString &text)
 {
-    const QString cmd = ui->cliCmdLineEdit->text();
+    printToConsole({{ ui->cliConsoleTextEdit->prompt(), GUICOMMON_CONSOLE_PROMPT_COLOR, true },
+                    { text, GUICOMMON_CONSOLE_CMD_TEXT_COLOR, true }}, true );
+}
 
-    if ( !cmd.isEmpty())
-    {
-        // Emit command
-        emit transmitCommand( cmd );
+////////////////////////////////////////////////////////////////////////////////
+/*!
+* @brief    Show a command after the prompt and send it to the device
+*
+* @param[in]    cmd     - Command, empty (Enter alone) sends nothing
+* @return       void
+*/
+////////////////////////////////////////////////////////////////////////////////
+void CliMenu::sendCommand(const QString &cmd)
+{
+    printPromptLine( cmd );
 
-        // Store only if different from the last enqueued command
-        if (cmdFifo->isEmpty() || cmdFifo->last() != cmd)
-        {
-            cmdFifo->enqueue(cmd);
-        }
+    if ( !cmd.isEmpty()) emit transmitCommand( cmd );
+}
 
-        // Clear command line
-        ui->cliCmdLineEdit->clear();
-
-        // Echo command to console
-        printCommand( cmd );
-
-        // Trim history to configured depth
-        if ( cmdFifo->size() > CLI_CFG_CMD_HISTORY_DEPTH )
-        {
-            (void) cmdFifo->dequeue();
-        }
-
-        // Set current command index to latest item
-        cmdIdx = cmdFifo->size();
-    }
+////////////////////////////////////////////////////////////////////////////////
+/*!
+* @brief    Set the name in the prompt
+*
+* @param[in]    name    - Name, shown as "name> "
+* @return       void
+*/
+////////////////////////////////////////////////////////////////////////////////
+void CliMenu::setPromptName(const QString &name)
+{
+    ui->cliConsoleTextEdit->setPrompt( name + "> " );
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -266,7 +222,7 @@ void CliMenu::commandSend(void)
 ////////////////////////////////////////////////////////////////////////////////
 void CliMenu::printCommand(const QString &text)
 {
-    printToConsole( text, GUICOMMON_CONSOLE_CMD_TEXT_COLOR, GUICOMMON_CONSOLE_FONT_BOLD, true );
+    printToConsole({{ text, GUICOMMON_CONSOLE_CMD_TEXT_COLOR, true }}, true );
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -295,7 +251,7 @@ void CliMenu::printBackgroundCommand(const QString &text)
 ////////////////////////////////////////////////////////////////////////////////
 void CliMenu::printNormal(const QString &text)
 {
-    printToConsole( text, GUICOMMON_CONSOLE_DEV_TEXT_COLOR, GUICOMMON_CONSOLE_FONT_NORMAL );
+    printToConsole({{ text, GUICOMMON_CONSOLE_DEV_TEXT_COLOR, false }});
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -308,7 +264,7 @@ void CliMenu::printNormal(const QString &text)
 ////////////////////////////////////////////////////////////////////////////////
 void CliMenu::printError(const QString &text)
 {
-    printToConsole( text, Qt::red, GUICOMMON_CONSOLE_FONT_NORMAL );
+    printToConsole({{ text, Qt::red, false }});
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -321,19 +277,19 @@ void CliMenu::printError(const QString &text)
 ////////////////////////////////////////////////////////////////////////////////
 void CliMenu::printWarning(const QString &text)
 {
-    printToConsole( text, Qt::yellow, GUICOMMON_CONSOLE_FONT_NORMAL );
+    printToConsole({{ text, Qt::yellow, false }});
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 /*!
-* @brief    Move keyboard focus to the command line edit
+* @brief    Move keyboard focus to the console
 *
 * @return   void
 */
 ////////////////////////////////////////////////////////////////////////////////
 void CliMenu::focusOnCommandLine()
 {
-    ui->cliCmdLineEdit->setFocus();
+    ui->cliConsoleTextEdit->setFocus();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -345,7 +301,7 @@ void CliMenu::focusOnCommandLine()
 ////////////////////////////////////////////////////////////////////////////////
 void CliMenu::enableAllWidgets()
 {
-    ui->cliCmdLineEdit->setEnabled(true);
+    ui->cliConsoleTextEdit->setActive(true);
 
     ui->msgTimestampCBox->setEnabled(true);
     ui->showRawMsgCBox->setEnabled(true);
@@ -370,7 +326,7 @@ void CliMenu::enableAllWidgets()
 ////////////////////////////////////////////////////////////////////////////////
 void CliMenu::disableAllWidgets()
 {
-    ui->cliCmdLineEdit->setEnabled(false);
+    ui->cliConsoleTextEdit->setActive(false);
 
     ui->msgTimestampCBox->setEnabled(false);
     ui->showRawMsgCBox->setEnabled(false);
@@ -439,7 +395,7 @@ void CliMenu::backgroundLineReceived(const QString &line)
 ////////////////////////////////////////////////////////////////////////////////
 void CliMenu::on_clearBtn_clicked()
 {
-    ui->cliConsoleTextEdit->clear();
+    ui->cliConsoleTextEdit->clearOutput();
     focusOnCommandLine();
 }
 
@@ -472,7 +428,7 @@ void CliMenu::on_exportBtn_clicked()
     }
 
     QTextStream out( &file );
-    out << ui->cliConsoleTextEdit->toPlainText() << "\n";
+    out << ui->cliConsoleTextEdit->outputText();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -503,7 +459,7 @@ void CliMenu::on_resetBtn_clicked()
 /*!
 * @brief    Send the command of a button like one typed in the command line
 *
-*           It is echoed and added to the history.
+*           It is echoed and added to the history, text typed at the prompt stays.
 *
 * @param[in]    cmd     - Command
 * @return   void
@@ -511,8 +467,8 @@ void CliMenu::on_resetBtn_clicked()
 ////////////////////////////////////////////////////////////////////////////////
 void CliMenu::sendQuickCommand(const QString &cmd)
 {
-    ui->cliCmdLineEdit->setText( cmd );
-    commandSend();
+    ui->cliConsoleTextEdit->addToHistory( cmd );
+    sendCommand( cmd );
     focusOnCommandLine();
 }
 
@@ -734,46 +690,6 @@ void CliMenu::showCustomMenu(QPushButton *btn, const QPoint &pos)
     else if ( removeAct == chosen )
     {
         removeCustomButton( btn );
-    }
-}
-
-////////////////////////////////////////////////////////////////////////////////
-/*!
-* @brief    Up arrow key pressed in command line — navigate to older history entry
-*
-* @return   void
-*/
-////////////////////////////////////////////////////////////////////////////////
-void CliMenu::onCmdLineUpKeyPressed()
-{
-    if ( !cmdFifo->isEmpty() )
-    {
-        if ( cmdIdx > 0 )
-        {
-            cmdIdx--;
-        }
-
-        ui->cliCmdLineEdit->setText( cmdFifo->at(cmdIdx));
-    }
-}
-
-////////////////////////////////////////////////////////////////////////////////
-/*!
-* @brief    Down arrow key pressed in command line — navigate to newer history entry
-*
-* @return   void
-*/
-////////////////////////////////////////////////////////////////////////////////
-void CliMenu::onCmdLineDownKeyPressed()
-{
-    if ( !cmdFifo->isEmpty() )
-    {
-        if ( cmdIdx < ( cmdFifo->size() - 1U ))
-        {
-            cmdIdx++;
-        }
-
-        ui->cliCmdLineEdit->setText( cmdFifo->at(cmdIdx));
     }
 }
 

@@ -63,49 +63,12 @@
           <number>8</number>
          </property>
          <item>
-          <widget class="QPlainTextEdit" name="cliConsoleTextEdit">
+          <widget class="CliConsole" name="cliConsoleTextEdit">
            <property name="minimumSize">
             <size>
              <width>0</width>
              <height>200</height>
             </size>
-           </property>
-           <property name="focusPolicy">
-            <enum>Qt::FocusPolicy::ClickFocus</enum>
-           </property>
-           <property name="contextMenuPolicy">
-            <enum>Qt::ContextMenuPolicy::DefaultContextMenu</enum>
-           </property>
-           <property name="sizeAdjustPolicy">
-            <enum>QAbstractScrollArea::SizeAdjustPolicy::AdjustToContents</enum>
-           </property>
-           <property name="readOnly">
-            <bool>true</bool>
-           </property>
-           <property name="cursorWidth">
-            <number>1</number>
-           </property>
-           <property name="textInteractionFlags">
-            <set>Qt::TextInteractionFlag::TextSelectableByKeyboard|Qt::TextInteractionFlag::TextSelectableByMouse</set>
-           </property>
-           <property name="centerOnScroll">
-            <bool>false</bool>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QLineEdit" name="cliCmdLineEdit">
-           <property name="minimumSize">
-            <size>
-             <width>0</width>
-             <height>34</height>
-            </size>
-           </property>
-           <property name="text">
-            <string/>
-           </property>
-           <property name="placeholderText">
-            <string>Enter command here...</string>
            </property>
           </widget>
          </item>
@@ -321,6 +284,11 @@
   </layout>
  </widget>
  <customwidgets>
+  <customwidget>
+   <class>CliConsole</class>
+   <extends>QPlainTextEdit</extends>
+   <header>menus/CliConsole.h</header>
+  </customwidget>
   <customwidget>
    <class>ToggleSwitch</class>
    <extends>QCheckBox</extends>

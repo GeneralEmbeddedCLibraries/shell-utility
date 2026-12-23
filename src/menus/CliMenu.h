@@ -24,10 +24,9 @@
 #include <QWidget>
 #include <QObject>
 #include <QEvent>
-#include <QKeyEvent>
-#include <QDebug>
-#include <QQueue>
 #include <QPushButton>
+
+#include "menus/CliConsole.h"
 
 class QSpacerItem;
 class RemovableRow;
@@ -82,14 +81,12 @@ private:
     // Folder of the last console export, empty: current folder
     QString m_exportDir;
 
-    QQueue<QString> *cmdFifo;
-    int              cmdIdx = 0;
-
     // Custom command rows, in order, for this session only
     QList<RemovableRow*> customRows;
 
-    void printToConsole (const QString &text, const QColor &color, const QFont &font, const bool force = false);
-    void commandSend    (void);
+    void printToConsole  (QList<CliConsole::Part> parts, const bool force = false);
+    void printPromptLine (const QString &text);
+    void sendCommand     (const QString &cmd);
     void sendQuickCommand (const QString &cmd);
 
     bool askCustomCommand    (const QString &title, QString &cmd);
@@ -107,9 +104,6 @@ private:
     void printError     (const QString &text);
     void printWarning   (const QString &text);
 
-    void onCmdLineUpKeyPressed   (void);
-    void onCmdLineDownKeyPressed (void);
-
 ////////////////////////////////////////////////////////////////////////////////
 //  Signals
 ////////////////////////////////////////////////////////////////////////////////
@@ -125,54 +119,11 @@ public slots:
     void newLineReceived    (const QString &line);
     void focusOnCommandLine (void);
     void printCommand       (const QString &text);
+    void setPromptName      (const QString &name);
 
     // Commands of other pages and their responses: shown only when verbose
     void backgroundLineReceived (const QString &line);
     void printBackgroundCommand (const QString &text);
-};
-
-////////////////////////////////////////////////////////////////////////////////
-// KeyPressFilter class
-////////////////////////////////////////////////////////////////////////////////
-
-/**
- *  Event filter installed on the CLI command line edit to intercept Up/Down
- *  arrow key presses for command-history navigation.  All other events are
- *  passed through unmodified.
- */
-class KeyPressFilter : public QObject
-{
-    Q_OBJECT
-
-public:
-    explicit KeyPressFilter(QObject *parent = nullptr) : QObject(parent) {}
-
-signals:
-    void upKeyPressed();
-    void downKeyPressed();
-
-protected:
-    bool eventFilter(QObject *obj, QEvent *event) override
-    {
-        if (event->type() == QEvent::KeyPress)
-        {
-            QKeyEvent *keyEvent = static_cast<QKeyEvent*>(event);
-
-            if (keyEvent->key() == Qt::Key_Up)
-            {
-                emit upKeyPressed();
-                return true; // Event handled, stop further processing
-            }
-            else if (keyEvent->key() == Qt::Key_Down)
-            {
-                emit downKeyPressed();
-                return true; // Event handled, stop further processing
-            }
-        }
-
-        // Pass the event on to the parent class
-        return QObject::eventFilter(obj, event);
-    }
 };
 
 #endif // CLIMENU_H

@@ -49,8 +49,12 @@ public:
     // Bytes that end every sent and received line (CR LF when never set)
     QByteArray lineTermination (void) const { return m_termination; }
 
+    // Name in the prompt of the CLI console (name of the PC when never set)
+    QString promptName (void) const;
+
 signals:
     void lineTerminationChanged (const QByteArray &termination);
+    void promptNameChanged      (const QString &name);
     void parameterViewChanged (const bool tree);
 
 private:
@@ -61,6 +65,9 @@ private:
     QLabel      * m_terminationInfo = nullptr;
     QByteArray    m_termination;      // In use
 
+    QLineEdit   * m_promptEdit = nullptr;
+
+    void applyPromptName     (void);
     void applyTermination    (void);
     void showTerminationInUse(void);
 };
