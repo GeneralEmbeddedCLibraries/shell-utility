@@ -1,32 +1,57 @@
 # Shell utility
 
-Desktop tool for embedded devices with a command line on a serial port. Runs on
-Windows and Ubuntu 24.04 and 26.04.
+**See what your firmware is doing, and tune it while it runs.**
 
-**Plot** live values, measure with cursors, record to CSV.
+Shell utility connects to your embedded device over a serial port. Plot its
+signals live, change its parameters with a slider and talk to it in a real
+console, all in one window. The device describes its own parameters, so you
+need no project files: choose the port, press Read All and start.
+
+Free and open source, for Windows and Ubuntu.
 
 ![Live plots with two cursors](docs/images/plot.png)
 
-**Parameters** in a tree or a table. Read, change, store, export and import them.
+[Install](#install) | [Change log](CHANGE_LOG.md) | [Does it work with my device?](#does-it-work-with-my-device)
+
+## What you can do
+
+### Plot signals live
+
+Watch up to 16 signals at once, sampled as fast as every 10 ms. Measure time and
+value between two cursors. Record for as long as you like to CSV and open the
+recording later, without the device.
+
+### Tune parameters
+
+Every parameter comes with its value, unit, range, default and description.
+Search them, change them and store them in the device. Export a setup to CSV and
+import it into the next device.
 
 ![Parameters as a tree](docs/images/par.png)
 
-**Control** the device with switches and sliders.
+### Build your own control panel
+
+Put switches, sliders and live values where you want them. Save the layout and
+load it again next time.
 
 ![Control cards](docs/images/ctrl.png)
 
-**Console** with Tab completion, history search and find.
+### Work in a real console
+
+Tab completes the commands of your device, Ctrl+R searches the history and Ctrl+F
+the output. Save the commands you use often as buttons.
 
 ![Console](docs/images/cli.png)
 
-The tool can reconnect by itself when the device comes back.
+## Does it work with my device?
 
-The device must support the commands of the
-[CLI module](https://github.com/GeneralEmbeddedCLibraries/cli). The full list is
-in the tool under About > Device API description.
+Yes, if its firmware answers a small set of text commands such as `par_info` and
+`watch_start`. The open source C
+[CLI module](https://github.com/GeneralEmbeddedCLibraries/cli) has them. To write
+your own, open About > Device API description in the tool: a PDF with every
+command and its answer.
 
-More: [CHANGE_LOG.md](CHANGE_LOG.md), [DESIGN.md](DESIGN.md) for the look,
-[CLAUDE.md](CLAUDE.md) for the architecture.
+The console alone works with any device that talks text over a serial port.
 
 ## Install
 
@@ -53,6 +78,8 @@ sudo usermod -aG dialout $USER
 If a USB device is busy for a few seconds after you plug it in, ModemManager is
 probing it. Without a cellular modem you can remove it:
 `sudo apt remove modemmanager`.
+
+[DESIGN.md](DESIGN.md) describes the look and [CLAUDE.md](CLAUDE.md) the architecture.
 
 ## Build on Windows
 
