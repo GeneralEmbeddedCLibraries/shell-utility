@@ -57,7 +57,7 @@ if ($Uninstall)
         if (Test-Path $regKey) { Remove-Item $regKey -Recurse -Force }
 
         # This script runs from the install folder; leave it before deleting.
-        # Not $env:TEMP: it can be a short 8.3 path (C:\Users\RAZVOJ~1.USE\...)
+        # Not $env:TEMP: it can be a short 8.3 path (C:\Users\NAME~1\...)
         # that Set-Location rejects
         Set-Location -LiteralPath $env:LOCALAPPDATA
         if (Test-Path $installDir) { Remove-Item $installDir -Recurse -Force }
