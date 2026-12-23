@@ -344,7 +344,7 @@ QPushButton *createPopOutButton(QWidget *parent)
 /*!
 * @brief    Suggested name of an exported file
 *
-*           "ctrl_10_34__15_12_2026.csv"
+*           "shell-utility_ctrl_10_34__15_12_2026.csv"
 *
 * @param[in]    page    - Page: "ctrl", "par", "plot", "cli"
 * @param[in]    suffix  - File suffix without the dot
@@ -353,7 +353,7 @@ QPushButton *createPopOutButton(QWidget *parent)
 ////////////////////////////////////////////////////////////////////////////////
 QString GuiCommonExportFileName(const QString &page, const QString &suffix)
 {
-    return page + "_" + QDateTime::currentDateTime().toString( "HH_mm__dd_MM_yyyy" ) + "." + suffix;
+    return "shell-utility_" + page + "_" + QDateTime::currentDateTime().toString( "HH_mm__dd_MM_yyyy" ) + "." + suffix;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
