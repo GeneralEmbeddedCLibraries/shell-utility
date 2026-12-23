@@ -105,8 +105,6 @@ private:
     };
     QHash<QWidget*, PopOutPage> popOutPages;
 
-    void     setupBrandBand(void);
-    QLabel  *brandTitle = nullptr;  // Name of the shown page in the brand band
     void     setupPopOut   (QWidget *page, QPushButton *button, const QString &title);
     void     popOutPage    (QWidget *page);
     void     returnPage    (QWidget *page);

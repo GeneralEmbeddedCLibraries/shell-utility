@@ -810,7 +810,7 @@ QProgressDialog QProgressBar::chunk
 /* PLOT: half-pill handle that collapses the watch channels sidebar */
 QToolButton#plotSidebarHandle
 {
-    background-color: #297aa0;
+    background-color: #1b5069;   /* As the PAR group bars */
     color: #ffffff;
     border: none;
     border-top-left-radius: 10px;
@@ -823,37 +823,7 @@ QToolButton#plotSidebarHandle
 
 QToolButton#plotSidebarHandle:hover
 {
-    background-color: #3590b8;
-}
-
-QToolButton#plotSidebarHandle[streaming="true"]
-{
-    background-color: #1f9d4d;
-}
-
-QToolButton#plotSidebarHandle[streaming="true"]:hover
-{
-    background-color: #27b45a;
-}
-
-/* Band above the pages (MainWindow::setupBrandBand), neutral grey: the accent
-   is only for controls */
-QWidget#brandBand
-{
-    background-color: #323233;
-}
-
-QWidget#brandBand QLabel
-{
-    background-color: transparent;
-}
-
-QLabel#brandTitle
-{
-    color: #ffffff;
-    font-family: "Montserrat";
-    font-size:   20px;
-    font-weight: bold;
+    background-color: #297aa0;
 }
 
 /* Page or plot taken out into its own window */

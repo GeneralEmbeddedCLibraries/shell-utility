@@ -42,10 +42,6 @@
 #define MAINWINDOW_STATUS_OPEN      ( "#1f9d4d" )  // Green
 #define MAINWINDOW_STATUS_LOST      ( "#e02424" )  // Red
 
-// Brand band above the pages: height and logo height in px
-#define MAINWINDOW_BAND_H           ( 48 )
-#define MAINWINDOW_BAND_LOGO_H      ( 30 )
-
 // Status bar counters refresh period
 #define MAINWINDOW_STATUS_UPDATE_MS ( 100 )
 
@@ -88,8 +84,6 @@ MainWindow::MainWindow(QWidget *parent)
 
     setWindowTitle( QString( "Shell utility V%1" ).arg( APP_VERSION ));
 
-    setupBrandBand();
-
     // Better approach to have a separated UI forms for each page
     // Look at the tutorial: https://www.youtube.com/watch?v=27PvtxWlV-o&ab_channel=CrossControl
     ui->mainStackedWidget->addWidget( &ComMenu );
@@ -103,7 +97,7 @@ MainWindow::MainWindow(QWidget *parent)
     // Set communication settings as starting top stacked widget
     ui->mainStackedWidget->setCurrentWidget( &ComMenu );
 
-    // Navigation buttons, their main widgets and the page names shown in the band
+    // Navigation buttons, their main widgets and the page names (tooltips)
     struct Navigation
     {
         NavigationButton *button;
@@ -129,10 +123,9 @@ MainWindow::MainWindow(QWidget *parent)
         QWidget          *page  = nav.page;
         const QString     title = nav.title;
 
-        connect( btn, &QPushButton::clicked, [this, btn, page, title]()
+        connect( btn, &QPushButton::clicked, [this, btn, page]()
         {
             ui->mainStackedWidget->setCurrentWidget( stackPageFor( page ));
-            brandTitle->setText( title );
 
             // Page in its own window: bring that window to the front
             if ( popOutPages.value( page ).window ) showPopOut( page );
@@ -149,7 +142,6 @@ MainWindow::MainWindow(QWidget *parent)
     activeNavBtn = ui->comNavigationBtn;
     activeNavBtn->setActive( true );
     // Always starts on COM, the last page is not restored
-    brandTitle->setText( navigation.first().title );
 
     // Pages that can be taken out into their own window
     setupPopOut( &CliMenu, CliMenu.popOutButton(), "CLI" );
@@ -281,54 +273,6 @@ MainWindow::~MainWindow()
     closePopOuts();
 
     delete ui;
-}
-
-////////////////////////////////////////////////////////////////////////////////
-/*!
-* @brief    Grey band above the pages: name of the shown page and the
-*           logo
-*
-*           Only over the pages, the navigation keeps the full height. The
-*           pages have no titles of their own, the band shows it.
-*
-* @return   void
-*/
-////////////////////////////////////////////////////////////////////////////////
-void MainWindow::setupBrandBand(void)
-{
-    QWidget *band = new QWidget( this );
-    band->setObjectName( "brandBand" );
-    band->setAttribute( Qt::WA_StyledBackground );
-    band->setFixedHeight( MAINWINDOW_BAND_H );
-
-    brandTitle = new QLabel( band );
-    brandTitle->setObjectName( "brandTitle" );
-
-    // Larger than shown, so it stays sharp on high DPI
-    QPixmap logo( ":/icons/app_icon.png" );
-    logo = logo.scaledToHeight( MAINWINDOW_BAND_LOGO_H * 2, Qt::SmoothTransformation );
-    logo.setDevicePixelRatio( 2.0 );
-
-    QLabel *logoLabel = new QLabel( band );
-    logoLabel->setObjectName( "brandLogo" );
-    logoLabel->setPixmap( logo );
-
-    QHBoxLayout *bandLayout = new QHBoxLayout( band );
-    bandLayout->setContentsMargins( 24, 0, 24, 0 );
-    bandLayout->addWidget( brandTitle );
-    bandLayout->addStretch( 1 );
-    bandLayout->addWidget( logoLabel );
-
-    // Band and pages in one column, in place of the pages
-    const int index = ui->horizontalLayout->indexOf( ui->mainStackedWidget );
-    ui->horizontalLayout->removeWidget( ui->mainStackedWidget );
-
-    QVBoxLayout *column = new QVBoxLayout();
-    column->setContentsMargins( 0, 0, 0, 0 );
-    column->setSpacing( 0 );
-    column->addWidget( band );
-    column->addWidget( ui->mainStackedWidget, 1 );
-    ui->horizontalLayout->insertLayout( index, column, 1 );
 }
 
 ////////////////////////////////////////////////////////////////////////////////
