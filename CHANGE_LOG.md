@@ -14,3 +14,4 @@ Changes and Fixed. The section of a version is also its update note.
 - PLOT: live plots, recording to a CSV file, import of recordings.
 - CTRL: control cards for parameters, export and import of the layout.
 - Settings and About pages, online update, device API description as a PDF.
+- Ubuntu package from an apt repository, or an AppImage.

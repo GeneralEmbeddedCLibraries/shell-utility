@@ -1,0 +1,48 @@
+# Publishes the Ubuntu packages of the published releases as an apt repository
+# on GitHub Pages (branch gh-pages). Needs the secret APT_SIGNING_KEY, see README.
+name: Apt repository
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+concurrency: apt-repository
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Signing key
+        env:
+          APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+        run: |
+          [ -n "$APT_SIGNING_KEY" ] || { echo "::error::The secret APT_SIGNING_KEY is not set, see README.md"; exit 1; }
+          echo "GNUPGHOME=$RUNNER_TEMP/gnupg" >> "$GITHUB_ENV"
+          mkdir -m 700 "$RUNNER_TEMP/gnupg"
+          printf '%s\n' "$APT_SIGNING_KEY" | GNUPGHOME="$RUNNER_TEMP/gnupg" gpg --batch --quiet --import
+      - name: Packages of the newest five releases
+        run: |
+          mkdir debs
+          gh release list --exclude-drafts --exclude-pre-releases --limit 5 --json tagName --jq '.[].tagName' |
+            while read -r tag; do gh release download "$tag" --pattern '*.deb' --dir debs || echo "No package in $tag"; done
+          ls -l debs/*.deb
+      - name: Build the repository
+        run: |
+          owner=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
+          ./scripts/build_apt_repo.sh debs site "https://$owner.github.io/${GITHUB_REPOSITORY#*/}"
+      - name: Publish on GitHub Pages
+        # One commit without history: old packages would only fill the repository
+        run: |
+          cd site
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Apt repository"
+          git push --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" gh-pages

@@ -141,6 +141,22 @@ bool AppUpdater::isInstalled(void)
 
 ////////////////////////////////////////////////////////////////////////////////
 /*!
+* @brief    This copy comes from the Ubuntu package (scripts/build_deb.sh)
+*
+* @return   true when apt updates it
+*/
+////////////////////////////////////////////////////////////////////////////////
+bool AppUpdater::isAptPackage(void)
+{
+#ifdef Q_OS_LINUX
+    return QCoreApplication::applicationDirPath() == "/opt/shell-utility/bin";
+#else
+    return false;
+#endif
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*!
 * @brief    Folder for the downloaded and unpacked release
 *
 * @return   %TEMP%\Shell_Utility_update

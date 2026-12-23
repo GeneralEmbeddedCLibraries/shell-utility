@@ -60,10 +60,25 @@ jobs:
           chmod +x ./*.AppImage
       - name: Build the AppImage
         run: LINUXDEPLOY_DIR="$RUNNER_TEMP/linuxdeploy" ./scripts/build_appimage.sh
+      - name: Build the Ubuntu package
+        run: ./scripts/build_deb.sh
+      - name: Install and start the package on a clean Ubuntu
+        # The containers have no libraries of their own, so a missing dependency shows
+        run: |
+          for ubuntu in 24.04 26.04; do
+            docker run --rm -v "$PWD/release:/release:ro" "ubuntu:$ubuntu" bash -c '
+              export DEBIAN_FRONTEND=noninteractive
+              apt-get update -qq && apt-get install -y -qq /release/*.deb xvfb xauth > /dev/null || exit 1
+              timeout 10 xvfb-run -a shell-utility; code=$?
+              [ $code -eq 124 ] || { echo "The tool stopped with code $code"; exit 1; }'
+            echo "Ubuntu $ubuntu: installed and started"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: linux
-          path: release/*.AppImage
+          path: |
+            release/*.AppImage
+            release/*.deb
           if-no-files-found: error
 
   release:
