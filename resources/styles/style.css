@@ -293,6 +293,14 @@ QGroupBox[card="true"] QComboBox
     width: auto;
 }
 
+/* COM: baud rate list with a field to type in, without a second border */
+QGroupBox[card="true"] QComboBox#baudrateComboBox QLineEdit
+{
+    background-color: transparent;
+    border: none;
+    padding: 0px;
+}
+
 /* Input with an invalid value (dynamic property invalid, BIN page) */
 QGroupBox[card="true"] QLineEdit[invalid="true"],
 QGroupBox[card="true"] QComboBox[invalid="true"]

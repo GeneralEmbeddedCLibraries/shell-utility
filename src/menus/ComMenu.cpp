@@ -26,6 +26,8 @@
 #include <QDebug>
 #include <QtSerialPort/QSerialPortInfo>
 #include <QGroupBox>
+#include <QIntValidator>
+#include <QLineEdit>
 #include <QLabel>
 #include <QVBoxLayout>
 
@@ -48,6 +50,11 @@
  *  Unit: ms
  */
 #define COMMENU_TABLE_REFRESH_MS    ( 1000 )
+
+// Baud rates offered in the list, and the highest one that can be typed
+static constexpr int COMMENU_BAUDRATES[] = { 9600, 19200, 38400, 57600, 115200, 230400,
+                                             460800, 921600, 1000000, 2000000 };
+#define COMMENU_BAUDRATE_MAX        ( 20000000 )
 
 /**
  * @brief COM table columns
@@ -227,11 +234,20 @@ ComMenu::ComMenu(QWidget *parent)
 
     // User settings: baud rate and Reconnect automatically (not the port,
     // it follows the connected device)
-    ui->baudrateLineEdit->setText(AppSettings::value(AppSettingsKey::ComBaudrate, ui->baudrateLineEdit->text()).toString());
-    connect(ui->baudrateLineEdit, &QLineEdit::editingFinished, this, [this]()
-    {
-        AppSettings::setValue(AppSettingsKey::ComBaudrate, ui->baudrateLineEdit->text());
-    });
+    for (const int rate : COMMENU_BAUDRATES)
+        ui->baudrateComboBox->addItem(QString::number(rate));
+
+    // Any other rate can be typed; no completer, it would turn 960 into 9600
+    ui->baudrateComboBox->setCompleter(nullptr);
+    ui->baudrateComboBox->setValidator(new QIntValidator(1, COMMENU_BAUDRATE_MAX, this));
+    ui->baudrateComboBox->setCurrentText(AppSettings::value(AppSettingsKey::ComBaudrate, m_baudrate).toString());
+    applyBaudrate();
+
+    connect(ui->baudrateComboBox, &QComboBox::activated, this, &ComMenu::applyBaudrate);
+    connect(ui->baudrateComboBox->lineEdit(), &QLineEdit::editingFinished, this, &ComMenu::applyBaudrate);
+
+    // Without a valid number editingFinished does not come: back to the last one
+    ui->baudrateComboBox->lineEdit()->installEventFilter(this);
     AppSettings::bindSwitch(ui->autoConnect, AppSettingsKey::ComAutoConnect);
 
     // --- 1 s refresh timer (port table + auto-reconnect) ---
@@ -391,6 +407,7 @@ void ComMenu::cellDoubleClicked(int row, int column)
         userClosePort();
     else
     {
+        applyBaudrate();
         checkPortAccess(comName);
         requestOpenPort(comName);
     }
@@ -476,6 +493,7 @@ void ComMenu::connectBtnPressed()
     }
     else
     {
+        applyBaudrate();
         checkPortAccess(comName);
         requestOpenPort(comName);
     }
@@ -582,6 +600,47 @@ void ComMenu::checkPortAccess(const QString &portName)
 
 ////////////////////////////////////////////////////////////////////////////////
 /*!
+* @brief    Take the shown baud rate and save it, or show the last one again
+*           when it is not a valid number
+*
+* @return   void
+*/
+////////////////////////////////////////////////////////////////////////////////
+void ComMenu::applyBaudrate()
+{
+    bool      ok   = false;
+    const int rate = ui->baudrateComboBox->currentText().toInt(&ok);
+
+    if (ok && rate > 0 && rate <= COMMENU_BAUDRATE_MAX && rate != m_baudrate)
+    {
+        m_baudrate = rate;
+        AppSettings::setValue(AppSettingsKey::ComBaudrate, QString::number(rate));
+    }
+
+    const QString text = QString::number(m_baudrate);
+    if (ui->baudrateComboBox->currentText() != text)
+        ui->baudrateComboBox->setCurrentText(text);
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*!
+* @brief    Baud rate field left: apply it, also when it is empty
+*
+* @param[in]    obj     - Watched object
+* @param[in]    event   - Event
+* @return   false, the event is passed on
+*/
+////////////////////////////////////////////////////////////////////////////////
+bool ComMenu::eventFilter(QObject *obj, QEvent *event)
+{
+    if (event->type() == QEvent::FocusOut)
+        applyBaudrate();
+
+    return QWidget::eventFilter(obj, event);
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*!
 * @brief    Queue an open-port request to the worker thread
 *
 * @param[in]    portName    - Port name (e.g. "COM3")
@@ -593,9 +652,8 @@ void ComMenu::requestOpenPort(const QString &portName)
     if (portName.trimmed().isEmpty())
         return;
 
-    int baudRate = ui->baudrateLineEdit->text().toInt();
-    if (baudRate <= 0)
-        baudRate = 115200;
+    // Not read from the field: an automatic reconnect may come while typing
+    const int baudRate = m_baudrate;
 
     QMetaObject::invokeMethod(m_worker, [this, portName, baudRate](){
         m_worker->openPort(portName, baudRate);
@@ -666,6 +724,7 @@ void ComMenu::onPortOpened(const QString &portName, int baudRate)
     m_txCnt        = 0;
 
     ui->connectBtn->setText("Disconnect");
+    ui->baudrateComboBox->setEnabled(false);
 
     emit ComPortOpen(portName, baudRate);
 }
@@ -683,6 +742,7 @@ void ComMenu::onPortClosed(bool lost)
     m_portOpen = false;
 
     ui->connectBtn->setText("Connect");
+    ui->baudrateComboBox->setEnabled(true);
 
     emit ComPortClosed();
 

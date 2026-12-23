@@ -103,12 +103,15 @@
           </widget>
          </item>
          <item row="2" column="1">
-          <widget class="QLineEdit" name="baudrateLineEdit">
-           <property name="enabled">
-            <bool>false</bool>
+          <widget class="QComboBox" name="baudrateComboBox">
+           <property name="toolTip">
+            <string>Choose a baud rate or type another one. It cannot be changed while connected.</string>
            </property>
-           <property name="text">
-            <string>115200</string>
+           <property name="editable">
+            <bool>true</bool>
+           </property>
+           <property name="insertPolicy">
+            <enum>QComboBox::InsertPolicy::NoInsert</enum>
            </property>
           </widget>
          </item>
