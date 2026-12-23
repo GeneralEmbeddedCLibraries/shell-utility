@@ -1,0 +1,23 @@
+<RCC>
+    <qresource prefix="/">
+        <file>styles/style.css</file>
+        <file>fonts/Montserrat/Montserrat-Regular.ttf</file>
+        <file>fonts/Montserrat/Montserrat-Italic.ttf</file>
+        <file>fonts/Montserrat/Montserrat-Bold.ttf</file>
+        <file>icons/app_icon.ico</file>
+        <file>icons/app_icon.png</file>
+        <file>icons/navigation/com.png</file>
+        <file>icons/navigation/cli.png</file>
+        <file>icons/navigation/par.png</file>
+        <file>icons/navigation/plot.png</file>
+        <file>icons/navigation/ctrl.png</file>
+        <file>icons/navigation/settings.png</file>
+        <file>icons/navigation/about.png</file>
+        <file>icons/check.png</file>
+        <file>icons/folder.png</file>
+        <file>icons/chevron_down.png</file>
+        <file>icons/chevron_up.png</file>
+        <file alias="CHANGE_LOG.md">../CHANGE_LOG.md</file>
+        <file>update.ps1</file>
+    </qresource>
+</RCC>

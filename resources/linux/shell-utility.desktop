@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Shell utility
+Comment=Serial shell, parameters and plots for embedded devices
+Exec=Shell_Utility
+Icon=shell-utility
+Categories=Development;Electronics;
+Terminal=false
+StartupWMClass=Shell_Utility

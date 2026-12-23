@@ -1,0 +1,1116 @@
+/* ---------------------------------------------------------------------------
+ *  Colours, the same as in GuiCommon.h:
+ *    #297aa0 accent (button blue of VS Code), #3590b8 hover, #1f4150 selection,
+ *    #6a6a6c Gray, #9d9d9d Gray dim (dim text), #e7e7e7 Gray light (text),
+ *    #f14c4c Red (errors, used rarely). Backgrounds stay neutral dark grey.
+ * ------------------------------------------------------------------------- */
+
+QPushButton
+{
+    /* Common properties for all QPushButton instances */
+
+    /* Background color */
+    background-color: #297aa0;
+
+    /* Text color */
+    color: #ffffff;
+
+    /* No border */
+    border: none;
+
+    /* Padding */
+    padding: 5px 5px;
+
+    /* Font */
+    font-family: "Montserrat";
+    font-size:   16px;
+    font-weight: bold;
+}
+
+/* Hover state */
+QPushButton:hover
+{
+    background-color: #3590b8;
+}
+
+/* Hover state */
+QPushButton:disabled
+{
+    color: #bcbcbc;
+    background-color: #1f4150;
+}
+
+/* Pressed state */
+QPushButton:pressed
+{
+    /* Background color */
+    background-color: #297aa0;
+
+    /* Text color */
+    color: #ffffff;
+
+    /* No border */
+    border: none;
+}
+
+
+QHeaderView
+{
+    /* Font */
+    font-family: "Montserrat";
+    font-size:   15px;
+    font-weight: bold;
+
+    /* Alignment */
+    text-align: left;
+
+    /* Set the background color of the table view */
+    background-color: #d8d8d9;
+
+
+}
+
+QHeaderView::section
+{
+    background-color: #297aa0;
+    color: #ffffff;
+    border : none;
+}
+
+
+QLabel
+{
+    background-color: #303031;
+    color: #cccccc;
+
+    /* Font */
+    font-family: "Montserrat";
+    font-size:   15px;
+    font-weight: bold;
+}
+
+
+QCheckBox
+{
+    color: #cccccc;
+
+    /* Font */
+    font-family: "Montserrat";
+    font-size:   15px;
+    font-weight: bold;
+
+}
+
+QLineEdit
+{
+    background-color: #cccccc;
+    color: #303031;
+
+    width: 50px;
+    border: none;
+
+    /* Font */
+    font-family: "Montserrat";
+    font-size:   14px;
+    font-weight: normal;
+}
+
+QTableWidget
+{
+    /* Font */
+    font-family: "Montserrat";
+    font-size:   12px;
+    font-weight: normal;
+
+    /* Set the background color of the table view */
+    background-color: #303031;
+
+    border: none;
+}
+
+QGroupBox
+{
+    /* Set the background color of the group box */
+    background-color: #1e1e1e;
+
+    /* Set the border for the group box */
+    border: none;
+
+    /* Set padding to create space between the border and contents */
+    padding: 10px, 10px;
+}
+
+
+QProgressBar
+{
+    border: none;
+    text-align: center; /* Align text within the progress bar (for percentage text) */
+
+    /* Font */
+    font-family: "Montserrat";
+    font-size:   12px;
+    font-weight: bold;
+}
+
+QProgressBar::chunk
+{
+    background-color: #297aa0; /* Color of the filled portion of the progress bar */
+    width: 20px; /* Width of each chunk in the progress bar */
+}
+
+QStatusBar
+{
+    background-color: #6a6a6c; /* Set the background color of the status bar */
+    color: #ffffff;
+
+    border: none;
+    padding: 4px; /* Add padding for better appearance */
+
+    /* Font */
+    font-family: "Montserrat";
+    font-size:   11px;
+    font-weight: bold;
+}
+
+/* Apply styles to the main window */
+QMainWindow
+{
+    /*background-color: #1e1e1e; */
+    background-color: #303031;
+    color: #cccccc;
+}
+
+QStackedWidget
+{
+    background-color: #1e1e1e;
+    color: #cccccc;
+}
+
+QPlainTextEdit
+{
+    background-color: #303031;
+    color: #cccccc;
+
+    border: none;
+
+    /* Font */
+    font-family: "Montserrat";
+    font-size:   14px;
+    font-weight: normal;
+}
+
+QLineEdit#cliCmdLineEdit
+{
+    background-color: #1e1e1e;
+    color: #e7e7e7;
+    border: 1px solid #3c3c3c;
+    border-radius: 4px;
+    padding: 4px 8px;
+
+    /* Font */
+    font-family: Consolas;
+    font-size:   16px;
+    font-weight: normal;
+}
+
+QLineEdit#cliCmdLineEdit:focus
+{
+    border: 1px solid #297aa0;
+}
+/* ---------------------------------------------------------------------------
+ *  Card layout
+ *
+ *  Widgets opt in through dynamic properties set in .ui files or code:
+ *    card, cardTitle, fieldName, fieldValue, separator,
+ *    primary, secondary
+ * ------------------------------------------------------------------------- */
+
+/* Card container */
+QGroupBox[card="true"]
+{
+    background-color: #252526;
+    border: 1px solid #3c3c3c;
+    border-radius: 6px;
+    padding: 4px;
+    margin: 0px;
+}
+
+QGroupBox[card="true"] QLabel
+{
+    background-color: transparent;
+    color: #e7e7e7;
+    font-family: "Montserrat";
+    font-size:   14px;
+    font-weight: normal;
+}
+
+QGroupBox[card="true"] QLabel[cardTitle="true"]
+{
+    color: #ffffff;
+    font-size:   16px;
+    font-weight: bold;
+    padding-bottom: 2px;
+}
+
+/* Heading of a group of fields inside a card */
+QGroupBox[card="true"] QLabel[sectionTitle="true"]
+{
+    color: #cccccc;
+    font-size:   14px;
+    font-weight: bold;
+}
+
+QGroupBox[card="true"] QLabel[fieldName="true"]
+{
+    color: #9d9d9d;
+    min-width: 130px;
+}
+
+QGroupBox[card="true"] QLabel[fieldValue="true"]
+{
+    color: #e7e7e7;
+    font-weight: bold;
+}
+
+QGroupBox[card="true"] QFrame[separator="true"]
+{
+    background-color: #3c3c3c;
+    border: none;
+}
+
+/* Inputs */
+QGroupBox[card="true"] QLineEdit,
+QGroupBox[card="true"] QComboBox
+{
+    background-color: #1e1e1e;
+    color: #e7e7e7;
+    border: 1px solid #3c3c3c;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-family: "Montserrat";
+    font-size:   14px;
+    font-weight: normal;
+    width: auto;
+}
+
+/* COM: baud rate list with a field to type in, without a second border */
+QGroupBox[card="true"] QComboBox#baudrateComboBox QLineEdit
+{
+    background-color: transparent;
+    border: none;
+    padding: 0px;
+}
+
+/* Input with an invalid value (dynamic property invalid, BIN page) */
+QGroupBox[card="true"] QLineEdit[invalid="true"],
+QGroupBox[card="true"] QComboBox[invalid="true"]
+{
+    border: 1px solid #f14c4c;
+}
+
+QGroupBox[card="true"] QComboBox:disabled,
+QGroupBox[card="true"] QLineEdit:disabled
+{
+    color: #6a6a6c;
+}
+
+QGroupBox[card="true"] QComboBox::drop-down
+{
+    border: none;
+    width: 24px;
+}
+
+QGroupBox[card="true"] QComboBox::down-arrow
+{
+    image: url(:/icons/chevron_down.png);
+    width:  12px;
+    height: 12px;
+}
+
+QGroupBox[card="true"] QComboBox QAbstractItemView
+{
+    background-color: #252526;
+    color: #e7e7e7;
+    border: 1px solid #3c3c3c;
+    selection-background-color: #297aa0;
+    selection-color: #ffffff;
+    outline: none;
+}
+
+/* Compact combo inside table cells (PLOT watch table) */
+QGroupBox[card="true"] QTableWidget QComboBox
+{
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size:   12px;
+}
+
+QGroupBox[card="true"] QTableWidget QComboBox:hover
+{
+    border: 1px solid #297aa0;
+}
+
+QGroupBox[card="true"] QTableWidget QComboBox::drop-down
+{
+    width: 14px;
+}
+
+QGroupBox[card="true"] QTableWidget QComboBox::down-arrow
+{
+    image: url(:/icons/chevron_down.png);
+    width:  10px;
+    height: 10px;
+}
+
+/* Small flat action button inside table cells and next to CLI custom commands (remove) */
+QGroupBox[card="true"] QTableWidget QPushButton[tableAction="true"],
+QGroupBox[card="true"] QTreeWidget#parTree QPushButton[tableAction="true"],
+QGroupBox#cliOptionsBox[card="true"] QPushButton[tableAction="true"]
+{
+    background-color: transparent;
+    color: #9d9d9d;
+    border: none;
+    border-radius: 3px;
+    padding: 0px;
+    min-width: 0px;
+    font-size:   14px;
+    font-weight: bold;
+
+    /* The cross (U+2715) is not in Montserrat: Windows looked through all fonts
+       for it the first time (0.4 s lag), Segoe UI Symbol has it */
+    font-family: "Segoe UI Symbol";
+}
+
+QGroupBox[card="true"] QTableWidget QPushButton[tableAction="true"]:hover,
+QGroupBox[card="true"] QTreeWidget#parTree QPushButton[tableAction="true"]:hover,
+QGroupBox#cliOptionsBox[card="true"] QPushButton[tableAction="true"]:hover
+{
+    background-color: #4a4a4a;
+    color: #f14c4c;
+}
+
+QGroupBox[card="true"] QCheckBox
+{
+    background-color: transparent;
+    color: #e7e7e7;
+    spacing: 8px;
+    font-family: "Montserrat";
+    font-size:   14px;
+    font-weight: normal;
+}
+
+QGroupBox[card="true"] QCheckBox:disabled
+{
+    color: #6a6a6c;
+}
+
+QGroupBox[card="true"] QCheckBox::indicator
+{
+    width:  16px;
+    height: 16px;
+    border: 1px solid #6a6a6c;
+    border-radius: 3px;
+    background-color: #1e1e1e;
+}
+
+QGroupBox[card="true"] QCheckBox::indicator:checked
+{
+    border: 1px solid #297aa0;
+    background-color: #297aa0;
+    image: url(:/icons/check.png);
+}
+
+QGroupBox[card="true"] QCheckBox::indicator:disabled
+{
+    border: 1px solid #3c3c3c;
+}
+
+QGroupBox[card="true"] QCheckBox::indicator:checked:disabled
+{
+    background-color: #3c3c3c;
+}
+
+/* Buttons */
+/* No "width" here: Qt has no "auto", an invalid width drops the text width
+   from the size hint and buttons end up at min-width, cutting long texts */
+QGroupBox[card="true"] QPushButton
+{
+    border-radius: 4px;
+    font-family: "Montserrat";
+}
+
+QGroupBox[card="true"] QPushButton[secondary="true"]
+{
+    background-color: #3c3c3c;
+    color: #e7e7e7;
+    padding: 6px 16px;
+    min-width: 110px;
+    font-size:   14px;
+    font-weight: normal;
+}
+
+QGroupBox[card="true"] QPushButton[secondary="true"]:hover
+{
+    background-color: #4a4a4a;
+}
+
+QGroupBox[card="true"] QPushButton[secondary="true"]:disabled
+{
+    background-color: #2d2d2d;
+    color: #6a6a6c;
+}
+
+/* CLI: add custom command, hollow (dark inside, grey border) to set it
+   apart from the command buttons, a large plus in the same height */
+QGroupBox[card="true"] QPushButton#addCustomBtn
+{
+    background-color: #1e1e1e;
+    color: #9d9d9d;
+    border: 1px solid #5a5a5a;
+    padding: 1px 16px;
+    font-size:   19px;
+}
+
+QGroupBox[card="true"] QPushButton#addCustomBtn:hover
+{
+    background-color: #2a2a2a;
+    color: #e7e7e7;
+    border: 1px solid #8a8a8a;
+}
+
+QGroupBox[card="true"] QPushButton#addCustomBtn:pressed
+{
+    background-color: #333333;
+}
+
+/* Icon-only button, e.g. file browse next to a file name */
+QGroupBox[card="true"] QPushButton[iconOnly="true"]
+{
+    background-color: #3c3c3c;
+    padding: 7px 12px;
+    min-width: 0px;
+}
+
+QGroupBox[card="true"] QPushButton[iconOnly="true"]:hover
+{
+    background-color: #4a4a4a;
+}
+
+QGroupBox[card="true"] QPushButton[iconOnly="true"]:disabled
+{
+    background-color: #2d2d2d;
+}
+
+/* Segmented toggle: checkable buttons side by side, segment = first/middle/last,
+   in a card or in a standalone bar (QWidget with segmentBar, BIN page mode) */
+
+
+QGroupBox[card="true"] QPushButton[segment="first"],
+QGroupBox[card="true"] QPushButton[segment="middle"],
+QGroupBox[card="true"] QPushButton[segment="last"]
+{
+    background-color: #1e1e1e;
+    color: #9d9d9d;
+    border: 1px solid #3c3c3c;
+    padding: 6px 16px;
+    min-width: 90px;
+    font-size:   14px;
+    font-weight: normal;
+}
+
+QGroupBox[card="true"] QPushButton[segment="first"]
+{
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+}
+
+QGroupBox[card="true"] QPushButton[segment="middle"]
+{
+    border-left: none;
+    border-radius: 0px;
+}
+
+QGroupBox[card="true"] QPushButton[segment="last"]
+{
+    border-left: none;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+}
+
+QGroupBox[card="true"] QPushButton[segment="first"]:hover,
+QGroupBox[card="true"] QPushButton[segment="middle"]:hover,
+QGroupBox[card="true"] QPushButton[segment="last"]:hover
+{
+    background-color: #2d2d30;
+    color: #e7e7e7;
+}
+
+QGroupBox[card="true"] QPushButton[segment="first"]:checked,
+QGroupBox[card="true"] QPushButton[segment="middle"]:checked,
+QGroupBox[card="true"] QPushButton[segment="last"]:checked
+{
+    background-color: #297aa0;
+    border-color: #297aa0;
+    color: #ffffff;
+}
+
+QGroupBox[card="true"] QPushButton[segment="first"]:disabled,
+QGroupBox[card="true"] QPushButton[segment="middle"]:disabled,
+QGroupBox[card="true"] QPushButton[segment="last"]:disabled
+{
+    color: #6a6a6c;
+}
+
+QGroupBox[card="true"] QPushButton[segment="first"]:checked:disabled,
+QGroupBox[card="true"] QPushButton[segment="middle"]:checked:disabled,
+QGroupBox[card="true"] QPushButton[segment="last"]:checked:disabled
+{
+    background-color: #3c3c3c;
+    border-color: #3c3c3c;
+    color: #9d9d9d;
+}
+
+QGroupBox[card="true"] QPushButton[primary="true"]
+{
+    padding: 8px 24px;
+    min-width: 140px;
+    font-size:   15px;
+    font-weight: bold;
+}
+
+QGroupBox[card="true"] QPushButton[primary="true"]:disabled
+{
+    background-color: #2d2d2d;
+    color: #6a6a6c;
+}
+
+/* Progress */
+QGroupBox[card="true"] QProgressBar
+{
+    background-color: #1e1e1e;
+    border: 1px solid #3c3c3c;
+    border-radius: 4px;
+    min-height: 24px;
+    color: #ffffff;
+    text-align: center;
+    font-size: 12px;
+}
+
+QGroupBox[card="true"] QProgressBar::chunk
+{
+    background-color: #297aa0;
+    border-radius: 3px;
+    width: 1px;
+    margin: 0px;
+}
+
+/* Tables (row colors are painted from code, see GuiCommon.h) */
+QGroupBox[card="true"] QTableWidget
+{
+    background-color: #252526;
+    alternate-background-color: #2a2a2b;
+    color: #e7e7e7;
+    border: 1px solid #3c3c3c;
+    border-radius: 4px;
+    gridline-color: #3c3c3c;
+    selection-background-color: #1f4150;
+    selection-color: #ffffff;
+    outline: none;
+}
+
+QGroupBox[card="true"] QHeaderView
+{
+    background-color: #2d2d30;
+    border: none;
+}
+
+QGroupBox[card="true"] QHeaderView::section
+{
+    background-color: #2d2d30;
+    color: #9d9d9d;
+    border: none;
+    border-bottom: 1px solid #3c3c3c;
+    padding: 6px 8px;
+    font-family: "Montserrat";
+    font-size:   13px;
+    font-weight: bold;
+}
+
+/* PAR column titles in the same size as its groupe bar names */
+QGroupBox[card="true"] QTableWidget#parTableWidget QHeaderView::section,
+QGroupBox[card="true"] QTreeWidget#parTree QHeaderView::section
+{
+    font-size:   12pt;
+}
+
+/* PLOT watch table: narrow sidebar, smaller column titles */
+QGroupBox[card="true"] QTableWidget#watchChannelTable QHeaderView::section
+{
+    padding: 4px 4px;
+    font-size:   11px;
+}
+
+/* Row headers are hidden, but rows sized to contents still take their
+   height into account: no padding, so the row text sets the height */
+QGroupBox[card="true"] QHeaderView::section:vertical
+{
+    padding: 0px;
+    border: none;
+}
+
+QGroupBox[card="true"] QTableCornerButton::section
+{
+    background-color: #2d2d30;
+    border: none;
+}
+
+/* Console, change log */
+QGroupBox[card="true"] QPlainTextEdit,
+QGroupBox[card="true"] QTextBrowser,
+QGroupBox[card="true"] QTextEdit
+{
+    background-color: #1e1e1e;
+    color: #cccccc;
+    border: 1px solid #3c3c3c;
+    border-radius: 4px;
+    padding: 4px;
+    selection-background-color: #297aa0;
+    selection-color: #ffffff;
+}
+
+/* Scrollbars */
+QGroupBox[card="true"] QScrollBar:vertical
+{
+    background: transparent;
+    width: 10px;
+    margin: 0px;
+}
+
+QGroupBox[card="true"] QScrollBar:horizontal
+{
+    background: transparent;
+    height: 10px;
+    margin: 0px;
+}
+
+QGroupBox[card="true"] QScrollBar::handle:vertical
+{
+    background: #4a4a4a;
+    border-radius: 5px;
+    min-height: 30px;
+}
+
+QGroupBox[card="true"] QScrollBar::handle:horizontal
+{
+    background: #4a4a4a;
+    border-radius: 5px;
+    min-width: 30px;
+}
+
+QGroupBox[card="true"] QScrollBar::handle:hover
+{
+    background: #5a5a5a;
+}
+
+QGroupBox[card="true"] QScrollBar::add-line,
+QGroupBox[card="true"] QScrollBar::sub-line
+{
+    width: 0px;
+    height: 0px;
+}
+
+QGroupBox[card="true"] QScrollBar::add-page,
+QGroupBox[card="true"] QScrollBar::sub-page
+{
+    background: none;
+}
+
+/* ---------------------------------------------------------------------------
+ *  Message boxes, input and progress dialogs (e.g. update download) - same
+ *  colours as cards, default button as primary
+ * ------------------------------------------------------------------------- */
+
+QMessageBox,
+QInputDialog,
+QProgressDialog
+{
+    background-color: #252526;
+}
+
+QMessageBox QLabel,
+QInputDialog QLabel,
+QProgressDialog QLabel
+{
+    background-color: transparent;
+    color: #e7e7e7;
+    font-family: "Montserrat";
+    font-size:   14px;
+    font-weight: normal;
+}
+
+QMessageBox QPushButton,
+QInputDialog QPushButton,
+QProgressDialog QPushButton
+{
+    background-color: #3c3c3c;
+    color: #e7e7e7;
+    border-radius: 4px;
+    padding: 6px 16px;
+    min-width: 90px;
+    font-family: "Montserrat";
+    font-size:   14px;
+    font-weight: normal;
+}
+
+QMessageBox QPushButton:hover,
+QInputDialog QPushButton:hover,
+QProgressDialog QPushButton:hover
+{
+    background-color: #4a4a4a;
+}
+
+QMessageBox QPushButton:default,
+QInputDialog QPushButton:default
+{
+    background-color: #297aa0;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+QMessageBox QPushButton:default:hover,
+QInputDialog QPushButton:default:hover
+{
+    background-color: #3590b8;
+}
+
+QInputDialog QLineEdit
+{
+    background-color: #1e1e1e;
+    color: #e7e7e7;
+    border: 1px solid #3c3c3c;
+    border-radius: 4px;
+    padding: 6px 8px;
+}
+
+QInputDialog QLineEdit:focus
+{
+    border: 1px solid #297aa0;
+}
+
+QProgressDialog QProgressBar
+{
+    background-color: #1e1e1e;
+    border: 1px solid #3c3c3c;
+    border-radius: 4px;
+    min-height: 22px;
+    color: #ffffff;
+    text-align: center;
+    font-family: "Montserrat";
+    font-size: 12px;
+}
+
+QProgressDialog QProgressBar::chunk
+{
+    background-color: #297aa0;
+    border-radius: 3px;
+    width: 1px;
+    margin: 0px;
+}
+
+/* PLOT: half-pill handle that collapses the watch channels sidebar */
+QToolButton#plotSidebarHandle
+{
+    background-color: #1b5069;   /* As the PAR group bars */
+    color: #ffffff;
+    border: none;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    font-family: "Montserrat";
+    font-size: 19px;
+    font-weight: bold;
+    padding: 0px 0px 3px 0px;
+}
+
+QToolButton#plotSidebarHandle:hover
+{
+    background-color: #297aa0;
+}
+
+/* Page or plot taken out into its own window */
+QWidget#popOutWindow
+{
+    background-color: #1e1e1e;
+    color: #cccccc;
+}
+
+
+/* Settings page: scrolls in a low window */
+QScrollArea#settingsScroll,
+QWidget#settingsContent
+{
+    background-color: transparent;
+    border: none;
+}
+
+/* CTRL: canvas and control cards */
+QScrollArea#controlScroll,
+QWidget#controlCanvas
+{
+    background-color: #252526;
+    border: none;
+}
+
+QFrame#controlCard
+{
+    background-color: #2d2d30;
+    border: 1px solid #3c3c3c;
+    border-radius: 6px;
+}
+
+QFrame#controlCard[flash="ok"]
+{
+    border: 1px solid #53c653;
+}
+
+QFrame#controlCard[flash="error"]
+{
+    border: 1px solid #f14c4c;
+}
+
+QFrame#controlCard QLabel[ctrlName="true"]
+{
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+QFrame#controlCard QLabel[ctrlValue="true"]
+{
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+QGroupBox[card="true"] QLabel[ctrlDim="true"]
+{
+    color: #9d9d9d;
+    font-size: 12px;
+}
+
+QFrame#controlCard QPushButton[cardAction="true"]
+{
+    background-color: transparent;
+    color: #9d9d9d;
+    border: none;
+    border-radius: 3px;
+    padding: 0px;
+    min-width: 0px;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: "Segoe UI Symbol";   /* The cross, see tableAction */
+}
+
+QFrame#controlCard QPushButton[cardAction="true"]:hover
+{
+    background-color: #4a4a4a;
+    color: #f14c4c;
+}
+
+QFrame#controlCard QSlider::groove:horizontal,
+QGroupBox#settingsPopup QSlider::groove:horizontal,
+QGroupBox[card="true"] QSlider#parDetailSlider::groove:horizontal
+{
+    height: 6px;
+    background-color: #3c3c3c;
+    border-radius: 3px;
+}
+
+QFrame#controlCard QSlider::sub-page:horizontal,
+QGroupBox#settingsPopup QSlider::sub-page:horizontal,
+QGroupBox[card="true"] QSlider#parDetailSlider::sub-page:horizontal
+{
+    background-color: #297aa0;
+    border-radius: 3px;
+}
+
+QFrame#controlCard QSlider::sub-page:horizontal:disabled,
+QGroupBox#settingsPopup QSlider::sub-page:horizontal:disabled,
+QGroupBox[card="true"] QSlider#parDetailSlider::sub-page:horizontal:disabled
+{
+    background-color: #3c3c3c;
+}
+
+QFrame#controlCard QSlider::handle:horizontal,
+QGroupBox#settingsPopup QSlider::handle:horizontal,
+QGroupBox[card="true"] QSlider#parDetailSlider::handle:horizontal
+{
+    background-color: #e7e7e7;
+    width: 16px;
+    height: 16px;
+    margin: -5px 0px;
+    border-radius: 8px;
+}
+
+QFrame#controlCard QSlider::handle:horizontal:hover,
+QGroupBox#settingsPopup QSlider::handle:horizontal:hover,
+QGroupBox[card="true"] QSlider#parDetailSlider::handle:horizontal:hover
+{
+    background-color: #ffffff;
+}
+
+QFrame#controlCard QSlider::handle:horizontal:disabled,
+QGroupBox#settingsPopup QSlider::handle:horizontal:disabled,
+QGroupBox[card="true"] QSlider#parDetailSlider::handle:horizontal:disabled
+{
+    background-color: #6a6a6c;
+}
+
+/* Settings popup (CTRL slider range, PLOT signal style): narrow names */
+QGroupBox#settingsPopup[card="true"] QLabel[fieldName="true"]
+{
+    min-width: 0px;
+}
+
+
+/* Compact inputs inside record table cells */
+QGroupBox[card="true"] QTableWidget QLineEdit
+{
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size:   12px;
+}
+
+/* Text field of an editable combo in a table cell: the combo draws the frame */
+QGroupBox[card="true"] QTableWidget QComboBox QLineEdit
+{
+    background-color: transparent;
+    border: none;
+    padding: 0px;
+}
+
+QGroupBox[card="true"] QTreeWidget
+{
+    background-color: #252526;
+    alternate-background-color: #2a2a2b;
+    color: #e7e7e7;
+    border: 1px solid #3c3c3c;
+    border-radius: 4px;
+    selection-background-color: #1f4150;
+    selection-color: #ffffff;
+    outline: none;
+    font-family: "Montserrat";
+    font-size:   13px;
+}
+
+/* PAR tree view: rows are painted from code (ParTreeView_Delegate) */
+QGroupBox[card="true"] QTreeWidget#parTree
+{
+    background-color: #252526;
+}
+
+/* PAR tree view: splitter to the detail panel, its scroll area */
+QSplitter#parTreeSplitter::handle
+{
+    background-color: transparent;
+}
+
+
+QScrollArea#parDetailScroll,
+QScrollArea#parDetailScroll > QWidget#qt_scrollarea_viewport,
+QWidget#parDetailContent
+{
+    background-color: transparent;
+    border: none;
+}
+
+/* PAR tree view: value of the selected parameter, as large as a CTRL value */
+QGroupBox[card="true"] QLabel[parValue="true"]
+{
+    font-size: 26px;
+    font-weight: bold;
+}
+
+QGroupBox[card="true"] QTreeWidget::item
+{
+    padding: 2px 0px;
+}
+
+/* Menus (right click, Add to Control), same look as the combo box lists */
+QMenu
+{
+    background-color: #252526;
+    color: #e7e7e7;
+    border: 1px solid #3c3c3c;
+    padding: 4px;
+    font-family: "Montserrat";
+    font-size: 14px;
+}
+
+QMenu::item
+{
+    background-color: transparent;
+    padding: 7px 24px 7px 12px;
+    border-radius: 3px;
+}
+
+QMenu::item:selected
+{
+    background-color: #297aa0;
+    color: #ffffff;
+}
+
+QMenu::item:disabled
+{
+    background-color: transparent;
+    color: #6d6d70;
+}
+
+QMenu::icon
+{
+    padding-left: 10px;
+}
+
+QMenu::separator
+{
+    height: 1px;
+    background-color: #3c3c3c;
+    margin: 4px 8px;
+}
+
+/* CLI: find bar over the console */
+QGroupBox[card="true"] QFrame#cliFindBar
+{
+    background-color: #2d2d2d;
+    border: 1px solid #3c3c3c;
+    border-radius: 4px;
+}
+
+QGroupBox[card="true"] QFrame#cliFindBar QLineEdit
+{
+    padding: 3px 6px;
+    font-size: 13px;
+}
+
+QGroupBox[card="true"] QFrame#cliFindBar QLabel
+{
+    background-color: transparent;
+    border: none;
+    color: #9d9d9d;
+    font-size: 12px;
+}
+
+QGroupBox[card="true"] QFrame#cliFindBar QPushButton
+{
+    background-color: transparent;
+    border: none;
+    padding: 0px;
+    min-width: 0px;
+    font-family: "Segoe UI Symbol";
+    font-size: 12px;
+    color: #cccccc;
+}
+
+QGroupBox[card="true"] QFrame#cliFindBar QPushButton:hover
+{
+    background-color: #4a4a4a;
+}

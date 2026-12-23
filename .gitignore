@@ -1,0 +1,13 @@
+# Build output
+build/
+dist/
+
+# Qt Creator per-user settings
+CMakeLists.txt.user*
+.qtcreator/
+
+# Machine-specific CMake presets
+CMakeUserPresets.json
+
+# Release packages (scripts/release.ps1)
+release/
