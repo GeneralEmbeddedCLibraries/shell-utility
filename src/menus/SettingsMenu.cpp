@@ -236,21 +236,37 @@ SettingsMenu::SettingsMenu(QWidget *parent)
     promptTitle->setProperty( "sectionTitle", true );
     p->addWidget( promptTitle );
 
-    m_promptEdit = new QLineEdit( cliCard );
+    QWidget     * promptRow    = new QWidget( cliCard );
+    QHBoxLayout * promptLayout = new QHBoxLayout( promptRow );
+    promptLayout->setContentsMargins( 0, 0, 0, 0 );
+    promptLayout->setSpacing( 12 );
+
+    m_promptEdit = new QLineEdit( promptRow );
     m_promptEdit->setFixedWidth( SETTINGSMENU_TERMINATION_W );
     m_promptEdit->setMaxLength( SETTINGSMENU_PROMPT_MAX );
     m_promptEdit->setText( promptName());
-    p->addWidget( m_promptEdit, 0, Qt::AlignLeft );
+    promptLayout->addWidget( m_promptEdit );
+
+    QPushButton * pcNameBtn = new QPushButton( "Use PC name", promptRow );
+    pcNameBtn->setProperty( "secondary", true );
+    promptLayout->addWidget( pcNameBtn );
+    promptLayout->addStretch( 1 );
+    p->addWidget( promptRow );
 
     QLabel * promptDesc = new QLabel( cliCard );
     promptDesc->setWordWrap( true );
     promptDesc->setTextFormat( Qt::PlainText );
     promptDesc->setText(
-        "Shown before the commands typed in the CLI console. Leave it empty to use "
-        "the name of this computer." );
+        "Shown before the commands typed in the CLI console. Press Enter to use it." );
     p->addWidget( promptDesc );
 
     connect( m_promptEdit, &QLineEdit::editingFinished, this, &SettingsMenu::applyPromptName );
+    connect( pcNameBtn, &QPushButton::clicked, this, [this]()
+    {
+        // Empty: the name of the PC
+        m_promptEdit->clear();
+        applyPromptName();
+    });
 
     // Reset card
     QGroupBox * resetCard = new QGroupBox( this );
