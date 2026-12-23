@@ -18,7 +18,7 @@ rm -rf "$appdir"
 DESTDIR="$appdir" cmake --install build/linux-release
 
 mkdir -p "$appdir/usr/share/doc/shell-utility" release
-cp LICENSE THIRD_PARTY.md licenses/GPL-3.0.txt "$appdir/usr/share/doc/shell-utility/"
+cp LICENSE THIRD_PARTY.md licenses/*.txt "$appdir/usr/share/doc/shell-utility/"
 
 # The runners have no FUSE: unpack the tools instead of mounting them
 export APPIMAGE_EXTRACT_AND_RUN=1

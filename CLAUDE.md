@@ -17,7 +17,7 @@ Shell utility: Qt 6 Widgets desktop app (C++17, CMake) for Windows (MinGW) and U
 
 ## Architecture
 
-**MainWindow** ([src/MainWindow.cpp](src/MainWindow.cpp)) owns every page as a by-value member in a `QStackedWidget` and does all wiring between pages in its constructor. Pages never reference each other. A new page needs a member, an `addWidget` call, a button in `MainWindow.ui` and an entry in the `navigation` list.
+**MainWindow** ([src/MainWindow.cpp](src/MainWindow.cpp)) owns every page as a by-value member in a `QStackedWidget` and does all wiring between pages in its constructor. Pages never reference each other. A new page needs a member, an `addWidget` call, a `NavigationButton` in `MainWindow.ui` and an entry with an icon (`resources/icons/navigation/`) in the `navigation` list.
 
 **Pop-out windows:** CLI, PAR, PLOT and CTRL can move into a `PopOutWindow`. The page widget is moved, not copied; a placeholder card stays in the stack. `MainWindow::closePopOuts` must return every page before the main window is destroyed. PlotMenu pops out single plots the same way.
 

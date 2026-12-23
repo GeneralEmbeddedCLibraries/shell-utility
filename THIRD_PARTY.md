@@ -12,3 +12,4 @@ its complete source code, which is in this repository.
 | QCustomPlot 2.1.1, Emanuel Eichhammer | `third_party/qcustomplot/`, with changes marked "Local patch" | GPLv3 |
 | Qt 6, The Qt Company | separate libraries next to the program | LGPLv3 |
 | Montserrat, The Montserrat Project Authors | `resources/fonts/Montserrat/` | SIL Open Font License 1.1 (`OFL.txt` there) |
+| Tabler Icons 3.34.0, Paweł Kuna | `resources/icons/navigation/`, drawn as PNG with a thinner line | MIT ([licenses/Tabler-Icons-MIT.txt](licenses/Tabler-Icons-MIT.txt)) |

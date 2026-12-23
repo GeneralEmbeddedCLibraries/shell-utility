@@ -12,7 +12,7 @@ Change a colour in both.
 
 | Colour | Hex | Constant | Used for |
 |---|---|---|---|
-| Accent | `#297aa0` | `GUICOMMON_BRAND_ACCENT` | Primary buttons, active navigation, switches on, sliders |
+| Accent | `#297aa0` | `GUICOMMON_BRAND_ACCENT` | Primary buttons, switches on, sliders, count badges |
 | Accent light | `#3590b8` | `GUICOMMON_BRAND_ACCENT_LIGHT` | Hover |
 | Accent dark | `#1f4150` | `GUICOMMON_BRAND_ACCENT_DARK` | Selection, disabled accent |
 | Gray | `#546670` | `GUICOMMON_BRAND_GRAY` | Group bars, status bar while disconnected |
@@ -145,6 +145,9 @@ how they behave.
 
 ## Icons
 
+- `resources/icons/navigation/`: page icons (Tabler Icons, 1.6 px line), white PNGs of
+  96 px that `NavigationButton` tints: dim, white under the mouse, white on a
+  `#48484a` tile for the shown page. Take new ones from the same set.
 - `resources/icons/app_icon.ico`: the logo, transparent around the ring. `app_icon.png` is
   its 256 px picture, for the header, About and the Linux menu.
 - `popOutIcon` and `settingsIcon` in GuiCommon are drawn in code.

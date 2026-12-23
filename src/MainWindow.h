@@ -33,6 +33,7 @@
 #include "menus/ParMenu.h"
 #include "menus/AboutMenu.h"
 #include "menus/SettingsMenu.h"
+#include "menus/NavigationButton.h"
 #include "menus/PlotMenu.h"
 #include "menus/ControlMenu.h"
 
@@ -87,8 +88,8 @@ private:
     QTimer *statusUpdateTimer;
     void updateStatusCounters(void);
 
-    // Only the previous and the new active navigation button are restyled
-    QPushButton *activeNavBtn = nullptr;
+    // Button of the shown page
+    NavigationButton *activeNavBtn = nullptr;
     void centralLableClearTimerCb(void);
 
     void ComActivity(const QString &data);
