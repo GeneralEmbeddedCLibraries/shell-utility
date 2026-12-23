@@ -33,7 +33,7 @@ lost. The greys are neutral, without a tint. Do not add another shade of these.
 | `#252526` | Cards, dialogs, popups |
 | `#2d2d30` | Table headers, CTRL controls |
 | `#3c3c3c` | Secondary buttons, separators, slider grooves |
-| `#216382`, `#1b4e67`, `#183d4f` | PAR group bars, level 1 to 3 (a closed group in the tree has the color of level 2) |
+| `#1b5069`, `#174054`, `#143342` | PAR group bars, level 1 to 3 (a closed group in the tree has the color of level 2) |
 
 Changed values are light blue `#62b6d9` (`GUICOMMON_TABLE_FG_CHANGED`), because the
 accent is too dark for text. Success and warning texts: `#53c653`, `#e5c07b`.
