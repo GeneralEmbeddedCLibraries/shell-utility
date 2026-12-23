@@ -186,6 +186,7 @@ private:
     StreamRecorder m_recorder;
     bool          m_recordInfoShown   = false;     // Record explanation shown once per session
     bool          m_portOpen          = false;
+    bool          m_parametersLoaded  = false;     // Live plotting needs them
     int           m_streamTick        = 0;         // Redraw ticks, pulses the indicator dot
     int           m_drawnSampleCnt    = -1;        // sampleCnt at last redraw, -1: redraw needed
     QPushButton  *m_resetPlotsBtn     = nullptr;
@@ -293,7 +294,7 @@ private:
     void   toggleRecording           (void);
     void   stopRecording             (const QString &error = QString());
     void   updateRecordIndicator     (void);
-    void   updateRecordLocks         (void);
+    void   updateControls            (void);
     bool   channelsLocked            (void);
     QByteArray streamCsvHeader       (void) const;
     void   importStream              (void);
@@ -386,6 +387,7 @@ signals:
 public slots:
     void enableAllWidgets      ();
     void disableAllWidgets     ();
+    void setParametersLoaded   (const bool loaded);
     void newLineReceived       (const QString &line);
     void newLineReceivedStream (const QString &line);
     void addToWatch            (Parameter * par);

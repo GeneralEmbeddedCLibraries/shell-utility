@@ -143,7 +143,7 @@ MainWindow::MainWindow(QWidget *parent)
     activeNavBtn->setActive( true );
     // Always starts on COM, the last page is not restored
 
-    // PLOT and CTRL need parameters
+    // CTRL and live plotting need parameters
     updateParameterPages();
     connect( &ParMenu, &ParMenu::parametersLoaded, this, &MainWindow::updateParameterPages );
 
@@ -713,27 +713,26 @@ void MainWindow::updateStatusCounters(void)
 
 ////////////////////////////////////////////////////////////////////////////////
 /*!
-* @brief    PLOT and CTRL work with the parameters of the device: their
-*           buttons are disabled until parameters are read
+* @brief    CTRL and live plotting work with the parameters of the device: they
+*           are disabled until parameters are read
 *
-*           The parameters stay after a disconnect, so do the pages.
+*           PLOT itself stays available for viewing recordings. The parameters
+*           stay after a disconnect, so do the pages.
 *
 * @return   void
 */
 ////////////////////////////////////////////////////////////////////////////////
 void MainWindow::updateParameterPages(void)
 {
-    const bool loaded = ( ParMenu.getNumberOfParams() > 0 );
+    const bool    loaded = ( ParMenu.getNumberOfParams() > 0 );
+    const QString name   = ui->ctrlNavigationBtn->accessibleName();
 
-    for ( NavigationButton *btn : { ui->plotNavigationBtn, ui->ctrlNavigationBtn })
-    {
-        const QString name = btn->accessibleName();
+    ui->ctrlNavigationBtn->setEnabled( loaded );
+    ui->ctrlNavigationBtn->setToolTip( loaded ? name : name + " - read the parameters first" );
 
-        btn->setEnabled( loaded );
-        btn->setToolTip( loaded ? name : name + " - read the parameters first" );
-    }
+    PlotMenu.setParametersLoaded( loaded );
 
-    // The device answered with no parameters while one of the two was shown
+    // The device answered with no parameters while CTRL was shown
     if ( !activeNavBtn->isEnabled()) ui->parNavigationBtn->click();
 }
 

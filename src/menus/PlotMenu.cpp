@@ -106,6 +106,11 @@
 #define PLOTMENU_LIVE_MIN_SAMPLES    ( 60000 )
 
 /**
+ *  Tooltip of the Record button
+ */
+#define PLOTMENU_RECORD_TOOLTIP      "Write every stream sample to a CSV file while it arrives, until Stop recording or a disconnect"
+
+/**
  *  Watch table font — slightly smaller than the global table font to fit all
  *  columns inside the narrow sidebar.
  */
@@ -419,7 +424,6 @@ PlotMenu::PlotMenu(QWidget *parent)
     m_recordBtn->setIcon(recordIcon(false));
     m_recordBtn->setIconSize(QSize(14, 14));
     m_importBtn = new QPushButton("Import data", sidebar);
-    m_recordBtn->setToolTip("Write every stream sample to a CSV file while it arrives, until Stop recording or a disconnect");
     m_importBtn->setToolTip("Load a recording (CSV file) to view it, also without a device");
     for (QPushButton *btn : { m_recordBtn, m_importBtn })
         btn->setProperty("secondary", true);
@@ -2999,7 +3003,7 @@ void PlotMenu::toggleRecording()
     m_history.beginLive(path, watchParams.size(), m_recOrigin, [this]() { m_recorder.flush(); });
 
     m_recordTimer->start();
-    updateRecordLocks();
+    updateControls();
     updateRecordIndicator();
 }
 
@@ -3018,7 +3022,7 @@ void PlotMenu::stopRecording(const QString &error)
 
     m_recorder.stop();
     m_recordTimer->stop();
-    updateRecordLocks();
+    updateControls();
     updateRecordIndicator();
 
     if (!error.isEmpty())
@@ -3056,25 +3060,53 @@ void PlotMenu::updateRecordIndicator()
 
 ////////////////////////////////////////////////////////////////////////////////
 /*!
-* @brief    Buttons that would change the recorded channels, by recording state
+* @brief    Enable the buttons by port, parameters, channels and recording
 *
 * @return   void
 */
 ////////////////////////////////////////////////////////////////////////////////
-void PlotMenu::updateRecordLocks()
+void PlotMenu::updateControls()
 {
     const bool recording = m_recorder.isActive();
 
-    ui->readWatchBtn->setEnabled(m_portOpen && !recording);
+    // Live plotting needs the port and the parameters of the device. A stream
+    // that already runs can always be stopped.
+    const bool live = m_portOpen && m_parametersLoaded;
+
+    ui->settingsBtn->setEnabled(live);
+    ui->watchSaveBtn->setEnabled(live);
+    ui->readWatchBtn->setEnabled(live && !recording);
+    ui->startStopBtn->setEnabled((live || (m_portOpen && plotRunning)) && getWatchChannelCount() > 0);
 
     // Called by enable/disableAllWidgets() from the constructor, before the buttons exist
     if (!m_recordBtn) return;
 
     // A recording needs the port: a port close ends it
-    m_recordBtn->setEnabled(m_portOpen || recording);
+    m_recordBtn->setEnabled(live || recording);
     m_recordBtn->setText(recording ? "Stop recording" : "Record");
     m_recordBtn->setIcon(recordIcon(recording));
     m_importBtn->setEnabled(!recording);
+
+    // Say what is missing
+    const QString hint = m_parametersLoaded ? QString() : QStringLiteral("Read the parameters first");
+    for (QPushButton *btn : { ui->settingsBtn, ui->watchSaveBtn, ui->readWatchBtn, ui->startStopBtn })
+        btn->setToolTip(hint);
+    m_recordBtn->setToolTip(m_parametersLoaded ? QString(PLOTMENU_RECORD_TOOLTIP) : hint);
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*!
+* @brief    Parameters of the device read or gone: live plotting needs them,
+*           viewing a recording does not
+*
+* @param[in]    loaded  - At least one parameter is loaded
+* @return       void
+*/
+////////////////////////////////////////////////////////////////////////////////
+void PlotMenu::setParametersLoaded(const bool loaded)
+{
+    m_parametersLoaded = loaded;
+    updateControls();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -3210,6 +3242,8 @@ void PlotMenu::importStream()
 
     // Whole recording in view
     setViewRange(m_history.startTime(), m_history.endTime());
+
+    updateControls();
 }
 ////////////////////////////////////////////////////////////////////////////////
 // 30fps redraw timer
@@ -3434,14 +3468,9 @@ void PlotMenu::on_readWatchBtn_clicked()
 void PlotMenu::enableAllWidgets()
 {
     ui->clearBtn->setEnabled(true);
-    ui->settingsBtn->setEnabled(true);
-    ui->watchSaveBtn->setEnabled(true);
 
     m_portOpen = true;
-    updateRecordLocks();
-
-    if (getWatchChannelCount() > 0)
-        ui->startStopBtn->setEnabled(true);
+    updateControls();
 
     m_pendingResponses = 0;
 }
@@ -3503,10 +3532,6 @@ void PlotMenu::clearWatch()
 void PlotMenu::disableAllWidgets()
 {
     ui->clearBtn->setEnabled(false);
-    ui->startStopBtn->setEnabled(false);
-    ui->settingsBtn->setEnabled(false);
-    ui->watchSaveBtn->setEnabled(false);
-    ui->readWatchBtn->setEnabled(false);
 
     plotRunning = false;
     ui->startStopBtn->setText("Run");
@@ -3519,7 +3544,7 @@ void PlotMenu::disableAllWidgets()
     if (m_recorder.isActive()) stopRecording();
 
     endStreamSegment();
-    updateRecordLocks();
+    updateControls();
     updateRecordIndicator();
 
     // Also called from the constructor, before the plots exist
@@ -3602,7 +3627,7 @@ void PlotMenu::newLineReceived(const QString &line)
 
                         watchPeriod = rate;
                         updateWindowSamples();
-                        ui->startStopBtn->setEnabled(getWatchChannelCount() > 0);
+                        updateControls();
 
                         changePushButtonBgColor(ui->readWatchBtn, GUICOMMON_BRAND_GREEN);
                         watchInfoBtn_timer->start(2000);
@@ -3729,7 +3754,7 @@ void PlotMenu::addToWatch(Parameter *par)
 
         emit parameterAddedToWatch(par);
         emit watchAddResult(par->getId(), eGUICOMMON_ADD_OK);
-        ui->startStopBtn->setEnabled(true);
+        updateControls();
     }
     else
     {
@@ -4082,8 +4107,7 @@ void PlotMenu::tableRemoveButtonPressed()
             m_panels[panelIdx].plot->replot(QCustomPlot::rpQueuedReplot);
     }
 
-    if (getWatchChannelCount() == 0)
-        ui->startStopBtn->setEnabled(false);
+    updateControls();
 }
 
 
