@@ -12,19 +12,18 @@ Change a colour in both.
 
 | Colour | Hex | Constant | Used for |
 |---|---|---|---|
-| Accent | `#297aa0` | `GUICOMMON_BRAND_ACCENT` | Primary buttons, switches on, sliders, count badges |
+| Accent | `#297aa0` | `GUICOMMON_BRAND_ACCENT` | Primary buttons, switches on, sliders, count badges, group bars |
 | Accent light | `#3590b8` | `GUICOMMON_BRAND_ACCENT_LIGHT` | Hover |
 | Accent dark | `#1f4150` | `GUICOMMON_BRAND_ACCENT_DARK` | Selection, disabled accent |
-| Gray | `#546670` | `GUICOMMON_BRAND_GRAY` | Group bars, status bar while disconnected |
-| Gray dim | `#95a6a6` | `GUICOMMON_BRAND_GRAY_DIM` | Dim text, inactive navigation, hints |
-| Gray light | `#e9f0f0` | `GUICOMMON_BRAND_GRAY_LIGHT` | Normal text |
-| Dark red | `#b3261e` | `GUICOMMON_BRAND_RED` | Failed button flash |
-| Red | `#e02424` | `MAINWINDOW_STATUS_LOST` | Status bar when the device is lost |
-| Error text | `#dc4128` | `GUICOMMON_TEXT_ERROR` | Error texts and borders |
-| Green | `#1f9d4d` | `MAINWINDOW_STATUS_OPEN` | Status bar while connected |
+| Gray | `#6a6a6c` | `GUICOMMON_BRAND_GRAY` | Disabled text, status bar while disconnected |
+| Gray dim | `#9d9d9d` | `GUICOMMON_BRAND_GRAY_DIM` | Dim text, inactive navigation, hints |
+| Gray light | `#e7e7e7` | `GUICOMMON_BRAND_GRAY_LIGHT` | Normal text |
+| Red | `#e02424` | `GUICOMMON_BRAND_RED` | Failed button flash, status bar when the device is lost |
+| Error text | `#f14c4c` | `GUICOMMON_TEXT_ERROR` | Error texts and borders |
+| Green | `#1f9d4d` | `GUICOMMON_BRAND_GREEN` | Done button flash, streaming, status bar while connected |
 
-State is never shown with the accent: connected is green,
-a lost device a strong red, a failed button the dark red.
+Blue is for controls and structure, green for done or connected, red for failed or
+lost. The greys are neutral, without a tint. Do not add another shade of these.
 
 | Surface | Used for |
 |---|---|
@@ -34,7 +33,7 @@ a lost device a strong red, a failed button the dark red.
 | `#252526` | Cards, dialogs, popups |
 | `#2d2d30` | Table headers, CTRL controls |
 | `#3c3c3c` | Secondary buttons, separators, slider grooves |
-| `#3e4c55`, `#2f3a40` | PAR subgroup bars, level 2 and 3 |
+| `#215c78`, `#1c4558` | PAR group bars, level 2 (also a closed group in the tree) and 3 |
 
 Changed values are light blue `#62b6d9` (`GUICOMMON_TABLE_FG_CHANGED`), because the
 accent is too dark for text. Success and warning texts: `#53c653`, `#e5c07b`.
@@ -94,19 +93,19 @@ Rules:
   already there.
 - PAR tree groups are blocks: every top group is a rounded block (6 px,
   `#2d2d30` border, 8 px apart) with a Gray header, darker
-  (`#3e4c55`) when closed, so only open groups stand out. Subgroups are
-  headings inside the block: capitals, bold, 10 pt, `#c9d2d2` (level 3 8 pt and
+  (`#215c78`) when closed, so only open groups stand out. Subgroups are
+  headings inside the block: capitals, bold, 10 pt, `#cccccc` (level 3 8 pt and
   Gray dim), a line from the name to the count, a `#2d2d30` line above.
   Each subgroup level moves 20 px right (heading, IDs and names; values,
   units and range bars stay in their columns), with a 2 px guide line down
-  its rows (`#3c3c3c`, level 3 `#2f3a40`). The selection starts on the
+  its rows (`#3c3c3c`, level 3 `#1c4558`). The selection starts on the
   guide line of the parameter's own subgroup, and its accent edge takes the
   place of that line. Every header ends in a count chip (a
   accent light dot when values are changed) and a round fold arrow: the only
   place that opens or closes a group, round hover, down when open (accent
   light on subgroups), up when closed.
 - PAR table subgroups (up to 3 levels) show their level by brightness: level 1
-  bars are Gray, level 2 `#3e4c55` and level 3 `#2f3a40`
+  bars are Gray, level 2 `#215c78` and level 3 `#1c4558`
   (`GUICOMMON_TABLE_HEADER_COLOR_L2`/`_L3`), lower bars (34, 30, 28 px),
   level 3 names not bold, names indented 16 px per level. A 4 px rail in
   each subgroup's bar colour runs down the left edge of its bar and of all
@@ -121,7 +120,7 @@ Rules:
   values white (read-write bold, read-only not bold), changed values accent
   light. The detail card shows a read-only value in normal text too. The selected parameter is on accent dark with a 3 px accent edge at
   the left end of the row (`GUICOMMON_TABLE_BG_CURRENT`/`_EDGE_CURRENT`);
-  there all text is white, ID and unit `#c9d2d2`, a changed value white too
+  there all text is white, ID and unit `#cccccc`, a changed value white too
   (accent light is too weak on accent dark).
 - Choices of 2 to 4 options are a `segment` toggle.
 - Small settings that belong to one item open in a `SettingsPopup` from a

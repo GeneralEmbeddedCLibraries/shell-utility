@@ -38,10 +38,11 @@ class QPainter;
 constexpr QColor GUICOMMON_BRAND_ACCENT(        0x29, 0x7a, 0xa0 );   // Accent: button blue of VS Code
 constexpr QColor GUICOMMON_BRAND_ACCENT_LIGHT(  0x35, 0x90, 0xb8 );   // Accent hover
 constexpr QColor GUICOMMON_BRAND_ACCENT_DARK(   0x1f, 0x41, 0x50 );   // Selection, accent disabled
-constexpr QColor GUICOMMON_BRAND_GRAY(        0x54, 0x66, 0x70 );   // Gray
-constexpr QColor GUICOMMON_BRAND_GRAY_DIM(    0x95, 0xa6, 0xa6 );   // Gray dim: dim text
-constexpr QColor GUICOMMON_BRAND_GRAY_LIGHT(  0xe9, 0xf0, 0xf0 );   // Gray light: text
-constexpr QColor GUICOMMON_BRAND_RED(         0xb3, 0x26, 0x1e );   // Failed (button flash)
+constexpr QColor GUICOMMON_BRAND_GRAY(        0x6a, 0x6a, 0x6c );   // Gray
+constexpr QColor GUICOMMON_BRAND_GRAY_DIM(    0x9d, 0x9d, 0x9d );   // Gray dim: dim text
+constexpr QColor GUICOMMON_BRAND_GRAY_LIGHT(  0xe7, 0xe7, 0xe7 );   // Gray light: text
+constexpr QColor GUICOMMON_BRAND_RED(         0xe0, 0x24, 0x24 );   // Failed, device lost
+constexpr QColor GUICOMMON_BRAND_GREEN(       0x1f, 0x9d, 0x4d );   // Done, connected, streaming
 
 // Normal table forground color
 constexpr QColor GUICOMMON_TABLE_FG_NORMAL = GUICOMMON_BRAND_GRAY_LIGHT;
@@ -56,8 +57,8 @@ constexpr QColor GUICOMMON_TABLE_BG_EVEN( 0x1e, 0x1e, 0x1e );
 // faces. Also the family name in style.css.
 constexpr const char *GUICOMMON_FONT_FAMILY = "Montserrat";
 
-// Selected table background line color (neutral, not to be confused with the grey group bars)
-constexpr QColor GUICOMMON_TABLE_BG_SEL( 0x58, 0x58, 0x5f );
+// Selected table background line color (neutral, not to be confused with the group bars)
+constexpr QColor GUICOMMON_TABLE_BG_SEL( 0x5a, 0x5a, 0x5c );
 
 // Selected table foreground line color
 constexpr QColor GUICOMMON_TABLE_FG_SEL( 0xff, 0xff, 0xff );
@@ -69,7 +70,7 @@ constexpr QColor GUICOMMON_TABLE_EDGE_CURRENT = GUICOMMON_BRAND_ACCENT;
 #define GUICOMMON_TABLE_EDGE_W      ( 3 )
 
 // Dim text in the current row (ID, unit): lighter than Gray dim on accent dark
-constexpr QColor GUICOMMON_TABLE_FG_CURRENT_DIM( 0xc9, 0xd2, 0xd2 );
+constexpr QColor GUICOMMON_TABLE_FG_CURRENT_DIM( 0xcc, 0xcc, 0xcc );
 
 // Changed (not yet stored) value foreground color. The accent itself is too
 // dark for text
@@ -92,20 +93,20 @@ const QFont GUICOMMON_TABLE_FONT_NORMAL( GUICOMMON_FONT_FAMILY, 12, QFont::Norma
 const QFont GUICOMMON_TABLE_FONT_ITALIC( GUICOMMON_FONT_FAMILY, 12, QFont::Normal, true );
 
 // Header (group) table line background color
-constexpr QColor GUICOMMON_TABLE_HEADER_COLOR = GUICOMMON_BRAND_GRAY;
+constexpr QColor GUICOMMON_TABLE_HEADER_COLOR = GUICOMMON_BRAND_ACCENT;
 
-// Subgroupe bars (PAR, level 2 and 3): darker steps of Gray, so the
+// Subgroupe bars (PAR, level 2 and 3): darker steps of the accent, so the
 // level reads by brightness, not only by indent; also their side rails
-constexpr QColor GUICOMMON_TABLE_HEADER_COLOR_L2( 0x3e, 0x4c, 0x55 );
-constexpr QColor GUICOMMON_TABLE_HEADER_COLOR_L3( 0x2f, 0x3a, 0x40 );
+constexpr QColor GUICOMMON_TABLE_HEADER_COLOR_L2( 0x21, 0x5c, 0x78 );
+constexpr QColor GUICOMMON_TABLE_HEADER_COLOR_L3( 0x1c, 0x45, 0x58 );
 
 // Status/info text colors (CSS); success and warning stay green and amber,
 // the brand has no colours for them
-constexpr const char *GUICOMMON_TEXT_NORMAL  = "#e9f0f0";
-constexpr const char *GUICOMMON_TEXT_DIM     = "#95a6a6";
+constexpr const char *GUICOMMON_TEXT_NORMAL  = "#e7e7e7";
+constexpr const char *GUICOMMON_TEXT_DIM     = "#9d9d9d";
 constexpr const char *GUICOMMON_TEXT_SUCCESS = "#53c653";
 constexpr const char *GUICOMMON_TEXT_WARNING = "#e5c07b";
-constexpr const char *GUICOMMON_TEXT_ERROR   = "#dc4128";
+constexpr const char *GUICOMMON_TEXT_ERROR   = "#f14c4c";
 
 ////////////////////////////////////////////////////////////////////////////////
 //  Functions

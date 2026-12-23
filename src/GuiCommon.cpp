@@ -314,7 +314,7 @@ QColor GuiCommonAddResultColor(const int result)
 {
     switch ( result )
     {
-        case eGUICOMMON_ADD_OK:     return QColor( GUICOMMON_TEXT_SUCCESS );
+        case eGUICOMMON_ADD_OK:     return GUICOMMON_BRAND_GREEN;
         case eGUICOMMON_ADD_EXISTS: return QColor( GUICOMMON_TEXT_WARNING );
         default:                    return GUICOMMON_BRAND_RED;
     }

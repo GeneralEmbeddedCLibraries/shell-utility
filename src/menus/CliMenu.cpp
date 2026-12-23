@@ -51,7 +51,7 @@
 #define CLIMENU_CONSOLE_MAX_LINES   ( 20000 )
 
 // Shell utility command text color
-constexpr QColor GUICOMMON_CONSOLE_CMD_TEXT_COLOR( 0x7d, 0xdb, 0xe8 );
+constexpr QColor GUICOMMON_CONSOLE_CMD_TEXT_COLOR( 0x62, 0xb6, 0xd9 );
 
 // Device response text color
 constexpr QColor GUICOMMON_CONSOLE_DEV_TEXT_COLOR( 0xcc, 0xcc, 0xcc );

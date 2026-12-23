@@ -1,8 +1,8 @@
 /* ---------------------------------------------------------------------------
  *  Colours, the same as in GuiCommon.h:
  *    #297aa0 accent (button blue of VS Code), #3590b8 hover, #1f4150 selection,
- *    #546670 Gray, #95a6a6 Gray dim (dim text), #e9f0f0 Gray light (text),
- *    #dc4128 Red (errors, used rarely). Backgrounds stay neutral dark grey.
+ *    #6a6a6c Gray, #9d9d9d Gray dim (dim text), #e7e7e7 Gray light (text),
+ *    #f14c4c Red (errors, used rarely). Backgrounds stay neutral dark grey.
  * ------------------------------------------------------------------------- */
 
 QPushButton
@@ -160,7 +160,7 @@ QProgressBar::chunk
 
 QStatusBar
 {
-    background-color: #546670; /* Set the background color of the status bar */
+    background-color: #6a6a6c; /* Set the background color of the status bar */
     color: #ffffff;
 
     border: none;
@@ -202,7 +202,7 @@ QPlainTextEdit
 QLineEdit#cliCmdLineEdit
 {
     background-color: #1e1e1e;
-    color: #e9f0f0;
+    color: #e7e7e7;
     border: 1px solid #3c3c3c;
     border-radius: 4px;
     padding: 4px 8px;
@@ -238,7 +238,7 @@ QGroupBox[card="true"]
 QGroupBox[card="true"] QLabel
 {
     background-color: transparent;
-    color: #e9f0f0;
+    color: #e7e7e7;
     font-family: "Montserrat";
     font-size:   14px;
     font-weight: normal;
@@ -262,13 +262,13 @@ QGroupBox[card="true"] QLabel[sectionTitle="true"]
 
 QGroupBox[card="true"] QLabel[fieldName="true"]
 {
-    color: #95a6a6;
+    color: #9d9d9d;
     min-width: 130px;
 }
 
 QGroupBox[card="true"] QLabel[fieldValue="true"]
 {
-    color: #e9f0f0;
+    color: #e7e7e7;
     font-weight: bold;
 }
 
@@ -283,7 +283,7 @@ QGroupBox[card="true"] QLineEdit,
 QGroupBox[card="true"] QComboBox
 {
     background-color: #1e1e1e;
-    color: #e9f0f0;
+    color: #e7e7e7;
     border: 1px solid #3c3c3c;
     border-radius: 4px;
     padding: 6px 8px;
@@ -297,13 +297,13 @@ QGroupBox[card="true"] QComboBox
 QGroupBox[card="true"] QLineEdit[invalid="true"],
 QGroupBox[card="true"] QComboBox[invalid="true"]
 {
-    border: 1px solid #dc4128;
+    border: 1px solid #f14c4c;
 }
 
 QGroupBox[card="true"] QComboBox:disabled,
 QGroupBox[card="true"] QLineEdit:disabled
 {
-    color: #546670;
+    color: #6a6a6c;
 }
 
 QGroupBox[card="true"] QComboBox::drop-down
@@ -322,7 +322,7 @@ QGroupBox[card="true"] QComboBox::down-arrow
 QGroupBox[card="true"] QComboBox QAbstractItemView
 {
     background-color: #252526;
-    color: #e9f0f0;
+    color: #e7e7e7;
     border: 1px solid #3c3c3c;
     selection-background-color: #297aa0;
     selection-color: #ffffff;
@@ -360,7 +360,7 @@ QGroupBox[card="true"] QTreeWidget#parTree QPushButton[tableAction="true"],
 QGroupBox#cliOptionsBox[card="true"] QPushButton[tableAction="true"]
 {
     background-color: transparent;
-    color: #95a6a6;
+    color: #9d9d9d;
     border: none;
     border-radius: 3px;
     padding: 0px;
@@ -378,13 +378,13 @@ QGroupBox[card="true"] QTreeWidget#parTree QPushButton[tableAction="true"]:hover
 QGroupBox#cliOptionsBox[card="true"] QPushButton[tableAction="true"]:hover
 {
     background-color: #4a4a4a;
-    color: #dc4128;
+    color: #f14c4c;
 }
 
 QGroupBox[card="true"] QCheckBox
 {
     background-color: transparent;
-    color: #e9f0f0;
+    color: #e7e7e7;
     spacing: 8px;
     font-family: "Montserrat";
     font-size:   14px;
@@ -393,14 +393,14 @@ QGroupBox[card="true"] QCheckBox
 
 QGroupBox[card="true"] QCheckBox:disabled
 {
-    color: #546670;
+    color: #6a6a6c;
 }
 
 QGroupBox[card="true"] QCheckBox::indicator
 {
     width:  16px;
     height: 16px;
-    border: 1px solid #546670;
+    border: 1px solid #6a6a6c;
     border-radius: 3px;
     background-color: #1e1e1e;
 }
@@ -434,7 +434,7 @@ QGroupBox[card="true"] QPushButton
 QGroupBox[card="true"] QPushButton[secondary="true"]
 {
     background-color: #3c3c3c;
-    color: #e9f0f0;
+    color: #e7e7e7;
     padding: 6px 16px;
     min-width: 110px;
     font-size:   14px;
@@ -449,7 +449,7 @@ QGroupBox[card="true"] QPushButton[secondary="true"]:hover
 QGroupBox[card="true"] QPushButton[secondary="true"]:disabled
 {
     background-color: #2d2d2d;
-    color: #546670;
+    color: #6a6a6c;
 }
 
 /* CLI: add custom command, hollow (dark inside, grey border) to set it
@@ -457,7 +457,7 @@ QGroupBox[card="true"] QPushButton[secondary="true"]:disabled
 QGroupBox[card="true"] QPushButton#addCustomBtn
 {
     background-color: #1e1e1e;
-    color: #95a6a6;
+    color: #9d9d9d;
     border: 1px solid #5a5a5a;
     padding: 1px 16px;
     font-size:   19px;
@@ -466,7 +466,7 @@ QGroupBox[card="true"] QPushButton#addCustomBtn
 QGroupBox[card="true"] QPushButton#addCustomBtn:hover
 {
     background-color: #2a2a2a;
-    color: #e9f0f0;
+    color: #e7e7e7;
     border: 1px solid #8a8a8a;
 }
 
@@ -502,7 +502,7 @@ QGroupBox[card="true"] QPushButton[segment="middle"],
 QGroupBox[card="true"] QPushButton[segment="last"]
 {
     background-color: #1e1e1e;
-    color: #95a6a6;
+    color: #9d9d9d;
     border: 1px solid #3c3c3c;
     padding: 6px 16px;
     min-width: 90px;
@@ -534,7 +534,7 @@ QGroupBox[card="true"] QPushButton[segment="middle"]:hover,
 QGroupBox[card="true"] QPushButton[segment="last"]:hover
 {
     background-color: #2d2d30;
-    color: #e9f0f0;
+    color: #e7e7e7;
 }
 
 QGroupBox[card="true"] QPushButton[segment="first"]:checked,
@@ -550,7 +550,7 @@ QGroupBox[card="true"] QPushButton[segment="first"]:disabled,
 QGroupBox[card="true"] QPushButton[segment="middle"]:disabled,
 QGroupBox[card="true"] QPushButton[segment="last"]:disabled
 {
-    color: #546670;
+    color: #6a6a6c;
 }
 
 QGroupBox[card="true"] QPushButton[segment="first"]:checked:disabled,
@@ -559,7 +559,7 @@ QGroupBox[card="true"] QPushButton[segment="last"]:checked:disabled
 {
     background-color: #3c3c3c;
     border-color: #3c3c3c;
-    color: #95a6a6;
+    color: #9d9d9d;
 }
 
 QGroupBox[card="true"] QPushButton[primary="true"]
@@ -573,7 +573,7 @@ QGroupBox[card="true"] QPushButton[primary="true"]
 QGroupBox[card="true"] QPushButton[primary="true"]:disabled
 {
     background-color: #2d2d2d;
-    color: #546670;
+    color: #6a6a6c;
 }
 
 /* Progress */
@@ -601,7 +601,7 @@ QGroupBox[card="true"] QTableWidget
 {
     background-color: #252526;
     alternate-background-color: #2a2a2b;
-    color: #e9f0f0;
+    color: #e7e7e7;
     border: 1px solid #3c3c3c;
     border-radius: 4px;
     gridline-color: #3c3c3c;
@@ -619,7 +619,7 @@ QGroupBox[card="true"] QHeaderView
 QGroupBox[card="true"] QHeaderView::section
 {
     background-color: #2d2d30;
-    color: #95a6a6;
+    color: #9d9d9d;
     border: none;
     border-bottom: 1px solid #3c3c3c;
     padding: 6px 8px;
@@ -732,7 +732,7 @@ QInputDialog QLabel,
 QProgressDialog QLabel
 {
     background-color: transparent;
-    color: #e9f0f0;
+    color: #e7e7e7;
     font-family: "Montserrat";
     font-size:   14px;
     font-weight: normal;
@@ -743,7 +743,7 @@ QInputDialog QPushButton,
 QProgressDialog QPushButton
 {
     background-color: #3c3c3c;
-    color: #e9f0f0;
+    color: #e7e7e7;
     border-radius: 4px;
     padding: 6px 16px;
     min-width: 90px;
@@ -776,7 +776,7 @@ QInputDialog QPushButton:default:hover
 QInputDialog QLineEdit
 {
     background-color: #1e1e1e;
-    color: #e9f0f0;
+    color: #e7e7e7;
     border: 1px solid #3c3c3c;
     border-radius: 4px;
     padding: 6px 8px;
@@ -828,12 +828,12 @@ QToolButton#plotSidebarHandle:hover
 
 QToolButton#plotSidebarHandle[streaming="true"]
 {
-    background-color: #2ea043;
+    background-color: #1f9d4d;
 }
 
 QToolButton#plotSidebarHandle[streaming="true"]:hover
 {
-    background-color: #3fb950;
+    background-color: #27b45a;
 }
 
 /* Band above the pages (MainWindow::setupBrandBand), neutral grey: the accent
@@ -886,7 +886,7 @@ QFrame#controlCard[flash="ok"]
 
 QFrame#controlCard[flash="error"]
 {
-    border: 1px solid #dc4128;
+    border: 1px solid #f14c4c;
 }
 
 QFrame#controlCard QLabel[ctrlName="true"]
@@ -905,14 +905,14 @@ QFrame#controlCard QLabel[ctrlValue="true"]
 
 QGroupBox[card="true"] QLabel[ctrlDim="true"]
 {
-    color: #95a6a6;
+    color: #9d9d9d;
     font-size: 12px;
 }
 
 QFrame#controlCard QPushButton[cardAction="true"]
 {
     background-color: transparent;
-    color: #95a6a6;
+    color: #9d9d9d;
     border: none;
     border-radius: 3px;
     padding: 0px;
@@ -925,7 +925,7 @@ QFrame#controlCard QPushButton[cardAction="true"]
 QFrame#controlCard QPushButton[cardAction="true"]:hover
 {
     background-color: #4a4a4a;
-    color: #dc4128;
+    color: #f14c4c;
 }
 
 QFrame#controlCard QSlider::groove:horizontal,
@@ -956,7 +956,7 @@ QFrame#controlCard QSlider::handle:horizontal,
 QGroupBox#settingsPopup QSlider::handle:horizontal,
 QGroupBox[card="true"] QSlider#parDetailSlider::handle:horizontal
 {
-    background-color: #e9f0f0;
+    background-color: #e7e7e7;
     width: 16px;
     height: 16px;
     margin: -5px 0px;
@@ -974,7 +974,7 @@ QFrame#controlCard QSlider::handle:horizontal:disabled,
 QGroupBox#settingsPopup QSlider::handle:horizontal:disabled,
 QGroupBox[card="true"] QSlider#parDetailSlider::handle:horizontal:disabled
 {
-    background-color: #546670;
+    background-color: #6a6a6c;
 }
 
 /* Settings popup (CTRL slider range, PLOT signal style): narrow names */
@@ -1004,7 +1004,7 @@ QGroupBox[card="true"] QTreeWidget
 {
     background-color: #252526;
     alternate-background-color: #2a2a2b;
-    color: #e9f0f0;
+    color: #e7e7e7;
     border: 1px solid #3c3c3c;
     border-radius: 4px;
     selection-background-color: #1f4150;
@@ -1051,7 +1051,7 @@ QGroupBox[card="true"] QTreeWidget::item
 QMenu
 {
     background-color: #252526;
-    color: #e9f0f0;
+    color: #e7e7e7;
     border: 1px solid #3c3c3c;
     padding: 4px;
     font-family: "Montserrat";

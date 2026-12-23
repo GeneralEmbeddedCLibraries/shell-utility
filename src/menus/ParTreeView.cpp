@@ -137,15 +137,15 @@ constexpr QColor PARTREE_BAR_GROOVE( 0x4a, 0x4a, 0x4a );
 // Line between groupe bars, the same as the PAR table
 constexpr QColor PARTREE_GROUPE_SEPARATOR( 0x1e, 0x1e, 0x1e );
 
-// Groupe blocks: border, header of an open (Gray) and a closed block
+// Groupe blocks: border, header of an open (accent) and a closed block
 // (darker), subgroupe heading text and guide lines per level
 constexpr QColor PARTREE_BLOCK_BORDER( 0x2d, 0x2d, 0x30 );
-constexpr QColor PARTREE_TOP_OPEN   = GUICOMMON_BRAND_GRAY;
+constexpr QColor PARTREE_TOP_OPEN   = GUICOMMON_TABLE_HEADER_COLOR;
 constexpr QColor PARTREE_TOP_CLOSED = GUICOMMON_TABLE_HEADER_COLOR_L2;
-constexpr QColor PARTREE_SUB_TEXT( 0xc9, 0xd2, 0xd2 );
+constexpr QColor PARTREE_SUB_TEXT( 0xcc, 0xcc, 0xcc );
 constexpr QColor PARTREE_SUB_LINE( 0x3c, 0x3c, 0x3c );
 constexpr QColor PARTREE_GUIDE_L2( 0x3c, 0x3c, 0x3c );
-constexpr QColor PARTREE_GUIDE_L3( 0x2f, 0x3a, 0x40 );
+constexpr QColor PARTREE_GUIDE_L3( 0x33, 0x33, 0x35 );
 
 // Bit cell of a 0 in the BIN detail (apart from the card background)
 constexpr QColor PARTREE_BITS_ZERO_BG( 0x3a, 0x3a, 0x3d );
@@ -487,7 +487,8 @@ private:
         p->drawPolyline( QPolygonF({ c + QPointF( -half, -dir * half / 2 ), c + QPointF( 0, dir * half / 2 ),
                                      c + QPointF( half, -dir * half / 2 ) }));
 
-        // Count chip left of the arrow, an accent light dot when values changed
+        // Count chip left of the arrow, a dot when values changed
+        // (white on the header, light blue has too little contrast there)
         static const QFont countFont( GUICOMMON_FONT_FAMILY, PARTREE_COUNT_FONT_PT, QFont::Normal, false );
         const QFontMetrics countFm( countFont );
         const QString      count   = first.data( PARTREE_COUNT_ROLE ).toString();
@@ -506,7 +507,7 @@ private:
         if ( first.data( PARTREE_CHANGED_ROLE ).toInt() > 0 )
         {
             p->setPen( Qt::NoPen );
-            p->setBrush( GUICOMMON_TABLE_FG_CHANGED );
+            p->setBrush( top ? GUICOMMON_TABLE_FG_SEL : GUICOMMON_TABLE_FG_CHANGED );
             p->drawEllipse( QRectF( chip.left() - 13, chip.center().y() - 3.5, 7, 7 ));
             textEnd = chip.left() - 19;
         }
@@ -2426,7 +2427,7 @@ void ParTreeView::flash(const QString &parId, const QColor &color)
     if (( nullptr != m_pendingBtn ) && ( parId == m_pendingId ))
     {
         const bool ok = ( GUICOMMON_TABLE_BG_SUCCESS == color );
-        flashButton( m_pendingBtn, ok ? QColor( GUICOMMON_TEXT_SUCCESS ) : GUICOMMON_BRAND_RED );
+        flashButton( m_pendingBtn, ok ? GUICOMMON_BRAND_GREEN : GUICOMMON_BRAND_RED );
 
         m_pendingBtn = nullptr;
         m_pendingId.clear();

@@ -82,7 +82,7 @@ PlotSettings::PlotSettings(QWidget *parent)
     QLabel, QCheckBox
     {
         background-color: transparent;
-        color: #e9f0f0;
+        color: #e7e7e7;
         font-family: "Montserrat";
         font-size:   14px;
         font-weight: normal;
@@ -90,19 +90,19 @@ PlotSettings::PlotSettings(QWidget *parent)
 
     QLabel[hint="true"]
     {
-        color: #95a6a6;
+        color: #9d9d9d;
         font-size:   12px;
     }
 
     QCheckBox:disabled
     {
-        color: #546670;
+        color: #6a6a6c;
     }
 
     QDoubleSpinBox, QSpinBox, QComboBox
     {
         background-color: #1e1e1e;
-        color: #e9f0f0;
+        color: #e7e7e7;
         border: 1px solid #3c3c3c;
         border-radius: 4px;
         padding: 4px 8px;
@@ -114,7 +114,7 @@ PlotSettings::PlotSettings(QWidget *parent)
 
     QDoubleSpinBox:disabled, QSpinBox:disabled, QComboBox:disabled
     {
-        color: #546670;
+        color: #6a6a6c;
         background-color: #2d2d2d;
     }
 
@@ -195,7 +195,7 @@ PlotSettings::PlotSettings(QWidget *parent)
     QComboBox QAbstractItemView
     {
         background-color: #252526;
-        color: #e9f0f0;
+        color: #e7e7e7;
         border: 1px solid #3c3c3c;
         selection-background-color: #297aa0;
         selection-color: #ffffff;
@@ -222,7 +222,7 @@ PlotSettings::PlotSettings(QWidget *parent)
     QPushButton[secondary="true"]
     {
         background-color: #3c3c3c;
-        color: #e9f0f0;
+        color: #e7e7e7;
         font-weight: normal;
     }
 
