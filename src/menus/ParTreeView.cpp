@@ -478,7 +478,7 @@ private:
             p->drawEllipse( arrow );
         }
 
-        const QColor arrowColor = top ? GUICOMMON_TABLE_FG_SEL : ( open ? GUICOMMON_BRAND_ACCENT_LIGHT : PARTREE_SUB_TEXT );
+        const QColor arrowColor = top ? GUICOMMON_TABLE_FG_SEL : ( open ? GUICOMMON_TABLE_FG_CHANGED : PARTREE_SUB_TEXT );
         const qreal  half       = 4.0;
         const qreal  dir        = open ? 1.0 : -1.0;
         const QPointF c         = QRectF( arrow ).center();
@@ -506,7 +506,7 @@ private:
         if ( first.data( PARTREE_CHANGED_ROLE ).toInt() > 0 )
         {
             p->setPen( Qt::NoPen );
-            p->setBrush( GUICOMMON_BRAND_ACCENT_LIGHT );
+            p->setBrush( GUICOMMON_TABLE_FG_CHANGED );
             p->drawEllipse( QRectF( chip.left() - 13, chip.center().y() - 3.5, 7, 7 ));
             textEnd = chip.left() - 19;
         }
@@ -2663,7 +2663,7 @@ void ParTreeView::fitValueColumn(void)
 ////////////////////////////////////////////////////////////////////////////////
 void ParTreeView::showDetailValue(const Parameter &par, const bool changed)
 {
-    const char * color = changed ? "#f58582" : GUICOMMON_TEXT_NORMAL;
+    const char * color = changed ? "#62b6d9" : GUICOMMON_TEXT_NORMAL;
 
     QByteArray bytes;
     const bool tiles = par.getBytes( &bytes ) && !bytes.isEmpty();
@@ -2727,7 +2727,7 @@ void ParTreeView::showDetail(void)
     const bool sliding = m_sliderBox->isVisible() && ( m_slider->isSliderDown() || m_sliderTimer->isActive());
 
     // Changed values in accent light, others (read-only too) in normal text
-    const char * color = changed ? "#f58582" : GUICOMMON_TEXT_NORMAL;
+    const char * color = changed ? "#62b6d9" : GUICOMMON_TEXT_NORMAL;
     // BIN: the number, its bits below (numbers only)
     const bool numeric = par->isNumeric();
     const bool bits    = numeric && ( ePARAMETER_FORMAT_BIN == m_format.value( m_selectedId, ePARAMETER_FORMAT_DEC ));

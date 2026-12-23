@@ -420,7 +420,7 @@ void ControlCard::setSliderRange(const double lo, const double hi)
 
     // Gear blue while the range is narrowed
     const bool narrowed = ( m_lo > m_par.getMin()) || ( m_hi < m_par.getMax());
-    m_rangeBtn->setIcon( settingsIcon( narrowed ? GUICOMMON_BRAND_ACCENT_LIGHT : GUICOMMON_BRAND_GRAY_DIM ));
+    m_rangeBtn->setIcon( settingsIcon( narrowed ? GUICOMMON_TABLE_FG_CHANGED : GUICOMMON_BRAND_GRAY_DIM ));
 
     showValue();
 }

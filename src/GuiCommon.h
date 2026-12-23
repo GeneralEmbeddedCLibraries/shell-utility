@@ -35,13 +35,13 @@ class QPainter;
 ////////////////////////////////////////////////////////////////////////////////
 
 // Colours, the same as in style.css
-constexpr QColor GUICOMMON_BRAND_ACCENT(        0xf0, 0x62, 0x5f );   // Accent
-constexpr QColor GUICOMMON_BRAND_ACCENT_LIGHT(  0xf5, 0x85, 0x82 );   // Accent hover, highlighted text
-constexpr QColor GUICOMMON_BRAND_ACCENT_DARK(   0x6b, 0x24, 0x22 );   // Selection, accent disabled
+constexpr QColor GUICOMMON_BRAND_ACCENT(        0x29, 0x7a, 0xa0 );   // Accent: button blue of VS Code
+constexpr QColor GUICOMMON_BRAND_ACCENT_LIGHT(  0x35, 0x90, 0xb8 );   // Accent hover
+constexpr QColor GUICOMMON_BRAND_ACCENT_DARK(   0x1f, 0x41, 0x50 );   // Selection, accent disabled
 constexpr QColor GUICOMMON_BRAND_GRAY(        0x54, 0x66, 0x70 );   // Gray
 constexpr QColor GUICOMMON_BRAND_GRAY_DIM(    0x95, 0xa6, 0xa6 );   // Gray dim: dim text
 constexpr QColor GUICOMMON_BRAND_GRAY_LIGHT(  0xe9, 0xf0, 0xf0 );   // Gray light: text
-constexpr QColor GUICOMMON_BRAND_RED(         0xb3, 0x26, 0x1e );   // Failed (button flash), darker than the accent
+constexpr QColor GUICOMMON_BRAND_RED(         0xb3, 0x26, 0x1e );   // Failed (button flash)
 
 // Normal table forground color
 constexpr QColor GUICOMMON_TABLE_FG_NORMAL = GUICOMMON_BRAND_GRAY_LIGHT;
@@ -71,8 +71,9 @@ constexpr QColor GUICOMMON_TABLE_EDGE_CURRENT = GUICOMMON_BRAND_ACCENT;
 // Dim text in the current row (ID, unit): lighter than Gray dim on accent dark
 constexpr QColor GUICOMMON_TABLE_FG_CURRENT_DIM( 0xc9, 0xd2, 0xd2 );
 
-// Changed (not yet stored) value foreground color
-constexpr QColor GUICOMMON_TABLE_FG_CHANGED = GUICOMMON_BRAND_ACCENT_LIGHT;
+// Changed (not yet stored) value foreground color. The accent itself is too
+// dark for text
+constexpr QColor GUICOMMON_TABLE_FG_CHANGED( 0x62, 0xb6, 0xd9 );
 
 // Row feedback background colors (dark tints, readable with normal foreground)
 constexpr QColor GUICOMMON_TABLE_BG_SUCCESS( 0x1e, 0x5a, 0x2e );

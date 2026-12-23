@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------------------
  *  Colours, the same as in GuiCommon.h:
- *    #f0625f accent (accent), #f58582 / #6b2422 lighter / darker accent,
+ *    #297aa0 accent (button blue of VS Code), #3590b8 hover, #1f4150 selection,
  *    #546670 Gray, #95a6a6 Gray dim (dim text), #e9f0f0 Gray light (text),
  *    #dc4128 Red (errors, used rarely). Backgrounds stay neutral dark grey.
  * ------------------------------------------------------------------------- */
@@ -10,7 +10,7 @@ QPushButton
     /* Common properties for all QPushButton instances */
 
     /* Background color */
-    background-color: #f0625f;
+    background-color: #297aa0;
 
     /* Text color */
     color: #ffffff;
@@ -30,21 +30,21 @@ QPushButton
 /* Hover state */
 QPushButton:hover
 {
-    background-color: #f58582;
+    background-color: #3590b8;
 }
 
 /* Hover state */
 QPushButton:disabled
 {
     color: #bcbcbc;
-    background-color: #6b2422;
+    background-color: #1f4150;
 }
 
 /* Pressed state */
 QPushButton:pressed
 {
     /* Background color */
-    background-color: #f0625f;
+    background-color: #297aa0;
 
     /* Text color */
     color: #ffffff;
@@ -180,7 +180,7 @@ QHeaderView
 
 QHeaderView::section
 {
-    background-color: #f0625f;
+    background-color: #297aa0;
     color: #ffffff;
     border : none;
 }
@@ -262,7 +262,7 @@ QProgressBar
 
 QProgressBar::chunk
 {
-    background-color: #f0625f; /* Color of the filled portion of the progress bar */
+    background-color: #297aa0; /* Color of the filled portion of the progress bar */
     width: 20px; /* Width of each chunk in the progress bar */
 }
 
@@ -323,7 +323,7 @@ QLineEdit#cliCmdLineEdit
 
 QLineEdit#cliCmdLineEdit:focus
 {
-    border: 1px solid #f0625f;
+    border: 1px solid #297aa0;
 }
 /* ---------------------------------------------------------------------------
  *  Card layout
@@ -444,7 +444,7 @@ QGroupBox[card="true"] QComboBox QAbstractItemView
     background-color: #252526;
     color: #e9f0f0;
     border: 1px solid #3c3c3c;
-    selection-background-color: #f0625f;
+    selection-background-color: #297aa0;
     selection-color: #ffffff;
     outline: none;
 }
@@ -459,7 +459,7 @@ QGroupBox[card="true"] QTableWidget QComboBox
 
 QGroupBox[card="true"] QTableWidget QComboBox:hover
 {
-    border: 1px solid #f0625f;
+    border: 1px solid #297aa0;
 }
 
 QGroupBox[card="true"] QTableWidget QComboBox::drop-down
@@ -527,8 +527,8 @@ QGroupBox[card="true"] QCheckBox::indicator
 
 QGroupBox[card="true"] QCheckBox::indicator:checked
 {
-    border: 1px solid #f0625f;
-    background-color: #f0625f;
+    border: 1px solid #297aa0;
+    background-color: #297aa0;
     image: url(:/icons/check.png);
 }
 
@@ -661,8 +661,8 @@ QGroupBox[card="true"] QPushButton[segment="first"]:checked,
 QGroupBox[card="true"] QPushButton[segment="middle"]:checked,
 QGroupBox[card="true"] QPushButton[segment="last"]:checked
 {
-    background-color: #f0625f;
-    border-color: #f0625f;
+    background-color: #297aa0;
+    border-color: #297aa0;
     color: #ffffff;
 }
 
@@ -710,7 +710,7 @@ QGroupBox[card="true"] QProgressBar
 
 QGroupBox[card="true"] QProgressBar::chunk
 {
-    background-color: #f0625f;
+    background-color: #297aa0;
     border-radius: 3px;
     width: 1px;
     margin: 0px;
@@ -725,7 +725,7 @@ QGroupBox[card="true"] QTableWidget
     border: 1px solid #3c3c3c;
     border-radius: 4px;
     gridline-color: #3c3c3c;
-    selection-background-color: #6b2422;
+    selection-background-color: #1f4150;
     selection-color: #ffffff;
     outline: none;
 }
@@ -882,7 +882,7 @@ QProgressDialog QPushButton:hover
 QMessageBox QPushButton:default,
 QInputDialog QPushButton:default
 {
-    background-color: #f0625f;
+    background-color: #297aa0;
     color: #ffffff;
     font-weight: bold;
 }
@@ -890,7 +890,7 @@ QInputDialog QPushButton:default
 QMessageBox QPushButton:default:hover,
 QInputDialog QPushButton:default:hover
 {
-    background-color: #f58582;
+    background-color: #3590b8;
 }
 
 QInputDialog QLineEdit
@@ -904,7 +904,7 @@ QInputDialog QLineEdit
 
 QInputDialog QLineEdit:focus
 {
-    border: 1px solid #f0625f;
+    border: 1px solid #297aa0;
 }
 
 QProgressDialog QProgressBar
@@ -921,7 +921,7 @@ QProgressDialog QProgressBar
 
 QProgressDialog QProgressBar::chunk
 {
-    background-color: #f0625f;
+    background-color: #297aa0;
     border-radius: 3px;
     width: 1px;
     margin: 0px;
@@ -930,7 +930,7 @@ QProgressDialog QProgressBar::chunk
 /* PLOT: half-pill handle that collapses the watch channels sidebar */
 QToolButton#plotSidebarHandle
 {
-    background-color: #f0625f;
+    background-color: #297aa0;
     color: #ffffff;
     border: none;
     border-top-left-radius: 10px;
@@ -943,7 +943,7 @@ QToolButton#plotSidebarHandle
 
 QToolButton#plotSidebarHandle:hover
 {
-    background-color: #f58582;
+    background-color: #3590b8;
 }
 
 QToolButton#plotSidebarHandle[streaming="true"]
@@ -1061,7 +1061,7 @@ QFrame#controlCard QSlider::sub-page:horizontal,
 QGroupBox#settingsPopup QSlider::sub-page:horizontal,
 QGroupBox[card="true"] QSlider#parDetailSlider::sub-page:horizontal
 {
-    background-color: #f0625f;
+    background-color: #297aa0;
     border-radius: 3px;
 }
 
@@ -1127,7 +1127,7 @@ QGroupBox[card="true"] QTreeWidget
     color: #e9f0f0;
     border: 1px solid #3c3c3c;
     border-radius: 4px;
-    selection-background-color: #6b2422;
+    selection-background-color: #1f4150;
     selection-color: #ffffff;
     outline: none;
     font-family: "Montserrat";
@@ -1187,7 +1187,7 @@ QMenu::item
 
 QMenu::item:selected
 {
-    background-color: #f0625f;
+    background-color: #297aa0;
     color: #ffffff;
 }
 
