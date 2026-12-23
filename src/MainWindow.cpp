@@ -66,7 +66,7 @@
 ////////////////////////////////////////////////////////////////////////////////
 void MainWindow_NavButtonPaintActive(QPushButton *btn)
 {
-    btn->setStyleSheet( "background-color: #1e1e1e; color: #ffffff; font-weight: bold; border-left: 3px solid #f0625f;" );
+    btn->setStyleSheet( "background-color: #1e1e1e; color: #ffffff; font-weight: bold; border-left: 3px solid #297aa0;" );
 }
 
 ////////////////////////////////////////////////////////////////////////////////

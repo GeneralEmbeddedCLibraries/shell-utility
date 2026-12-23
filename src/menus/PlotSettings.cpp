@@ -197,7 +197,7 @@ PlotSettings::PlotSettings(QWidget *parent)
         background-color: #252526;
         color: #e9f0f0;
         border: 1px solid #3c3c3c;
-        selection-background-color: #f0625f;
+        selection-background-color: #297aa0;
         selection-color: #ffffff;
         outline: none;
     }

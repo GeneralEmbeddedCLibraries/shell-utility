@@ -43,10 +43,10 @@
 // Track colours: gray when off, accent when on
 constexpr QColor TOGGLESWITCH_OFF(          0x3c, 0x3c, 0x3c );
 constexpr QColor TOGGLESWITCH_OFF_HOVER(    0x4a, 0x4a, 0x4a );
-constexpr QColor TOGGLESWITCH_ON(           0x00, 0xa8, 0xa5 );
-constexpr QColor TOGGLESWITCH_ON_HOVER(     0x1c, 0xbc, 0xb9 );
+constexpr QColor TOGGLESWITCH_ON(           0x29, 0x7a, 0xa0 );
+constexpr QColor TOGGLESWITCH_ON_HOVER(     0x35, 0x90, 0xb8 );
 constexpr QColor TOGGLESWITCH_OFF_DISABLED( 0x2d, 0x2d, 0x2d );
-constexpr QColor TOGGLESWITCH_ON_DISABLED(  0x00, 0x3d, 0x3b );
+constexpr QColor TOGGLESWITCH_ON_DISABLED(  0x1f, 0x41, 0x50 );
 
 // Knob colours
 constexpr QColor TOGGLESWITCH_KNOB_OFF(      0xc8, 0xc8, 0xc8 );
@@ -54,7 +54,7 @@ constexpr QColor TOGGLESWITCH_KNOB_ON(       0xff, 0xff, 0xff );
 constexpr QColor TOGGLESWITCH_KNOB_DISABLED( 0x54, 0x66, 0x70 );
 
 // Keyboard focus ring
-constexpr QColor TOGGLESWITCH_FOCUS(         0x1c, 0xbc, 0xb9 );
+constexpr QColor TOGGLESWITCH_FOCUS(         0x35, 0x90, 0xb8 );
 
 ////////////////////////////////////////////////////////////////////////////////
 // Function prototypes

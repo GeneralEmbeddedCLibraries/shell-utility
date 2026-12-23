@@ -1,7 +1,7 @@
 # Design
 
-Dark, neutral theme in the greys of VS Code. The light red accent is only for
-controls, never for large areas. Read this before changing the UI.
+Dark, neutral theme in the greys of VS Code. The accent, the blue of VS Code buttons,
+is only for controls, never for large areas. Read this before changing the UI.
 
 - [resources/styles/style.css](resources/styles/style.css): global stylesheet.
 - [src/GuiCommon.h](src/GuiCommon.h): the same colours as constants.
@@ -12,9 +12,9 @@ Change a colour in both.
 
 | Colour | Hex | Constant | Used for |
 |---|---|---|---|
-| Accent | `#f0625f` | `GUICOMMON_BRAND_ACCENT` | Primary buttons, active navigation, switches on, sliders |
-| Accent light | `#f58582` | `GUICOMMON_BRAND_ACCENT_LIGHT` | Hover, changed values |
-| Accent dark | `#6b2422` | `GUICOMMON_BRAND_ACCENT_DARK` | Selection, disabled accent |
+| Accent | `#297aa0` | `GUICOMMON_BRAND_ACCENT` | Primary buttons, active navigation, switches on, sliders |
+| Accent light | `#3590b8` | `GUICOMMON_BRAND_ACCENT_LIGHT` | Hover |
+| Accent dark | `#1f4150` | `GUICOMMON_BRAND_ACCENT_DARK` | Selection, disabled accent |
 | Gray | `#546670` | `GUICOMMON_BRAND_GRAY` | Group bars, status bar while disconnected |
 | Gray dim | `#95a6a6` | `GUICOMMON_BRAND_GRAY_DIM` | Dim text, inactive navigation, hints |
 | Gray light | `#e9f0f0` | `GUICOMMON_BRAND_GRAY_LIGHT` | Normal text |
@@ -23,7 +23,7 @@ Change a colour in both.
 | Error text | `#dc4128` | `GUICOMMON_TEXT_ERROR` | Error texts and borders |
 | Green | `#1f9d4d` | `MAINWINDOW_STATUS_OPEN` | Status bar while connected |
 
-The accent is close to red, so state is never shown with it: connected is green,
+State is never shown with the accent: connected is green,
 a lost device a strong red, a failed button the dark red.
 
 | Surface | Used for |
@@ -36,7 +36,8 @@ a lost device a strong red, a failed button the dark red.
 | `#3c3c3c` | Secondary buttons, separators, slider grooves |
 | `#3e4c55`, `#2f3a40` | PAR subgroup bars, level 2 and 3 |
 
-Success and warning texts: `#53c653`, `#e5c07b`.
+Changed values are light blue `#62b6d9` (`GUICOMMON_TABLE_FG_CHANGED`), because the
+accent is too dark for text. Success and warning texts: `#53c653`, `#e5c07b`.
 
 ## Typography
 
@@ -144,6 +145,6 @@ how they behave.
 
 ## Icons
 
-- `resources/icons/app_icon.ico`: the logo, the original file. `app_icon.png` is
+- `resources/icons/app_icon.ico`: the logo, transparent around the ring. `app_icon.png` is
   its 256 px picture, for the header, About and the Linux menu.
 - `popOutIcon` and `settingsIcon` in GuiCommon are drawn in code.
