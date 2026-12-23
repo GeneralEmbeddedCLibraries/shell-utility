@@ -4,6 +4,12 @@ Newest version first: `## Vx.y.z - dd.mm.yyyy` with Added, Changes and Fixed.
 One line per item. The update question shows this text.
 
 ---
+## V0.1.1 - 23.12.2026
+
+### Changes
+- CLI, PLOT: no lighter strip around the console and the plots.
+
+---
 ## V0.1.0 - 23.12.2026
 
 First version, for Windows and Ubuntu 24.04 and 26.04.
