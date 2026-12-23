@@ -138,7 +138,7 @@ enum GuiCommonAddResult
 
 QColor       GuiCommonAddResultColor (const int result);
 
-// Suggested name of exported files: "<page>_<hh>_<mm>__<dd>_<MM>_<yyyy>.<suffix>"
+// Suggested name of exported files: "shell-utility_<page>_<hh>_<mm>__<dd>_<MM>_<yyyy>.<suffix>"
 QString      GuiCommonExportFileName  (const QString &page, const QString &suffix);
 
 #endif // GUICOMMON_H
