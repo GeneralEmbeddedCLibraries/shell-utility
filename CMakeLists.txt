@@ -36,6 +36,7 @@ set(APP_SOURCES
     src/core/StreamRecorder.h src/core/StreamRecorder.cpp
 
     src/menus/AboutMenu.h src/menus/AboutMenu.cpp src/menus/AboutMenu.ui
+    src/menus/CliConsole.h src/menus/CliConsole.cpp
     src/menus/CliMenu.h src/menus/CliMenu.cpp src/menus/CliMenu.ui
     src/menus/ComMenu.h src/menus/ComMenu.cpp src/menus/ComMenu.ui
     src/menus/ControlMenu.h src/menus/ControlMenu.cpp

@@ -249,6 +249,10 @@ MainWindow::MainWindow(QWidget *parent)
     ParMenu.setTreeView( SettingsMenu.parameterTreeView());
     connect( &SettingsMenu, &SettingsMenu::parameterViewChanged, &ParMenu, &ParMenu::setTreeView );
 
+    // Prompt of the CLI console
+    CliMenu.setPromptName( SettingsMenu.promptName());
+    connect( &SettingsMenu, &SettingsMenu::promptNameChanged, &CliMenu, &CliMenu::setPromptName );
+
     // Line termination of commands and answers, set on the Settings page
     const auto setLineTermination = [this]( const QByteArray &termination )
     {

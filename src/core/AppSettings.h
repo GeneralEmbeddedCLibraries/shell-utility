@@ -59,6 +59,8 @@ namespace AppSettingsKey
     constexpr const char *CliRawTraffic     = "cli/rawTraffic";
     constexpr const char *CliVerbose        = "cli/verbose";
     constexpr const char *CliCustomCommands = "cli/customCommands";
+    constexpr const char *CliHistory        = "cli/history";               // Typed commands, oldest first
+    constexpr const char *CliPromptName     = "cli/promptName";            // Not set: name of the PC
 
     // PLOT (not the rate: it is set in the device)
     constexpr const char *PlotWindowS       = "plot/windowS";

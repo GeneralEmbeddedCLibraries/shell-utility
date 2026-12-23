@@ -834,6 +834,14 @@ QWidget#popOutWindow
 }
 
 
+/* Settings page: scrolls in a low window */
+QScrollArea#settingsScroll,
+QWidget#settingsContent
+{
+    background-color: transparent;
+    border: none;
+}
+
 /* CTRL: canvas and control cards */
 QScrollArea#controlScroll,
 QWidget#controlCanvas

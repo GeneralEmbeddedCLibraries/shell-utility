@@ -27,6 +27,8 @@
 #include <QLineEdit>
 #include <QPushButton>
 #include <QMessageBox>
+#include <QScrollArea>
+#include <QSysInfo>
 
 #include "core/AppSettings.h"
 #include "core/Common.h"
@@ -42,6 +44,9 @@
 
 // Line termination field width
 #define SETTINGSMENU_TERMINATION_W  ( 180 )
+
+// Longest prompt name
+#define SETTINGSMENU_PROMPT_MAX     ( 32 )
 
 ////////////////////////////////////////////////////////////////////////////////
 /**
@@ -69,7 +74,23 @@
 SettingsMenu::SettingsMenu(QWidget *parent)
     : QWidget( parent )
 {
-    QVBoxLayout * page = new QVBoxLayout( this );
+    // The cards scroll in a low window
+    QVBoxLayout * outer = new QVBoxLayout( this );
+    outer->setContentsMargins( 0, 0, 0, 0 );
+
+    QScrollArea * scroll = new QScrollArea( this );
+    scroll->setObjectName( "settingsScroll" );
+    scroll->setWidgetResizable( true );
+    outer->addWidget( scroll );
+
+    QWidget * content = new QWidget( scroll );
+    content->setObjectName( "settingsContent" );
+    // As wide as the cards, or the height of their wrapped texts is computed
+    // for the full page width and comes out too small
+    content->setMaximumWidth( SETTINGSMENU_CARD_MAX_W + 2 * 24 );
+    scroll->setWidget( content );
+
+    QVBoxLayout * page = new QVBoxLayout( content );
     page->setContentsMargins( 24, 16, 24, 16 );
     page->setSpacing( 16 );
     page->setAlignment( Qt::AlignTop | Qt::AlignLeft );
@@ -198,6 +219,39 @@ SettingsMenu::SettingsMenu(QWidget *parent)
         applyTermination();
     });
 
+    // Console card
+    QGroupBox * cliCard = new QGroupBox( this );
+    cliCard->setProperty( "card", true );
+    cliCard->setMaximumWidth( SETTINGSMENU_CARD_MAX_W );
+    page->addWidget( cliCard );
+
+    QVBoxLayout * p = new QVBoxLayout( cliCard );
+    p->setSpacing( 12 );
+
+    QLabel * cliTitle = new QLabel( "Console", cliCard );
+    cliTitle->setProperty( "cardTitle", true );
+    p->addWidget( cliTitle );
+
+    QLabel * promptTitle = new QLabel( "Prompt name", cliCard );
+    promptTitle->setProperty( "sectionTitle", true );
+    p->addWidget( promptTitle );
+
+    m_promptEdit = new QLineEdit( cliCard );
+    m_promptEdit->setFixedWidth( SETTINGSMENU_TERMINATION_W );
+    m_promptEdit->setMaxLength( SETTINGSMENU_PROMPT_MAX );
+    m_promptEdit->setText( promptName());
+    p->addWidget( m_promptEdit, 0, Qt::AlignLeft );
+
+    QLabel * promptDesc = new QLabel( cliCard );
+    promptDesc->setWordWrap( true );
+    promptDesc->setTextFormat( Qt::PlainText );
+    promptDesc->setText(
+        "Shown before the commands typed in the CLI console. Leave it empty to use "
+        "the name of this computer." );
+    p->addWidget( promptDesc );
+
+    connect( m_promptEdit, &QLineEdit::editingFinished, this, &SettingsMenu::applyPromptName );
+
     // Reset card
     QGroupBox * resetCard = new QGroupBox( this );
     resetCard->setProperty( "card", true );
@@ -217,7 +271,7 @@ SettingsMenu::SettingsMenu(QWidget *parent)
         "The tool remembers these settings and starts with them next time: window "
         "size and position, pop-out windows, the tree split and column widths on the "
         "Parameters page, Show only changed and Hide groups, line termination, COM baud rate and Reconnect automatically, "
-        "CLI switches and custom commands, and PLOT window length and Y scale. It "
+        "CLI switches, prompt name, custom commands and typed commands, and PLOT window length and Y scale. It "
         "always starts on the COM page. It stores nothing it "
         "reads from a device." );
     r->addWidget( resetDesc );
@@ -230,7 +284,7 @@ SettingsMenu::SettingsMenu(QWidget *parent)
     {
         if ( QMessageBox::Yes != QMessageBox::question( this, "Reset settings",
                  "Forget all saved settings and use the defaults?\n\n"
-                 "The parameter view changes to Tree and the line termination to \\r\\n now. Window size, layout and "
+                 "The parameter view, line termination and prompt name change now. Window size, layout and "
                  "page options go back to their defaults at the next start." ))
         {
             return;
@@ -243,7 +297,46 @@ SettingsMenu::SettingsMenu(QWidget *parent)
 
         m_terminationEdit->setText( COMMON_LINE_TERMINATION_DEFAULT );
         applyTermination();
+
+        m_promptEdit->clear();
+        applyPromptName();
     });
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*!
+* @brief    Prompt name setting
+*
+* @return   Name, the one of the PC (without its domain) when never set
+*/
+////////////////////////////////////////////////////////////////////////////////
+QString SettingsMenu::promptName(void) const
+{
+    const QString saved = AppSettings::value( AppSettingsKey::CliPromptName ).toString().trimmed();
+    if ( !saved.isEmpty()) return saved;
+
+    const QString pc = QSysInfo::machineHostName().section( '.', 0, 0 );
+    return pc.isEmpty() ? QString( "shell" ) : pc;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*!
+* @brief    Use the typed prompt name
+*
+* @note     Empty: the name of the PC.
+*
+* @return   void
+*/
+////////////////////////////////////////////////////////////////////////////////
+void SettingsMenu::applyPromptName(void)
+{
+    const QString before = promptName();
+    const QString typed  = m_promptEdit->text().trimmed();
+
+    if ( typed != before ) AppSettings::setValue( AppSettingsKey::CliPromptName, typed );
+
+    m_promptEdit->setText( promptName());
+    emit promptNameChanged( promptName());
 }
 
 ////////////////////////////////////////////////////////////////////////////////
