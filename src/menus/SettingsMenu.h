@@ -22,7 +22,10 @@
 // Includes
 ////////////////////////////////////////////////////////////////////////////////
 #include <QWidget>
+#include <QByteArray>
 
+class QLabel;
+class QLineEdit;
 class QPushButton;
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -43,12 +46,23 @@ public:
     // PAR page shows the tree view (default), else the table
     bool parameterTreeView (void) const;
 
+    // Bytes that end every sent and received line (CR LF when never set)
+    QByteArray lineTermination (void) const { return m_termination; }
+
 signals:
+    void lineTerminationChanged (const QByteArray &termination);
     void parameterViewChanged (const bool tree);
 
 private:
     QPushButton * m_treeBtn  = nullptr;
     QPushButton * m_tableBtn = nullptr;
+
+    QLineEdit   * m_terminationEdit = nullptr;
+    QLabel      * m_terminationInfo = nullptr;
+    QByteArray    m_termination;      // In use
+
+    void applyTermination    (void);
+    void showTerminationInUse(void);
 };
 
 #endif // SETTINGSMENU_H

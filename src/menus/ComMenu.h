@@ -134,6 +134,7 @@ signals:
 ////////////////////////////////////////////////////////////////////////////////
 public slots:
     void ComPortTransmit    (const QString cmd);
+    void setLineTermination (const QByteArray &termination);
 
 private slots:
     void onPortOpened          (const QString &portName, int baudRate);

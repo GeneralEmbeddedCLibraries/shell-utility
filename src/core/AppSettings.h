@@ -36,6 +36,7 @@ namespace AppSettingsKey
 {
     // Settings page
     constexpr const char *ParameterView     = "settings/parameterView";    // "tree" / "table"
+    constexpr const char *LineTermination   = "settings/lineTermination";  // As typed, e.g. \r\n
 
     // Main window and pop-out windows
     constexpr const char *WindowGeometry    = "window/geometry";           // Normal (not maximized) rect

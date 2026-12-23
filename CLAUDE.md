@@ -25,7 +25,7 @@ Shell utility: Qt 6 Widgets desktop app (C++17, CMake) for Windows (MinGW) and U
 
 - `ComMenu` owns the serial port. Its `SerialWorker` lives in its own `QThread`: call it only with `QMetaObject::invokeMethod(..., Qt::QueuedConnection)`.
 - Pages send commands by emitting `transmitCommand(QString)` and echo them into the CLI with `printCommand`.
-- Lines end in `\r\n`. `CommonIsReceivedNewLineStream` sorts them: only numbers and `nan` is a plot sample, all else a normal line. ComMenu emits `ComPortNewLineReceived` (all lines, to CLI) before `...Normal` (PAR, PLOT) or `...Stream` (PLOT); the CLI "Verbose output" check in MainWindow relies on that order. `SerialWorker::isTextLine` drops binary lines.
+- Sent and received lines end in the line termination of the Settings page (`\r\n` by default, `CommonParseTermination` reads the typed escapes, MainWindow passes it to `ComMenu::setLineTermination` and `Parameter::setLineEndSize`); CR or LF left at the ends of a received line are dropped. `CommonIsReceivedNewLineStream` sorts them: only numbers and `nan` is a plot sample, all else a normal line. ComMenu emits `ComPortNewLineReceived` (all lines, to CLI) before `...Normal` (PAR, PLOT) or `...Stream` (PLOT); the CLI "Verbose output" check in MainWindow relies on that order. `SerialWorker::isTextLine` drops binary lines.
 - Disconnect keeps the page contents; inputs are disabled and nothing resumes on reconnect. `portClosed(true)` means the device vanished: the status bar turns red. A user disconnect turns auto-reconnect off.
 - Ports are listed in a separate thread (slow on Windows), only while the COM page is shown or a reconnect is pending. The port plugged in last is highlighted.
 

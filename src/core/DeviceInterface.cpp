@@ -67,7 +67,8 @@
  */
 static const QStringList gs_general_rules =
 {
-    "The tool sends a command as one text line ending in `\\r\\n`. Arguments "
+    "The tool sends a command as one text line ending in `\\r\\n` "
+    "(the default, set on the Settings page for both directions). Arguments "
     "follow the name after a space and are separated by commas.",
 
     "The device answers with lines ending in `\\r\\n`. An answer starts with "

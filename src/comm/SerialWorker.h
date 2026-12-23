@@ -48,13 +48,14 @@ public:
     explicit SerialWorker(QObject *parent = nullptr);
     ~SerialWorker();
 
-    // Bytes sent for a command, CR LF included
-    static QByteArray encodeCommand (const QString &cmd);
+    // Bytes sent for a command, line termination included
+    static QByteArray encodeCommand (const QString &cmd, const QByteArray &termination);
 
 public slots:
     void openPort    (const QString &portName, int baudRate);
     void closePort   ();
     void transmit    (const QString &cmd);
+    void setLineTermination (const QByteArray &termination);
 
 signals:
     void portOpened       (const QString &portName, int baudRate);
@@ -77,6 +78,7 @@ private slots:
 private:
     QSerialPort *m_port = nullptr;
     QByteArray   m_rxBuffer;
+    QByteArray   m_termination = "\r\n";    // Of sent and received lines
 
     bool isOpen        () const;
     void ensurePort    ();

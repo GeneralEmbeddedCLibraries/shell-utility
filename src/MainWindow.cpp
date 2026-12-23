@@ -249,6 +249,15 @@ MainWindow::MainWindow(QWidget *parent)
     ParMenu.setTreeView( SettingsMenu.parameterTreeView());
     connect( &SettingsMenu, &SettingsMenu::parameterViewChanged, &ParMenu, &ParMenu::setTreeView );
 
+    // Line termination of commands and answers, set on the Settings page
+    const auto setLineTermination = [this]( const QByteArray &termination )
+    {
+        ComMenu.setLineTermination( termination );
+        Parameter::setLineEndSize( termination.size());
+    };
+    setLineTermination( SettingsMenu.lineTermination());
+    connect( &SettingsMenu, &SettingsMenu::lineTerminationChanged, this, setLineTermination );
+
     // Online update: badge when available, checked shortly after startup
     connect( &AboutMenu, &AboutMenu::updateAvailable, this, [this]( bool available )
     {

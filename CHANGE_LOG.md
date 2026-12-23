@@ -9,6 +9,7 @@ Changes and Fixed. The section of a version is also its update note.
 ### Added
 - First version of Shell utility, for Windows and Ubuntu (24.04 and 26.04).
 - COM: port list, connect, automatic reconnect.
+- Line termination of commands and answers can be changed on the Settings page.
 - CLI: console with custom commands, timestamps and verbose output.
 - PAR: parameters as a tree or a table, read, write, store, export and import.
 - PLOT: live plots, recording to a CSV file, import of recordings.

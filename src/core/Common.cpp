@@ -138,6 +138,77 @@ QString CommonDecodeLine(const QByteArray &raw)
 }
 
 ////////////////////////////////////////////////////////////////////////////////
+/*!
+* @brief    Bytes of a line termination typed by the user
+*
+*           Printable ASCII and the escapes \r \n \t \0 \\ and \xHH, 1 to
+*           COMMON_LINE_TERMINATION_MAX bytes.
+*
+* @param[in]    text    - Typed text, e.g. "\r\n" (four characters)
+* @param[out]   error   - Why it cannot be used, may be nullptr
+* @return       Bytes, empty when the text cannot be used
+*/
+////////////////////////////////////////////////////////////////////////////////
+QByteArray CommonParseTermination(const QString &text, QString *error)
+{
+    const auto fail = [error](const QString &reason)
+    {
+        if ( nullptr != error ) *error = reason;
+        return QByteArray();
+    };
+
+    QByteArray bytes;
+
+    for ( qsizetype i = 0; i < text.size(); i++ )
+    {
+        const QChar ch = text[i];
+
+        if (( ch.unicode() < 0x20 ) || ( ch.unicode() > 0x7E ))
+        {
+            return fail( QString( "\"%1\" is not a plain character, write it as \\xHH." ).arg( ch ));
+        }
+
+        if ( '\\' != ch )
+        {
+            bytes.append( ch.toLatin1());
+            continue;
+        }
+
+        const QChar code = ( ++i < text.size()) ? text[i] : QChar();
+
+        if      ( 'r'  == code ) bytes.append( '\r' );
+        else if ( 'n'  == code ) bytes.append( '\n' );
+        else if ( 't'  == code ) bytes.append( '\t' );
+        else if ( '0'  == code ) bytes.append( '\0' );
+        else if ( '\\' == code ) bytes.append( '\\' );
+        else if ( 'x'  == code )
+        {
+            const QString hex = text.mid( i + 1, 2 );
+            bool ok = ( 2 == hex.size()) && hex[0].isLetterOrNumber() && hex[1].isLetterOrNumber();
+            const uint value = ok ? hex.toUInt( &ok, 16 ) : 0;
+
+            if ( !ok ) return fail( "\\x needs two hex digits, e.g. \\x0D." );
+
+            bytes.append( static_cast<char>( value ));
+            i += 2;
+        }
+        else
+        {
+            return fail( "After \\ only r, n, t, 0, xHH or another \\ is possible." );
+        }
+    }
+
+    if ( bytes.isEmpty()) return fail( "Enter at least one character." );
+
+    if ( bytes.size() > COMMON_LINE_TERMINATION_MAX )
+    {
+        return fail( QString( "At most %1 bytes are possible." ).arg( COMMON_LINE_TERMINATION_MAX ));
+    }
+
+    return bytes;
+}
+
+////////////////////////////////////////////////////////////////////////////////
 /**
 * @} <!-- END GROUP -->
 */
