@@ -85,9 +85,11 @@ private:
     void requestOpenPort  (const QString &portName);
     void requestClosePort (void);
     void userClosePort    (void);
+    void applyBaudrate    (void);
 
 protected:
     void showEvent        (QShowEvent *event) override;
+    bool eventFilter      (QObject *obj, QEvent *event) override;
 
 private:
     void updatePortAges   (void);
@@ -110,6 +112,7 @@ private:
     int     m_txCnt          = 0;
     int     m_comTableRowSel = -1;
     QString m_lastPortName;
+    int     m_baudrate       = 115200;     // Used for the next open
 
     // Ports of the last scan, and the scan each port appeared in (higher is
     // newer): the table marks the port of the newest scan
