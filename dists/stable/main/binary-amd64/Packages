@@ -1,0 +1,36 @@
+Package: shell-utility
+Version: 0.1.0
+Architecture: amd64
+Maintainer: Ziga Miklosic <ziga.miklosic@gmail.com>
+Installed-Size: 95756
+Depends: libc6 (>= 2.39), libcom-err2, libegl1, libfontconfig1, libfreetype6, libgcc-s1, libgl1, libglx0, libgmp10, libgpg-error0, libopengl0, libstdc++6, libx11-6, libx11-xcb1, libxcb1, zlib1g, libssl3t64, ca-certificates
+Filename: pool/main/shell-utility_0.1.0_amd64.deb
+Size: 29359626
+MD5sum: 95b00d021d379d7af495ac13f56ce5c3
+SHA1: df6caa3d3314bfc14eacfa88bd2051c8582f9ef4
+SHA256: 1eeca0e17bfb90bde985043f2fb47851357abbdda78b3ed34c42d5a3587286b0
+Section: electronics
+Priority: optional
+Homepage: https://github.com/GeneralEmbeddedCLibraries/shell-utility
+Description: Serial shell for embedded devices
+ Command line console, parameters, live plots and control cards for devices
+ with a command line on a serial port.
+
+Package: shell-utility
+Version: 0.1.1
+Architecture: amd64
+Maintainer: Ziga Miklosic <ziga.miklosic@gmail.com>
+Installed-Size: 95752
+Depends: libc6 (>= 2.39), libcom-err2, libegl1, libfontconfig1, libfreetype6, libgcc-s1, libgl1, libglx0, libgmp10, libgpg-error0, libopengl0, libstdc++6, libx11-6, libx11-xcb1, libxcb1, zlib1g, libssl3t64, ca-certificates
+Filename: pool/main/shell-utility_0.1.1_amd64.deb
+Size: 29355416
+MD5sum: 0eef36e2acad18b49a254410a5dcdcfe
+SHA1: efb3c8237f73b76aa81eb3396cb92a5fc0762d5d
+SHA256: daa7de7b69f4abc5e4c1c6b6ce368472b8e43296809533c45ed637c18d99dbe2
+Section: electronics
+Priority: optional
+Homepage: https://github.com/GeneralEmbeddedCLibraries/shell-utility
+Description: Serial shell for embedded devices
+ Command line console, parameters, live plots and control cards for devices
+ with a command line on a serial port.
+

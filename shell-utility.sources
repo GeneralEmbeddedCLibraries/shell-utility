@@ -1,0 +1,34 @@
+Types: deb
+URIs: https://generalembeddedclibraries.github.io/shell-utility
+Suites: stable
+Components: main
+Architectures: amd64
+Signed-By:
+ -----BEGIN PGP PUBLIC KEY BLOCK-----
+ .
+ mQINBGsrsb0BEADcFRquy1o3HsSBsxqOnukAtadsJ1p0FFFPq8AB36Eryh8b/QQx
+ GpCeLf+k1xJHNz8MWccjFLdJVJYoMYmZDlYMeyGG7KixK4W+1IXuorkmfMqXIJCr
+ lcaP78wYWOzYxez1J93FkDBY1eRAL0LjH+MKgK7pcXyi1e9aR5Jp9UWTa9g5+iIm
+ NUOj1xTnYacMLJyAr0Axsm/sASiXr1axefEVP/DmvALFivwEMGA1tjXqlvpqIQpw
+ nA6MxRMmaoiC6lHxo+qLaFmVmkx6TgF++/uGaIcdjHTsrGeFz711WVkO3dbSbCld
+ hYTMUYHqIxqE1Nu2BzlYxDxbX02EVGAqjWMElr1Wpvd9S+zNLRWKquIKHUVxkYeA
+ p6v3pGM+OLo8RYMzZVnqturk+ZSRgSeAh2tWvJ83AUXBfHHINvic+5NL+TNUHIwu
+ WSxBoh4va3yDAO8iM6w4EO/I1KhMjS1ned9lRgv3T1mO2aWqkVwwWMCB0bgsL4Hv
+ gwQyMlTve7VO8uIJq6APRhvdkMMTFQBVelMg0hMp8b++P65PBsoyWOufAhkM/G8h
+ QIuyY5UHe/sxXpsffXb/kdYdRQhg+Qw/LdadC8Af+68XNRQCyVkx4+95pGU4N1/b
+ 4++ivUJv1q4nsTugr9rbX2qXQdmSYvhrcBlJlZaLav2H0IFZNCPzDfpu1wARAQAB
+ tBZTaGVsbCB1dGlsaXR5IHBhY2thZ2VziQJOBBMBCgA4FiEE6ZGPERRf2kM83tQN
+ NjvGBCW/d0gFAmsrsb0CGwMFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AACgkQNjvG
+ BCW/d0ibeQ//eSOUgqbN30Wz62oG59khYHDevd7WHKba89XAuk7nNRIEhUYKo1RA
+ LK7J1Gd1nZtWBj1kUqgM49Q3zYzhVXlqGL2alJHcu1asgJ9VElI+W2PK9HR/YHkw
+ zgJ9f8l8GQJbGMeyqi42ZMKXqksiLbRT1vQiAy6mCYnlCDgEo72SJJhqIaajPAfs
+ bsJQ0GjDaaQed82FH+wzKagIGV/QZ5EcFFj+y9zUg4Icv0lrjZ4/7UaP/A3IZFay
+ HVi87Mty8VPszK52TNbQ9lMi7PplqJxtrC7BAue8piQKHHstu636G3jm0yyP0yXQ
+ PIx+whxj+bY7B3788razjhxQoTkWa2+yHip4w5simmAZpRmri456UBj8z3/3w55v
+ 8ZZLQjEP+vASRpZ4/xksqfu/u+VPnE8f+F4eblqPpygdJ65G+wIMqr3zprB88uvT
+ Bx5FHTEg5uQ8VDL9qtl3GdevyPhi4nUDequYEF+8Xxz9Us5pqMZdnZ6aSwXVWctX
+ ifxHzNE0EZ/9cpcJdtzByaoJcPuzeVm9FGBj+iIFLV8fa5BZEA9BFd+TQOE3BGgb
+ YygR7A0Y1ttjbGY1n0CXxulM75o5s+xl8JEzj4ZSDhU53vnJJwCigzObZloB5zqx
+ HWKwo71t0jUSZEYQtrYw5qH2IhM8OSMIBGd609nVF+UuYdYdckeyd+k=
+ =KnI0
+ -----END PGP PUBLIC KEY BLOCK-----
