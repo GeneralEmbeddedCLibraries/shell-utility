@@ -1,0 +1,55 @@
+// Copyright (c) 2026 Ziga Miklosic
+// All Rights Reserved
+// This software is under MIT licence (https://opensource.org/licenses/MIT)
+////////////////////////////////////////////////////////////////////////////////
+/**
+*@file      PopOutWindow.h
+*@brief     Separate window that holds a page or a plot taken out of the main window
+*@author    Ziga Miklosic
+*@email     ziga.miklosic@gmail.com
+*@date      23.12.2026
+*/
+////////////////////////////////////////////////////////////////////////////////
+/**
+*@addtogroup POPOUTWINDOW_API
+* @{ <!-- BEGIN GROUP -->
+*/
+////////////////////////////////////////////////////////////////////////////////
+#ifndef POPOUTWINDOW_H
+#define POPOUTWINDOW_H
+
+////////////////////////////////////////////////////////////////////////////////
+// Includes
+////////////////////////////////////////////////////////////////////////////////
+#include <QWidget>
+
+////////////////////////////////////////////////////////////////////////////////
+// PopOutWindow class
+////////////////////////////////////////////////////////////////////////////////
+
+/**
+ *  Top-level window showing an existing widget (moved here, not copied, so
+ *  all its connections keep working). Closing the window emits closed(); the
+ *  owner then moves the widget back to its place and deletes the window.
+ */
+class PopOutWindow : public QWidget
+{
+    Q_OBJECT
+
+public:
+    PopOutWindow(QWidget *content, const QString &title, const int margin);
+
+signals:
+    void closed (void);
+
+protected:
+    void closeEvent (QCloseEvent *event) override;
+};
+
+#endif // POPOUTWINDOW_H
+
+////////////////////////////////////////////////////////////////////////////////
+/**
+* @} <!-- END GROUP -->
+*/
+////////////////////////////////////////////////////////////////////////////////

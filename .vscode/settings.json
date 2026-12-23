@@ -1,0 +1,10 @@
+{
+    "cmake.useCMakePresets": "always",
+    "cmake.cmakePath": "C:/Qt/Tools/CMake_64/bin/cmake.exe",
+    "cmake.configureOnOpen": true,
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "files.associations": {
+        "*.ui": "xml",
+        "*.qrc": "xml"
+    }
+}

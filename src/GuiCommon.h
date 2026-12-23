@@ -1,0 +1,148 @@
+// Copyright (c) 2026 Ziga Miklosic
+// All Rights Reserved
+// This software is under MIT licence (https://opensource.org/licenses/MIT)
+////////////////////////////////////////////////////////////////////////////////
+/**
+*@file      GuiCommon.h
+*@brief     Common GUI
+*@author    Ziga Miklosic
+*@email     ziga.miklosic@gmail.com
+*@date      23.12.2026
+*/
+////////////////////////////////////////////////////////////////////////////////
+/**
+*@addtogroup GUICOMMON_API
+* @{ <!-- BEGIN GROUP -->
+*
+*/
+////////////////////////////////////////////////////////////////////////////////
+#ifndef GUICOMMON_H
+#define GUICOMMON_H
+
+////////////////////////////////////////////////////////////////////////////////
+// Includes
+////////////////////////////////////////////////////////////////////////////////
+#include <QColor>
+#include <QFont>
+#include <QIcon>
+#include <QPushButton>
+#include <QStyle>
+
+class QPainter;
+
+////////////////////////////////////////////////////////////////////////////////
+// Definitions
+////////////////////////////////////////////////////////////////////////////////
+
+// Colours, the same as in style.css
+constexpr QColor GUICOMMON_BRAND_ACCENT(        0xf0, 0x62, 0x5f );   // Accent
+constexpr QColor GUICOMMON_BRAND_ACCENT_LIGHT(  0xf5, 0x85, 0x82 );   // Accent hover, highlighted text
+constexpr QColor GUICOMMON_BRAND_ACCENT_DARK(   0x6b, 0x24, 0x22 );   // Selection, accent disabled
+constexpr QColor GUICOMMON_BRAND_GRAY(        0x54, 0x66, 0x70 );   // Gray
+constexpr QColor GUICOMMON_BRAND_GRAY_DIM(    0x95, 0xa6, 0xa6 );   // Gray dim: dim text
+constexpr QColor GUICOMMON_BRAND_GRAY_LIGHT(  0xe9, 0xf0, 0xf0 );   // Gray light: text
+constexpr QColor GUICOMMON_BRAND_RED(         0xb3, 0x26, 0x1e );   // Failed (button flash), darker than the accent
+
+// Normal table forground color
+constexpr QColor GUICOMMON_TABLE_FG_NORMAL = GUICOMMON_BRAND_GRAY_LIGHT;
+
+// Table row stripes: the card and page surfaces, so light text stands out
+// (COM ports, PAR tree and table, PLOT channels)
+constexpr QColor GUICOMMON_TABLE_BG_ODD( 0x25, 0x25, 0x26 );
+constexpr QColor GUICOMMON_TABLE_BG_EVEN( 0x1e, 0x1e, 0x1e );
+
+// Font, embedded in the resources (loaded in main.cpp).
+// Bold and italic of this family resolve to the embedded Bold and Italic
+// faces. Also the family name in style.css.
+constexpr const char *GUICOMMON_FONT_FAMILY = "Montserrat";
+
+// Selected table background line color (neutral, not to be confused with the grey group bars)
+constexpr QColor GUICOMMON_TABLE_BG_SEL( 0x58, 0x58, 0x5f );
+
+// Selected table foreground line color
+constexpr QColor GUICOMMON_TABLE_FG_SEL( 0xff, 0xff, 0xff );
+
+// Current row (the selected parameter in the PAR tree and table): accent dark
+// with an accent edge at its left end, GUICOMMON_TABLE_EDGE_W px wide
+constexpr QColor GUICOMMON_TABLE_BG_CURRENT   = GUICOMMON_BRAND_ACCENT_DARK;
+constexpr QColor GUICOMMON_TABLE_EDGE_CURRENT = GUICOMMON_BRAND_ACCENT;
+#define GUICOMMON_TABLE_EDGE_W      ( 3 )
+
+// Dim text in the current row (ID, unit): lighter than Gray dim on accent dark
+constexpr QColor GUICOMMON_TABLE_FG_CURRENT_DIM( 0xc9, 0xd2, 0xd2 );
+
+// Changed (not yet stored) value foreground color
+constexpr QColor GUICOMMON_TABLE_FG_CHANGED = GUICOMMON_BRAND_ACCENT_LIGHT;
+
+// Row feedback background colors (dark tints, readable with normal foreground)
+constexpr QColor GUICOMMON_TABLE_BG_SUCCESS( 0x1e, 0x5a, 0x2e );
+constexpr QColor GUICOMMON_TABLE_BG_WARNING( 0x6b, 0x55, 0x12 );
+constexpr QColor GUICOMMON_TABLE_BG_ERROR(   0x6e, 0x20, 0x20 );
+
+// Selected tabče line font
+const QFont GUICOMMON_TABLE_FONT_SEL( GUICOMMON_FONT_FAMILY, 12, QFont::Bold, false );
+
+// Normal table line font
+// NOTE: QFont doesn't have a constexpr constructor!
+const QFont GUICOMMON_TABLE_FONT_NORMAL( GUICOMMON_FONT_FAMILY, 12, QFont::Normal, false );
+
+// Italic table line font
+// NOTE: QFont doesn't have a constexpr constructor!
+const QFont GUICOMMON_TABLE_FONT_ITALIC( GUICOMMON_FONT_FAMILY, 12, QFont::Normal, true );
+
+// Header (group) table line background color
+constexpr QColor GUICOMMON_TABLE_HEADER_COLOR = GUICOMMON_BRAND_GRAY;
+
+// Subgroupe bars (PAR, level 2 and 3): darker steps of Gray, so the
+// level reads by brightness, not only by indent; also their side rails
+constexpr QColor GUICOMMON_TABLE_HEADER_COLOR_L2( 0x3e, 0x4c, 0x55 );
+constexpr QColor GUICOMMON_TABLE_HEADER_COLOR_L3( 0x2f, 0x3a, 0x40 );
+
+// Status/info text colors (CSS); success and warning stay green and amber,
+// the brand has no colours for them
+constexpr const char *GUICOMMON_TEXT_NORMAL  = "#e9f0f0";
+constexpr const char *GUICOMMON_TEXT_DIM     = "#95a6a6";
+constexpr const char *GUICOMMON_TEXT_SUCCESS = "#53c653";
+constexpr const char *GUICOMMON_TEXT_WARNING = "#e5c07b";
+constexpr const char *GUICOMMON_TEXT_ERROR   = "#dc4128";
+
+////////////////////////////////////////////////////////////////////////////////
+//  Functions
+////////////////////////////////////////////////////////////////////////////////
+void changePushButtonBgColor(QPushButton* btn, const QColor& color);
+void resetPushButtonBgColor(QPushButton* btn);
+QIcon        popOutIcon         (const bool back);
+QIcon        settingsIcon       (const QColor &color);
+QIcon        recordIcon         (const bool stop);
+QPushButton *createPopOutButton (QWidget *parent);
+
+// PAR groupe levels 1..3: bar colour, bar height, left rails of subgroupes
+QColor       GuiCommonGroupeColor    (const int level);
+int          GuiCommonGroupeHeight   (const int level);
+int          GuiCommonGroupeRailsWidth (const int level);
+void         GuiCommonPaintGroupeRails (QPainter *p, const QRect &rect, const int level);
+
+/**
+ * @brief Result of adding something to another page (PLOT watch, CTRL),
+ *        shown as a button flash (GuiCommonAddResultColor)
+ */
+enum GuiCommonAddResult
+{
+    eGUICOMMON_ADD_OK = 0,      /**< Added (or removed as asked): green */
+    eGUICOMMON_ADD_EXISTS,      /**< Already there, nothing changed: yellow */
+    eGUICOMMON_ADD_FAILED,      /**< Not added, e.g. watch full: red */
+};
+
+QColor       GuiCommonAddResultColor (const int result);
+
+// Suggested name of exported files: "<page>_<hh>_<mm>__<dd>_<MM>_<yyyy>.<suffix>"
+QString      GuiCommonExportFileName  (const QString &page, const QString &suffix);
+
+#endif // GUICOMMON_H
+
+////////////////////////////////////////////////////////////////////////////////
+/**
+* @} <!-- END GROUP -->
+*/
+////////////////////////////////////////////////////////////////////////////////
+

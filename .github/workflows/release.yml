@@ -1,0 +1,96 @@
+# Builds both systems. For a tag <version> or v<version> it also drafts a release:
+# check the draft and press Publish, only then installed copies see it.
+name: Build
+
+on:
+  push:
+    branches: [master, develop]
+    tags: ["v[0-9]*", "[0-9]*"]
+  pull_request:
+
+env:
+  QT_VERSION: "6.10.1"
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          arch: win64_mingw
+          modules: qtserialport
+          tools: "tools_mingw1310,qt.tools.win64_mingw1310 tools_ninja"
+      - name: Build the zip
+        shell: pwsh
+        run: |
+          $env:PATH = "$env:IQTA_TOOLS/mingw1310_64/bin;$env:IQTA_TOOLS/Ninja;$env:PATH"
+          ./scripts/release.ps1 -QtInstallDir ""
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: release/*.zip
+          if-no-files-found: error
+
+  linux:
+    # The oldest supported Ubuntu, so the AppImage also runs on newer ones
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: No unwanted names in the sources
+        run: ./scripts/check_names.sh
+      - name: Libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libgl-dev libxkbcommon-x11-0 libxcb-cursor0 \
+            libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 \
+            libxcb-shape0 libxcb-xinerama0 libxcb-xkb1
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          arch: linux_gcc_64
+          modules: qtserialport
+      - name: linuxdeploy
+        run: |
+          mkdir -p "$RUNNER_TEMP/linuxdeploy" && cd "$RUNNER_TEMP/linuxdeploy"
+          for tool in linuxdeploy linuxdeploy-plugin-qt; do
+            curl -fsSLO "https://github.com/linuxdeploy/$tool/releases/download/continuous/$tool-x86_64.AppImage"
+          done
+          chmod +x ./*.AppImage
+      - name: Build the AppImage
+        run: LINUXDEPLOY_DIR="$RUNNER_TEMP/linuxdeploy" ./scripts/build_appimage.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: release/*.AppImage
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [windows, linux]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: The tag is the version in CMakeLists.txt
+        run: grep -q "project(Shell_Utility VERSION ${GITHUB_REF_NAME#v} " CMakeLists.txt
+      - name: No unwanted names in the programs
+        run: |
+          mkdir check && cd check
+          unzip -q ../out/*.zip
+          chmod +x ../out/*.AppImage && ../out/*.AppImage --appimage-extract >/dev/null
+          ../scripts/check_names.sh "$PWD"/Shell_Utility-*/bin/Shell_Utility.exe "$PWD"/squashfs-root/usr/bin/Shell_Utility
+      - name: latest.json
+        run: python3 scripts/make_manifest.py out
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -c "import json; print(json.load(open('out/latest.json'))['notes'])" > notes.md
+          gh release create "$GITHUB_REF_NAME" out/* --draft --title "Shell utility $GITHUB_REF_NAME" --notes-file notes.md

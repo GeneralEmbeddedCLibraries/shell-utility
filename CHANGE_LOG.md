@@ -1,0 +1,16 @@
+# Change log
+
+One section per version, newest first: `## Vx.y.z - dd.mm.yyyy` with Added,
+Changes and Fixed. The section of a version is also its update note.
+
+---
+## V0.1.0 - 23.12.2026
+
+### Added
+- First version of Shell utility, for Windows and Ubuntu (24.04 and 26.04).
+- COM: port list, connect, automatic reconnect.
+- CLI: console with custom commands, timestamps and verbose output.
+- PAR: parameters as a tree or a table, read, write, store, export and import.
+- PLOT: live plots, recording to a CSV file, import of recordings.
+- CTRL: control cards for parameters, export and import of the layout.
+- Settings and About pages, online update, device API description as a PDF.

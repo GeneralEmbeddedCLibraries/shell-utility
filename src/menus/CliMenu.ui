@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>CliMenu</class>
+ <widget class="QWidget" name="CliMenu">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QVBoxLayout" name="cliPageLayout" stretch="1">
+   <property name="spacing">
+    <number>16</number>
+   </property>
+   <property name="leftMargin">
+    <number>24</number>
+   </property>
+   <property name="topMargin">
+    <number>16</number>
+   </property>
+   <property name="rightMargin">
+    <number>24</number>
+   </property>
+   <property name="bottomMargin">
+    <number>16</number>
+   </property>
+   <item>
+    <widget class="ResponsiveBox" name="cliColumns">
+     <property name="breakpoint">
+      <number>900</number>
+     </property>
+     <layout class="QHBoxLayout" name="cliColumnsLayout" stretch="1,0">
+      <property name="spacing">
+       <number>16</number>
+      </property>
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QGroupBox" name="cliConsoleBox">
+        <property name="title">
+         <string/>
+        </property>
+        <property name="card" stdset="0">
+         <bool>true</bool>
+        </property>
+        <layout class="QVBoxLayout" name="cliConsoleLayout">
+         <property name="spacing">
+          <number>8</number>
+         </property>
+         <item>
+          <widget class="QPlainTextEdit" name="cliConsoleTextEdit">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>200</height>
+            </size>
+           </property>
+           <property name="focusPolicy">
+            <enum>Qt::FocusPolicy::ClickFocus</enum>
+           </property>
+           <property name="contextMenuPolicy">
+            <enum>Qt::ContextMenuPolicy::DefaultContextMenu</enum>
+           </property>
+           <property name="sizeAdjustPolicy">
+            <enum>QAbstractScrollArea::SizeAdjustPolicy::AdjustToContents</enum>
+           </property>
+           <property name="readOnly">
+            <bool>true</bool>
+           </property>
+           <property name="cursorWidth">
+            <number>1</number>
+           </property>
+           <property name="textInteractionFlags">
+            <set>Qt::TextInteractionFlag::TextSelectableByKeyboard|Qt::TextInteractionFlag::TextSelectableByMouse</set>
+           </property>
+           <property name="centerOnScroll">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="cliCmdLineEdit">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>34</height>
+            </size>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="placeholderText">
+            <string>Enter command here...</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="cliOptionsBox">
+        <property name="title">
+         <string/>
+        </property>
+        <property name="card" stdset="0">
+         <bool>true</bool>
+        </property>
+        <layout class="QVBoxLayout" name="cliOptionsLayout">
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="cliOptionsTitle">
+           <property name="text">
+            <string>Options</string>
+           </property>
+           <property name="cardTitle" stdset="0">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="ToggleSwitch" name="msgTimestampCBox">
+           <property name="text">
+            <string>Show message timestamps</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="ToggleSwitch" name="freezeConsoleCBox">
+           <property name="text">
+            <string>Freeze console print</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="ToggleSwitch" name="showRawMsgCBox">
+           <property name="text">
+            <string>Show raw message traffic</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="ToggleSwitch" name="verboseOutputCBox">
+           <property name="toolTip">
+            <string>Also show the commands other pages send in the background (PAR, CTRL, PLOT) and their responses</string>
+           </property>
+           <property name="text">
+            <string>Verbose output</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="cliOptionsSeparator">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>1</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>1</height>
+            </size>
+           </property>
+           <property name="separator" stdset="0">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="cliCommandsTitle">
+           <property name="text">
+            <string>Device commands</string>
+           </property>
+           <property name="cardTitle" stdset="0">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="helpBtn">
+           <property name="text">
+            <string>Help</string>
+           </property>
+           <property name="secondary" stdset="0">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="resetBtn">
+           <property name="text">
+            <string>Reset device</string>
+           </property>
+           <property name="secondary" stdset="0">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="cliCustomSeparator">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>1</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>1</height>
+            </size>
+           </property>
+           <property name="separator" stdset="0">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="cliCustomTitle">
+           <property name="text">
+            <string>Custom commands</string>
+           </property>
+           <property name="cardTitle" stdset="0">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="cliCustomLayout">
+           <property name="spacing">
+            <number>12</number>
+           </property>
+          </layout>
+         </item>
+         <item>
+          <widget class="QPushButton" name="addCustomBtn">
+           <property name="toolTip">
+            <string>Add a custom command</string>
+           </property>
+           <property name="text">
+            <string>+</string>
+           </property>
+           <property name="secondary" stdset="0">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="cliSystemSeparator">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>1</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>1</height>
+            </size>
+           </property>
+           <property name="separator" stdset="0">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="cliSystemTitle">
+           <property name="text">
+            <string>System commands</string>
+           </property>
+           <property name="cardTitle" stdset="0">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="clearBtn">
+           <property name="text">
+            <string>Clear console</string>
+           </property>
+           <property name="secondary" stdset="0">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="exportBtn">
+           <property name="text">
+            <string>Export console</string>
+           </property>
+           <property name="secondary" stdset="0">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ToggleSwitch</class>
+   <extends>QCheckBox</extends>
+   <header>menus/ToggleSwitch.h</header>
+  </customwidget>
+  <customwidget>
+   <class>ResponsiveBox</class>
+   <extends>QWidget</extends>
+   <header>menus/ResponsiveBox.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,60 @@
+// Copyright (c) 2026 Ziga Miklosic
+// All Rights Reserved
+// This software is under MIT licence (https://opensource.org/licenses/MIT)
+////////////////////////////////////////////////////////////////////////////////
+/**
+*@file      SettingsMenu.h
+*@brief     Settings page: how the tool shows things
+*@author    Ziga Miklosic
+*@email     ziga.miklosic@gmail.com
+*@date      23.12.2026
+*/
+////////////////////////////////////////////////////////////////////////////////
+/**
+*@addtogroup SETTINGSMENU_API
+* @{ <!-- BEGIN GROUP -->
+*/
+////////////////////////////////////////////////////////////////////////////////
+#ifndef SETTINGSMENU_H
+#define SETTINGSMENU_H
+
+////////////////////////////////////////////////////////////////////////////////
+// Includes
+////////////////////////////////////////////////////////////////////////////////
+#include <QWidget>
+
+class QPushButton;
+
+////////////////////////////////////////////////////////////////////////////////
+// SettingsMenu class
+////////////////////////////////////////////////////////////////////////////////
+
+/**
+ *  Settings of the tool, kept in AppSettings. Works without a device.
+ *  Other pages get the settings from MainWindow (signals), never from here.
+ */
+class SettingsMenu : public QWidget
+{
+    Q_OBJECT
+
+public:
+    explicit SettingsMenu(QWidget *parent = nullptr);
+
+    // PAR page shows the tree view (default), else the table
+    bool parameterTreeView (void) const;
+
+signals:
+    void parameterViewChanged (const bool tree);
+
+private:
+    QPushButton * m_treeBtn  = nullptr;
+    QPushButton * m_tableBtn = nullptr;
+};
+
+#endif // SETTINGSMENU_H
+
+////////////////////////////////////////////////////////////////////////////////
+/**
+* @} <!-- END GROUP -->
+*/
+////////////////////////////////////////////////////////////////////////////////

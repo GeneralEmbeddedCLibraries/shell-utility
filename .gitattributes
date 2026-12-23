@@ -1,0 +1,5 @@
+# Scripts that run on Linux need LF line ends
+*.sh       text eol=lf
+*.desktop  text eol=lf
+*.yml      text eol=lf
+*.py       text eol=lf
