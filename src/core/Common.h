@@ -30,6 +30,11 @@
 bool    CommonIsReceivedNewLineStream(const QString &text);
 QString CommonDecodeLine             (const QByteArray &raw);
 
+// Line termination as the user types it (escapes) and its bytes
+#define COMMON_LINE_TERMINATION_DEFAULT     ( "\\r\\n" )
+#define COMMON_LINE_TERMINATION_MAX         ( 8 )
+QByteArray CommonParseTermination    (const QString &text, QString *error = nullptr);
+
 #endif // COMMON_H
 
 ////////////////////////////////////////////////////////////////////////////////

@@ -636,6 +636,21 @@ void ComMenu::ComPortTransmit(const QString cmd)
 
 ////////////////////////////////////////////////////////////////////////////////
 /*!
+* @brief    Set the line termination (Settings page), also while connected
+*
+* @param[in]    termination - Bytes that end a sent and a received line
+* @return       void
+*/
+////////////////////////////////////////////////////////////////////////////////
+void ComMenu::setLineTermination(const QByteArray &termination)
+{
+    QMetaObject::invokeMethod(m_worker, [this, termination](){
+        m_worker->setLineTermination(termination);
+    }, Qt::QueuedConnection);
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*!
 * @brief    Worker signal: port successfully opened — private slot
 *
 * @param[in]    portName    - Opened port name

@@ -24,10 +24,13 @@
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QLineEdit>
 #include <QPushButton>
 #include <QMessageBox>
 
 #include "core/AppSettings.h"
+#include "core/Common.h"
+#include "GuiCommon.h"
 #include <QVBoxLayout>
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -36,6 +39,9 @@
 
 // Settings card width, so the descriptions keep a readable line length
 #define SETTINGSMENU_CARD_MAX_W     ( 760 )
+
+// Line termination field width
+#define SETTINGSMENU_TERMINATION_W  ( 180 )
 
 ////////////////////////////////////////////////////////////////////////////////
 /**
@@ -129,6 +135,69 @@ SettingsMenu::SettingsMenu(QWidget *parent)
         emit parameterViewChanged( checked );
     });
 
+    // Communication card
+    QGroupBox * comCard = new QGroupBox( this );
+    comCard->setProperty( "card", true );
+    comCard->setMaximumWidth( SETTINGSMENU_CARD_MAX_W );
+    page->addWidget( comCard );
+
+    QVBoxLayout * c = new QVBoxLayout( comCard );
+    c->setSpacing( 12 );
+
+    QLabel * comTitle = new QLabel( "Communication", comCard );
+    comTitle->setProperty( "cardTitle", true );
+    c->addWidget( comTitle );
+
+    QLabel * terminationTitle = new QLabel( "Line termination", comCard );
+    terminationTitle->setProperty( "sectionTitle", true );
+    c->addWidget( terminationTitle );
+
+    QWidget     * row       = new QWidget( comCard );
+    QHBoxLayout * rowLayout = new QHBoxLayout( row );
+    rowLayout->setContentsMargins( 0, 0, 0, 0 );
+    rowLayout->setSpacing( 12 );
+
+    m_terminationEdit = new QLineEdit( row );
+    m_terminationEdit->setFixedWidth( SETTINGSMENU_TERMINATION_W );
+    m_terminationEdit->setText( AppSettings::value( AppSettingsKey::LineTermination, COMMON_LINE_TERMINATION_DEFAULT ).toString());
+    rowLayout->addWidget( m_terminationEdit );
+
+    QPushButton * defaultBtn = new QPushButton( "Default", row );
+    defaultBtn->setProperty( "secondary", true );
+    defaultBtn->setToolTip( QString( "Use %1" ).arg( COMMON_LINE_TERMINATION_DEFAULT ));
+    rowLayout->addWidget( defaultBtn );
+
+    m_terminationInfo = new QLabel( row );
+    m_terminationInfo->setTextFormat( Qt::PlainText );
+    m_terminationInfo->setWordWrap( true );
+    rowLayout->addWidget( m_terminationInfo, 1 );
+    c->addWidget( row );
+
+    QLabel * terminationDesc = new QLabel( comCard );
+    terminationDesc->setWordWrap( true );
+    terminationDesc->setTextFormat( Qt::PlainText );
+    terminationDesc->setText(
+        "Added to the end of every command, and expected at the end of every line "
+        "from the device. Press Enter to use it. Write special characters as \\r, "
+        "\\n, \\t, \\0, \\\\ or \\xHH (hex byte)." );
+    c->addWidget( terminationDesc );
+
+    // A saved text that cannot be used (edited by hand): the default
+    m_termination = CommonParseTermination( m_terminationEdit->text());
+    if ( m_termination.isEmpty())
+    {
+        m_terminationEdit->setText( COMMON_LINE_TERMINATION_DEFAULT );
+        m_termination = CommonParseTermination( COMMON_LINE_TERMINATION_DEFAULT );
+    }
+    showTerminationInUse();
+
+    connect( m_terminationEdit, &QLineEdit::editingFinished, this, &SettingsMenu::applyTermination );
+    connect( defaultBtn, &QPushButton::clicked, this, [this]()
+    {
+        m_terminationEdit->setText( COMMON_LINE_TERMINATION_DEFAULT );
+        applyTermination();
+    });
+
     // Reset card
     QGroupBox * resetCard = new QGroupBox( this );
     resetCard->setProperty( "card", true );
@@ -147,7 +216,7 @@ SettingsMenu::SettingsMenu(QWidget *parent)
     resetDesc->setText(
         "The tool remembers these settings and starts with them next time: window "
         "size and position, pop-out windows, the tree split and column widths on the "
-        "Parameters page, Show only changed and Hide groups, COM baud rate and Reconnect automatically, "
+        "Parameters page, Show only changed and Hide groups, line termination, COM baud rate and Reconnect automatically, "
         "CLI switches and custom commands, and PLOT window length and Y scale. It "
         "always starts on the COM page. It stores nothing it "
         "reads from a device." );
@@ -161,7 +230,7 @@ SettingsMenu::SettingsMenu(QWidget *parent)
     {
         if ( QMessageBox::Yes != QMessageBox::question( this, "Reset settings",
                  "Forget all saved settings and use the defaults?\n\n"
-                 "The parameter view changes to Tree now. Window size, layout and "
+                 "The parameter view changes to Tree and the line termination to \\r\\n now. Window size, layout and "
                  "page options go back to their defaults at the next start." ))
         {
             return;
@@ -171,7 +240,54 @@ SettingsMenu::SettingsMenu(QWidget *parent)
 
         // Tree is the default; also tells the PAR page
         m_treeBtn->setChecked( true );
+
+        m_terminationEdit->setText( COMMON_LINE_TERMINATION_DEFAULT );
+        applyTermination();
     });
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*!
+* @brief    Use the typed line termination, or say why it cannot be used
+*
+* @note     Text that cannot be used is not saved, the last one stays in use.
+*
+* @return   void
+*/
+////////////////////////////////////////////////////////////////////////////////
+void SettingsMenu::applyTermination(void)
+{
+    const QString    text = m_terminationEdit->text();
+    QString          error;
+    const QByteArray termination = CommonParseTermination( text, &error );
+
+    if ( termination.isEmpty())
+    {
+        m_terminationInfo->setStyleSheet( QString( "color: %1;" ).arg( GUICOMMON_TEXT_ERROR ));
+        m_terminationInfo->setText( "Not used. " + error );
+        return;
+    }
+
+    const bool changed = ( termination != m_termination );
+
+    m_termination = termination;
+    AppSettings::setValue( AppSettingsKey::LineTermination, text );
+    showTerminationInUse();
+
+    if ( changed ) emit lineTerminationChanged( termination );
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*!
+* @brief    Show the bytes of the line termination in use
+*
+* @return   void
+*/
+////////////////////////////////////////////////////////////////////////////////
+void SettingsMenu::showTerminationInUse(void)
+{
+    m_terminationInfo->setStyleSheet( QString( "color: %1;" ).arg( GUICOMMON_TEXT_DIM ));
+    m_terminationInfo->setText( "In use, bytes: " + QString::fromLatin1( m_termination.toHex( ' ' ).toUpper()));
 }
 
 ////////////////////////////////////////////////////////////////////////////////

@@ -31,7 +31,7 @@
 // A string or byte array holds at most this many characters or bytes
 #define PARAMETER_DATA_MAX          ( 254 )
 
-// Longest command line the device takes, "par_set <id>,<value>\r\n" included
+// Longest command line the device takes, "par_set <id>,<value>" and line end
 #define PARAMETER_CLI_LINE_MAX      ( 1022 )
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -85,6 +85,9 @@ public:
     ~Parameter();
 
     // par_info row and CSV file helpers
+    // Bytes of the line termination, counted in the length of a command
+    static void        setLineEndSize (const int bytes) { s_lineEndSize = bytes; }
+
     static QStringList splitCsv     (const QString &line);
     static QString     csvUnquote   (const QString &field);
     static QString     csvQuote     (const QString &text);
@@ -138,6 +141,8 @@ public:
     bool isValid() const { return valid; }
 
 private:
+    static inline int s_lineEndSize = 2;     // CR LF
+
     bool    checkData       (const QString &text, const QByteArray &bytes, QString *error) const;
     QString cliLineError    (const QString &cli) const;
 

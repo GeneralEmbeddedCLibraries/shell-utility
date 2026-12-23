@@ -29,17 +29,12 @@
 /**
  *  RX line-assembly buffer maximum size (bytes).
  *
- *  If a \r\n terminator is never received the buffer would grow without bound.
+ *  If a line termination is never received the buffer would grow without bound.
  *  Once this limit is hit the oldest bytes are discarded so the worker stays
  *  responsive. Twice the longest par_info row (2048 bytes, string and byte
  *  array parameters), so a row that arrives in several chunks stays whole.
  */
 static constexpr int k_rxBufMaxSize = 4096;
-
-/**
- *  Expected line terminator sent by the device.
- */
-static const QByteArray k_lineTerminator = "\r\n";
 
 ////////////////////////////////////////////////////////////////////////////////
 // Functions
@@ -177,14 +172,13 @@ void SerialWorker::closePort()
 *           with a character outside Latin-1 (only typed in the CLI; the PAR
 *           page refuses it) stays UTF-8.
 *
-* @param[in]    cmd - Command string (without terminator)
-* @return       Bytes with \r\n
+* @param[in]    cmd         - Command string (without terminator)
+* @param[in]    termination - Line termination
+* @return       Bytes with the termination
 */
 ////////////////////////////////////////////////////////////////////////////////
-QByteArray SerialWorker::encodeCommand(const QString &cmd)
+QByteArray SerialWorker::encodeCommand(const QString &cmd, const QByteArray &termination)
 {
-    const QString line = cmd + "\r\n";
-
     if (cmd.startsWith(QLatin1String("par_set ")))
     {
         bool latin1 = true;
@@ -198,17 +192,17 @@ QByteArray SerialWorker::encodeCommand(const QString &cmd)
         }
 
         if (latin1)
-            return line.toLatin1();
+            return cmd.toLatin1() + termination;
     }
 
-    return line.toUtf8();
+    return cmd.toUtf8() + termination;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 /*!
 * @brief    Transmit a command string slot (runs in worker thread)
 *
-*           Appends \r\n terminator before writing. Never blocks — Qt buffers
+*           Appends the line termination before writing. Never blocks — Qt buffers
 *           the write internally and the readyWrite signal drains it.
 *
 * @param[in]    cmd - Command string (without terminator)
@@ -220,11 +214,25 @@ void SerialWorker::transmit(const QString &cmd)
     if (!isOpen())
         return;
 
-    const QByteArray data = encodeCommand(cmd);
+    const QByteArray data = encodeCommand(cmd, m_termination);
     const qint64 written = m_port->write(data);
 
     if (written > 0)
         emit bytesTransmitted(static_cast<int>(written));
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*!
+* @brief    Line termination of sent and received lines (runs in worker thread)
+*
+* @param[in]    termination - Bytes, not empty
+* @return       void
+*/
+////////////////////////////////////////////////////////////////////////////////
+void SerialWorker::setLineTermination(const QByteArray &termination)
+{
+    if (!termination.isEmpty())
+        m_termination = termination;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -252,7 +260,7 @@ void SerialWorker::onReadyRead()
     processBuffer();
 
     // Discard old bytes if the unterminated remainder grows past the limit
-    // (device stuck without \r\n). Done after line extraction so a large
+    // (device stuck without a termination). Done after line extraction so a large
     // chunk of complete lines is never truncated.
     if (m_rxBuffer.size() > k_rxBufMaxSize)
         m_rxBuffer.remove(0, m_rxBuffer.size() - k_rxBufMaxSize);
@@ -295,12 +303,17 @@ void SerialWorker::processBuffer()
 {
     while (true)
     {
-        const int idx = m_rxBuffer.indexOf(k_lineTerminator);
+        const int idx = m_rxBuffer.indexOf(m_termination);
         if (idx < 0)
             break;
 
-        const QByteArray raw = m_rxBuffer.left(idx);
-        m_rxBuffer.remove(0, idx + k_lineTerminator.size());
+        QByteArray raw = m_rxBuffer.left(idx);
+        m_rxBuffer.remove(0, idx + m_termination.size());
+
+        // CR or LF left at an end, e.g. a device that sends CR LF while the
+        // termination is only one of them: not part of the text
+        while (raw.endsWith('\r') || raw.endsWith('\n'))     raw.chop(1);
+        while (raw.startsWith('\r') || raw.startsWith('\n')) raw.remove(0, 1);
 
         if (raw.isEmpty() || !isTextLine(raw))
             continue;

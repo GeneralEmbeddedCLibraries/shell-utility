@@ -1075,7 +1075,7 @@ bool Parameter::checkData(const QString &text, const QByteArray &bytes, QString 
 
 ////////////////////////////////////////////////////////////////////////////////
 /*!
-* @brief    Check that "par_set <id>,<value>\r\n" fits the device line
+* @brief    Check that "par_set <id>,<value>" with its line end fits the device line
 *
 * @param[in]    cli     - Value as sent
 * @return   Why it does not fit, empty if it does
@@ -1084,7 +1084,7 @@ bool Parameter::checkData(const QString &text, const QByteArray &bytes, QString 
 QString Parameter::cliLineError(const QString &cli) const
 {
     // Command name as in ParMenu (gs_par_cmd), one byte per character (Latin-1)
-    const int length = QStringLiteral( "par_set " ).size() + getId().size() + 1 + cli.size() + 2;
+    const int length = QStringLiteral( "par_set " ).size() + getId().size() + 1 + cli.size() + s_lineEndSize;
 
     if ( length > PARAMETER_CLI_LINE_MAX )
     {
