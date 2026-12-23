@@ -21,6 +21,7 @@
 ////////////////////////////////////////////////////////////////////////////////
 // Includes
 ////////////////////////////////////////////////////////////////////////////////
+#include <QElapsedTimer>
 #include <QWidget>
 #include <QObject>
 #include <QEvent>
@@ -88,6 +89,13 @@ private:
     void printPromptLine (const QString &text);
     void sendCommand     (const QString &cmd);
     void sendQuickCommand (const QString &cmd);
+
+    // Commands of the device for Tab, taken from its answer to "help"
+    QStringList   m_deviceCommands;
+    bool          m_helpPending = false;    // Lines may belong to the answer
+    QElapsedTimer m_helpTimer;              // Since "help" or its last command
+
+    void learnCommand     (const QString &line);
 
     bool askCustomCommand    (const QString &title, QString &cmd);
     void addCustomButton     (const QString &cmd);

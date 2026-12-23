@@ -11,7 +11,8 @@ Changes and Fixed. The section of a version is also its update note.
 - COM: port list, baud rate, connect, automatic reconnect.
 - Line termination of commands and answers can be changed on the Settings page.
 - CLI: console like a terminal, with a prompt (its name is set on the Settings page),
-  saved command history, custom commands, timestamps and verbose output.
+  saved command history, custom commands, timestamps and verbose output. Tab
+  completes commands, Ctrl+R searches the history, Ctrl+F the console.
 - PAR: parameters as a tree or a table, read, write, store, export and import.
 - PLOT: live plots, recording to a CSV file, import of recordings.
 - CTRL: control cards for parameters, export and import of the layout.
