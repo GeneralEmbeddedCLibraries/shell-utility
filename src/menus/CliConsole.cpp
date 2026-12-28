@@ -1028,7 +1028,7 @@ void CliConsole::keyPressEvent(QKeyEvent *event)
         return;
     }
     if ( event->matches( QKeySequence::SelectAll )) { selectAll();   return; }
-    if ( ctrl && ( Qt::Key_L == key ))              { clearOutput(); return; }
+    if ( ctrl && ( Qt::Key_L == key ))              { clearOutput(); emit clearedByUser(); return; }
     if ( ctrl && ( Qt::Key_F == key ))              { openFind();    return; }
     if (( Qt::Key_Escape == key ) && m_findBar->isVisible()) { closeFind(); return; }
     if (( Qt::Key_PageUp == key ) || ( Qt::Key_PageDown == key ))
@@ -1206,7 +1206,11 @@ void CliConsole::contextMenuEvent(QContextMenuEvent *event)
     else if ( allAct   == chosen ) selectAll();
     else if ( findAct  == chosen ) openFind();
     else if ( historyAct == chosen ) startSearch();
-    else if ( clearAct == chosen ) clearOutput();
+    else if ( clearAct == chosen )
+    {
+        clearOutput();
+        emit clearedByUser();
+    }
 }
 
 ////////////////////////////////////////////////////////////////////////////////

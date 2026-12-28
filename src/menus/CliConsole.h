@@ -83,6 +83,7 @@ signals:
     void commandEntered (const QString &command);   // Empty for Enter alone
     void inputDropped   (const QString &text);      // Ctrl+C
     void historyChanged (void);
+    void clearedByUser  (void);                     // Ctrl+L or its menu entry
 
 protected:
     void     keyPressEvent     (QKeyEvent *event) override;

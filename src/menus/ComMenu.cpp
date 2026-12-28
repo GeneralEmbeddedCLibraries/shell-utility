@@ -335,7 +335,7 @@ ComMenu::~ComMenu()
 /*!
 * @brief    Get number of received bytes
 *
-* @return   Number of received bytes since last port open
+* @return   Number of received bytes since last port open or resetCounters
 */
 ////////////////////////////////////////////////////////////////////////////////
 int ComMenu::getRxCnt() const
@@ -347,12 +347,25 @@ int ComMenu::getRxCnt() const
 /*!
 * @brief    Get number of transmitted bytes
 *
-* @return   Number of transmitted bytes since last port open
+* @return   Number of transmitted bytes since last port open or resetCounters
 */
 ////////////////////////////////////////////////////////////////////////////////
 int ComMenu::getTxCnt() const
 {
     return m_txCnt;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*!
+* @brief    Set the received and transmitted byte counters to zero
+*
+* @return   void
+*/
+////////////////////////////////////////////////////////////////////////////////
+void ComMenu::resetCounters(void)
+{
+    m_rxCnt = 0;
+    m_txCnt = 0;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -720,8 +733,8 @@ void ComMenu::onPortOpened(const QString &portName, int baudRate)
 {
     m_portOpen     = true;
     m_lastPortName = portName;
-    m_rxCnt        = 0;
-    m_txCnt        = 0;
+
+    resetCounters();
 
     ui->connectBtn->setText("Disconnect");
     ui->baudrateComboBox->setEnabled(false);
