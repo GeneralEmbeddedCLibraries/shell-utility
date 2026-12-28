@@ -4,6 +4,12 @@ Newest version first: `## Vx.y.z - dd.mm.yyyy` with Added, Changes and Fixed.
 One line per item. The update question shows this text.
 
 ---
+## V0.1.2 - 28.12.2026
+
+### Changes
+- CLI: Ctrl+L also resets the rx and tx counters in the status bar.
+
+---
 ## V0.1.1 - 23.12.2026
 
 ### Changes
