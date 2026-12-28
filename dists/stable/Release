@@ -1,0 +1,10 @@
+Origin: Shell utility
+Label: Shell utility
+Suite: stable
+Codename: stable
+Date: Mon, 28 Dec 2026 13:32:23 +0000
+Architectures: amd64
+Components: main
+SHA256:
+ 001432f6afe63ff712fcb300d6c160cd59900e8cdfd559e5886dc3058c499876 2559 main/binary-amd64/Packages
+ ba42e2ffe35dccf371b4397b246e7753c0200cb2adb61b0f200ff78a919d4267 798 main/binary-amd64/Packages.gz

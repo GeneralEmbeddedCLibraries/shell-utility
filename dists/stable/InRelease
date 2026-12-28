@@ -1,0 +1,29 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: Shell utility
+Label: Shell utility
+Suite: stable
+Codename: stable
+Date: Mon, 28 Dec 2026 13:32:23 +0000
+Architectures: amd64
+Components: main
+SHA256:
+ 001432f6afe63ff712fcb300d6c160cd59900e8cdfd559e5886dc3058c499876 2559 main/binary-amd64/Packages
+ ba42e2ffe35dccf371b4397b246e7753c0200cb2adb61b0f200ff78a919d4267 798 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEE6ZGPERRf2kM83tQNNjvGBCW/d0gFAmsyZOcACgkQNjvGBCW/
+d0gbPxAAr+ziQdvcGwMj1EYBTPOfH0oyGa1lF0hUmh6r9g7bypX/rUBXtWpKnBPb
+Fu0G1p/p7Oha/Bf56tq+xeaCKmyVHUXojUMyTG9sXDvf8eBJDaCrbKGmv3djUOsP
+UwmpWqMbaoHPoR8CSxs+ZdHOsitGPzlHwEVLG/vJwye4VShouIt8MlKWlsLus+FA
+Xez4LZC/TNCfi90ktHrUyweJFKNp58JmkC6Pm5tRh9VgclnWgaHDkYWZn0G2k/x4
+0z42jo595KU5Grr5Xr0W7r9HoCxkLyephFxnVMzBqQ5JZC2paa5C6AifhTBRU4uE
+obPSX/H2xMASiQE+y2VPe0O7EqOXmZWGQNXrRSLkU4AxaQ87Q8kwOlLJ3SBqLl8c
+AYpNR24SRKqWoWSYqgkf2STBADD7CtVCXCPAPY9E7M2tZOHTVuWVBa5O2d9cxy3I
+aC9Wd71gbZcqAMnVS9vwlsUUyDiOG4Vj9Y7HplN736QihFfuxEBOhEo93ihVRS/n
+nxRKuqkMIUffltjBY0Wst6tKiVOkc1eCb/GHZBwNBWN6qDCQ1PPI6zg3y0/A12Gy
+uPPVeLUe5jj23VOUtSPuv1mzbYT9a5LzLQ/Ykvw/iJwgvPWngmxvL3Jk+sxkbAim
+TgzT/nmd5DYj/z2ZQ7ityRFymDgeoxIXLhEpAaVIeH59D7+mPbg=
+=XC2Z
+-----END PGP SIGNATURE-----
