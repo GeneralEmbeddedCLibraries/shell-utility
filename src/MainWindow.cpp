@@ -190,6 +190,13 @@ MainWindow::MainWindow(QWidget *parent)
     connect( &CliMenu, &CliMenu::transmitCommand,        this, &MainWindow::ComActivity );
     connect( &ComMenu, &ComMenu::ComPortNewLineReceived, this, &MainWindow::ComActivity );
 
+    // Ctrl+L in the console also starts the rx/tx counters again
+    connect( &CliMenu, &CliMenu::consoleCleared, this, [this]()
+    {
+        ComMenu.resetCounters();
+        updateStatusCounters();
+    });
+
     // Automatic focus on command line
     connect( ui->cliNavigationBtn, &QPushButton::clicked, &CliMenu, &CliMenu::focusOnCommandLine );
 

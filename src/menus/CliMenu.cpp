@@ -131,6 +131,7 @@ CliMenu::CliMenu(QWidget *parent)
 
     connect( console, &CliConsole::commandEntered, this, &CliMenu::sendCommand );
     connect( console, &CliConsole::inputDropped,   this, [this](const QString &text) { printPromptLine( text + "^C" ); });
+    connect( console, &CliConsole::clearedByUser,  this, &CliMenu::consoleCleared );
     connect( console, &CliConsole::historyChanged, this, [console]()
     {
         if ( !AppSettings::isReset()) AppSettings::setValue( AppSettingsKey::CliHistory, console->history());

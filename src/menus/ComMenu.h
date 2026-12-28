@@ -62,6 +62,7 @@ public:
     int  getRxCnt      (void) const;
     int  getTxCnt      (void) const;
     bool isComPortOpen (void) const;
+    void resetCounters (void);
 
 ////////////////////////////////////////////////////////////////////////////////
 //  Private Methods/Members
